@@ -48,17 +48,17 @@ h1 canvas{display:none;width:100%;max-width:760px;touch-action:pan-y}
 footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
 @media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
 
-.demo-shell{position:fixed;inset:0;z-index:1000;background:rgba(10,10,12,.72);backdrop-filter:blur(7px);padding:12px;overflow:auto;display:flex;align-items:flex-start;justify-content:center}
-.demo-shell[hidden]{display:none}.demo-card{width:min(820px,100%);margin:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,26px);box-shadow:0 24px 80px #0004}
-.demo-top{display:flex;align-items:center;justify-content:space-between}.demo-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
-.demo-close{font:inherit;font-size:28px;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
-.demo-card h2{font-size:clamp(30px,5vw,46px);line-height:1.03;letter-spacing:-.035em;margin:12px 0 8px}.demo-intro{color:var(--muted);margin:0 0 16px}
-.demo-visual{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:9px;background:#101522}
-.demo-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.demo-control,.demo-result{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px}
-.demo-control label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;margin-bottom:8px}.demo-control input{width:100%;accent-color:var(--ink);min-height:28px}
-.demo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.demo-action{font:inherit;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;font-weight:700}
+.demo-shell{position:fixed;inset:0;z-index:1000;background:rgba(20,20,22,.58);padding:14px;overflow:auto;display:flex;align-items:flex-start;justify-content:center}
+.demo-shell[hidden]{display:none}.demo-card{width:min(760px,100%);margin:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,3vw,22px);box-shadow:0 12px 36px #0002}
+.demo-top{display:flex;align-items:center;justify-content:space-between}.demo-kicker{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.demo-close{font:inherit;font-size:25px;width:42px;height:42px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.demo-card h2{font-size:clamp(26px,4vw,34px);line-height:1.12;letter-spacing:-.02em;margin:10px 0 6px}.demo-intro{color:var(--muted);margin:0 0 16px}
+.demo-visual{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:8px;background:var(--prev)}
+.demo-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.demo-control,.demo-result{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.demo-control label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;margin-bottom:8px}.demo-control input{width:100%;accent-color:#729ba3;min-height:28px}
+.demo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.demo-action{font:inherit;min-height:42px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
 .demo-result{margin-top:12px}.demo-result strong{display:block;margin-bottom:4px}.demo-result p,.demo-note{margin:0;color:var(--muted)}.demo-note{font-size:13px;margin-top:10px}
-@media(max-width:560px){.demo-shell{padding:6px}.demo-card{padding:13px}.demo-controls{grid-template-columns:1fr}.demo-card h2{font-size:31px}}
+@media(max-width:560px){.demo-shell{padding:6px}.demo-card{padding:13px}.demo-controls{grid-template-columns:1fr}.demo-card h2{font-size:27px}}
 
 </style>
 </head>
@@ -71,9 +71,6 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
   </header>
   <div class="filters" id="filters" role="group" aria-label="Kategoriler"></div>
   <ul class="list">
-    <li data-tags="space num game"><a href="#" data-demo="climate" style="--h:145"><canvas data-p="space"></canvas><div class="txt"><h2 data-i="t101"></h2><p data-i="d101"></p><span class="kind"><span data-i="k101"></span> <span class="only" data-i="only"></span></span></div></a></li>
-    <li data-tags="space game"><a href="#" data-demo="fractal" style="--h:275"><canvas data-p="bh"></canvas><div class="txt"><h2 data-i="t102"></h2><p data-i="d102"></p><span class="kind"><span data-i="k102"></span> <span class="only" data-i="only"></span></span></div></a></li>
-    <li data-tags="space game"><a href="#" data-demo="waves" style="--h:195"><canvas data-p="light"></canvas><div class="txt"><h2 data-i="t103"></h2><p data-i="d103"></p><span class="kind"><span data-i="k103"></span> <span class="only" data-i="only"></span></span></div></a></li>
 
     <li data-tags="body time"><a href="kac-kez-atti.html" style="--h:356"><canvas data-p="heart"></canvas><div class="txt"><h2 data-i="t1"></h2><p data-i="d1"></p><span class="kind"><span data-i="k1"></span> <span class="only" data-i="only"></span></span></div></a></li>
     <li data-tags="body game"><a href="refleks.html" style="--h:125"><canvas data-p="reflex"></canvas><div class="txt"><h2 data-i="t10"></h2><p data-i="d10"></p><span class="kind"><span data-i="k10"></span> <span class="only" data-i="only"></span></span></div></a></li>
@@ -141,6 +138,10 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
     <li data-tags="body game"><a href="degisim-korlugu.html" style="--h:210"><canvas data-p="change"></canvas><div class="txt"><h2 data-i="t64"></h2><p data-i="d64"></p><span class="kind"><span data-i="k64"></span> <span class="only" data-i="only"></span></span></div></a></li>
   
 
+
+    <li data-tags="space num game"><a href="#" data-demo="climate" style="--h:145"><canvas data-p="space"></canvas><div class="txt"><h2 data-i="t101"></h2><p data-i="d101"></p><span class="kind"><span data-i="k101"></span> <span class="only" data-i="only"></span></span></div></a></li>
+    <li data-tags="space game"><a href="#" data-demo="fractal" style="--h:275"><canvas data-p="bh"></canvas><div class="txt"><h2 data-i="t102"></h2><p data-i="d102"></p><span class="kind"><span data-i="k102"></span> <span class="only" data-i="only"></span></span></div></a></li>
+    <li data-tags="space game"><a href="#" data-demo="waves" style="--h:195"><canvas data-p="light"></canvas><div class="txt"><h2 data-i="t103"></h2><p data-i="d103"></p><span class="kind"><span data-i="k103"></span> <span class="only" data-i="only"></span></span></div></a></li>
   </ul>
   
 <section id="aha-demo" class="demo-shell" hidden role="dialog" aria-modal="true" aria-labelledby="demo-title">
@@ -218,7 +219,7 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
       t62:'Bekleyebilir misin?', d62:'Şimdi bir tane mi, sonra iki tane mi? Ünlü deneyin hikâyesi bildiğinden farklı.', k62:'Deney',
       t63:'Sana Özel', d63:'Birkaç soru, sonra kişilik analizin. Sonunda küçük bir itirafımız olacak.', k63:'Deney',
       t64:'Değişim Körlüğü', d64:'Resim gözünün önünde değişiyor. Bulmak sandığından çok daha zor.', k64:'Deney',
-            t101:'Bir Gezegen, Farklı Gelecekler', d101:'Emisyonları ve enerji kaynaklarını değiştir; basitleştirilmiş iklim senaryolarını keşfet.', k101:'İklim simülasyonu', t102:'Sonsuz Yakınlaştırma', d102:'Mandelbrot fraktalının içine yakınlaş ve matematiksel desenleri keşfet.', k102:'Fraktal gezgini', t103:'Dalgaların Girişimi', d103:'Dalga boyunu ve yarık aralığını değiştir; girişim desenini izle.', k103:'Fizik deneyi',
+            t101:'Bir Gezegen, Farklı Gelecekler', d101:'Emisyonları ve enerji kaynaklarını değiştir; basitleştirilmiş iklim senaryolarını keşfet.', k101:'İklim simülasyonu', t102:'Sonsuz Yakınlaştırma', d102:'Mandelbrot fraktalının içine yakınlaş ve matematiksel desenleri keşfet.', k102:'Fraktal gezgini', t103:'Sezgilerin Sınırları', d103:'İlk tahminini sorgula; dalga boyu ve yarık aralığını değiştirerek girişim desenini keşfet.', k103:'Fizik deneyi',
 f_all:'Hepsi', f_body:'Vücut', f_er:'Acil tıp', f_space:'Uzay ve fizik', f_time:'Zaman', f_num:'Sayılar', f_game:'Oyun',
       only:'', foot:'Bilgilendirme amaçlıdır, tıbbi tavsiye değildir. Acil bir durumda 112’yi ara.', title:'Aha' },
     en:{ lede:'Small interactive pages about science, the body and time.',
@@ -286,7 +287,7 @@ f_all:'Hepsi', f_body:'Vücut', f_er:'Acil tıp', f_space:'Uzay ve fizik', f_tim
       t62:'Can You Wait?', d62:'One now or two later? The famous study is not what you were told.', k62:'Experiment',
       t63:'Just for You', d63:'A few questions, then your personality profile. We have a confession at the end.', k63:'Experiment',
       t64:'Change Blindness', d64:'The picture changes right in front of you. Finding it is far harder than you think.', k64:'Experiment',
-            t101:'One Planet, Different Futures', d101:'Change emissions and energy sources to explore simplified climate scenarios.', k101:'Climate simulator', t102:'The Infinite Zoom', d102:'Zoom into the Mandelbrot fractal and explore mathematical patterns.', k102:'Fractal explorer', t103:'Wave Interference', d103:'Change wavelength and slit spacing to explore the interference pattern.', k103:'Physics experiment',
+            t101:'One Planet, Different Futures', d101:'Change emissions and energy sources to explore simplified climate scenarios.', k101:'Climate simulator', t102:'The Infinite Zoom', d102:'Zoom into the Mandelbrot fractal and explore mathematical patterns.', k102:'Fractal explorer', t103:'Break the Laws of Intuition', d103:'Question your first guess. Change wavelength and slit spacing to explore interference.', k103:'Physics experiment',
 f_all:'All', f_body:'Body', f_er:'Emergency medicine', f_space:'Space and physics', f_time:'Time', f_num:'Numbers', f_game:'Games',
       only:'(Turkish for now)', foot:'For information only, not medical advice. In an emergency, call your local emergency number.', title:'Aha' }
   };
@@ -1020,13 +1021,13 @@ frame(t.climate,t.ci,`<canvas id="cvcl" class="demo-visual" width="800" height="
 <div class="demo-result"><strong>${t.out}: <span id="score"></span>/100</strong><p>${t.climatenote}</p></div></div>`);
 const cv=document.getElementById('cvcl'),ctx=cv.getContext('2d'),e=document.getElementById('em'),c=document.getElementById('ce'),y=document.getElementById('yr');
 function paint(){let E=+e.value,C=+c.value,Y=+y.value,s=Math.max(0,Math.min(100,Math.round(20+E*.72-C*.48+(Y-10)*.28)));document.getElementById('emo').textContent=E+'%';document.getElementById('ceo').textContent=C+'%';document.getElementById('yro').textContent=Y;document.getElementById('score').textContent=s;
-let g=ctx.createLinearGradient(0,0,0,450);g.addColorStop(0,'#14253b');g.addColorStop(1,'#305e69');ctx.fillStyle=g;ctx.fillRect(0,0,800,450);ctx.fillStyle='#d7e5e8';ctx.beginPath();ctx.arc(400,250,112,0,7);ctx.fill();ctx.save();ctx.beginPath();ctx.arc(400,250,112,0,7);ctx.clip();for(let i=0;i<12;i++){ctx.fillStyle=['#3b8c79','#74a56d','#b7c57a'][i%3];ctx.beginPath();ctx.ellipse((i*97+30)%800,(i*53+Y*2)%450,35+i%3*18,20+i%4*7,i*.7,0,7);ctx.fill()}ctx.fillStyle='rgba(220,94,47,'+(.05+s/150)+')';ctx.fillRect(0,0,800,450);ctx.restore();ctx.fillStyle='#fff';ctx.font='700 32px system-ui';ctx.fillText(s<35?(en()?'Lower relative pressure':'Görece düşük baskı'):s>68?(en()?'Higher relative pressure':'Görece yüksek baskı'):(en()?'Moderate':'Orta'),32,405)}
+const css=getComputedStyle(document.documentElement),bg=css.getPropertyValue('--prev').trim(),ink=css.getPropertyValue('--ink').trim(),muted=css.getPropertyValue('--muted').trim();ctx.fillStyle=bg;ctx.fillRect(0,0,800,450);ctx.fillStyle=css.getPropertyValue('--line').trim();ctx.beginPath();ctx.arc(400,220,112,0,7);ctx.fill();ctx.fillStyle='#78999d';ctx.beginPath();ctx.arc(400,220,104,0,7);ctx.fill();ctx.save();ctx.beginPath();ctx.arc(400,220,104,0,7);ctx.clip();for(let i=0;i<12;i++){ctx.fillStyle=['#a9bdb2','#d0d5c4','#7d9b91'][i%3];ctx.beginPath();ctx.ellipse((i*97+30)%800,(i*53+Y*2)%450,35+i%3*18,20+i%4*7,i*.7,0,7);ctx.fill()}ctx.fillStyle='rgba(166,119,94,'+(.03+s/250)+')';ctx.fillRect(0,0,800,450);ctx.restore();ctx.fillStyle=ink;ctx.font='600 22px system-ui';ctx.fillText(s<35?(en()?'Lower relative pressure':'Görece düşük baskı'):s>68?(en()?'Higher relative pressure':'Görece yüksek baskı'):(en()?'Moderate':'Orta'),28,408);ctx.fillStyle=muted;ctx.font='14px system-ui';ctx.fillText(en()?'Illustrative scenario':'Temsili senaryo',28,430)}
 [e,c,y].forEach(x=>x.addEventListener('input',paint));paint();
 }
 if(active==='fractal'){
 fs={cx:-.5,cy:0,scale:3.2};frame(t.fractal,t.fi,`<canvas id="cvfr" class="demo-visual" width="800" height="450"></canvas><div class="demo-actions"><button class="demo-action" id="zi">${t.zin}</button><button class="demo-action" id="zo">${t.zout}</button><button class="demo-action" id="zr">${t.reset}</button></div><div class="demo-result"><p>${t.ft}</p></div>`);
 const cv=document.getElementById('cvfr'),ctx=cv.getContext('2d');
-function paint(){const w=cv.width,h=cv.height,img=ctx.createImageData(w,h),d=img.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){let cr=fs.cx+(x/w-.5)*fs.scale,ci=fs.cy+(y/h-.5)*fs.scale*h/w,zr=0,zi=0,n=0;while(zr*zr+zi*zi<4&&n<70){let q=zr*zr-zi*zi+cr;zi=2*zr*zi+ci;zr=q;n++}let i=(y*w+x)*4,v=n/70;d[i]=n===70?8:40+180*v;d[i+1]=n===70?12:90+110*Math.sin(v*8);d[i+2]=n===70?24:150+100*(1-v);d[i+3]=255}ctx.putImageData(img,0,0)}
+function paint(){const w=cv.width,h=cv.height,img=ctx.createImageData(w,h),d=img.data,isDark=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().toLowerCase()==='#111113';for(let y=0;y<h;y++)for(let x=0;x<w;x++){let cr=fs.cx+(x/w-.5)*fs.scale,ci=fs.cy+(y/h-.5)*fs.scale*h/w,zr=0,zi=0,n=0;while(zr*zr+zi*zi<4&&n<70){let q=zr*zr-zi*zi+cr;zi=2*zr*zi+ci;zr=q;n++}let i=(y*w+x)*4,v=n/70,shade=Math.round(90+85*Math.sin(v*5));if(n===70){d[i]=isDark?25:246;d[i+1]=isDark?25:246;d[i+2]=isDark?28:243}else{d[i]=shade-4;d[i+1]=shade+20;d[i+2]=shade+23}d[i+3]=255}ctx.putImageData(img,0,0)}
 cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;fs.cx+=(x-.5)*fs.scale;fs.cy+=(y-.5)*fs.scale*cv.height/cv.width;fs.scale*=.55;paint()});
 document.getElementById('zi').onclick=()=>{fs.scale*=.55;paint()};document.getElementById('zo').onclick=()=>{fs.scale=Math.min(4,fs.scale/.55);paint()};document.getElementById('zr').onclick=()=>{fs={cx:-.5,cy:0,scale:3.2};paint()};paint();
 }
@@ -1035,7 +1036,7 @@ frame(t.waves,t.wi,`<canvas id="cvwa" class="demo-visual" width="800" height="45
 <div class="demo-control"><label for="wl"><span>${t.wl}</span><output id="wlo">35</output></label><input id="wl" type="range" min="12" max="65" value="35"></div>
 <div class="demo-control"><label for="sp"><span>${t.sp}</span><output id="spo">100</output></label><input id="sp" type="range" min="40" max="180" value="100"></div></div><div class="demo-result"><p>${t.wt}</p></div>`);
 const cv=document.getElementById('cvwa'),ctx=cv.getContext('2d'),wl=document.getElementById('wl'),sp=document.getElementById('sp');
-function paint(){const W=cv.width,H=cv.height,L=+wl.value,S=+sp.value;document.getElementById('wlo').textContent=L;document.getElementById('spo').textContent=S;ctx.fillStyle='#101522';ctx.fillRect(0,0,W,H);const sx=145,y1=H/2-S*.65,y2=H/2+S*.65;ctx.strokeStyle='#dce5ef';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(sx,0);ctx.lineTo(sx,y1-8);ctx.moveTo(sx,y1+8);ctx.lineTo(sx,y2-8);ctx.moveTo(sx,y2+8);ctx.lineTo(sx,H);ctx.stroke();for(const y of [y1,y2])for(let r=L;r<900;r+=L){ctx.strokeStyle='rgba(101,205,224,'+Math.max(.08,.48-r/1200)+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(sx,y,r,-Math.PI/2,Math.PI/2);ctx.stroke()}const ix=630,top=36,ht=378;for(let y=0;y<ht;y++){const th=(y/ht-.5)*1.15,I=Math.cos(Math.PI*S*Math.sin(th)/L)**2;ctx.fillStyle='rgba(245,248,255,'+(.04+.95*I)+')';ctx.fillRect(ix,top+y,42,1.5)}ctx.fillStyle='#eaf4ff';ctx.font='600 19px system-ui';ctx.fillText(en()?'Two slits':'İki yarık',55,420);ctx.fillText(en()?'Fringe pattern':'Saçak deseni',590,420)}
+function paint(){const W=cv.width,H=cv.height,L=+wl.value,S=+sp.value,css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--ink').trim(),muted=css.getPropertyValue('--muted').trim(),bg=css.getPropertyValue('--prev').trim();document.getElementById('wlo').textContent=L;document.getElementById('spo').textContent=S;ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);const sx=145,y1=H/2-S*.65,y2=H/2+S*.65;ctx.strokeStyle=muted;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(sx,0);ctx.lineTo(sx,y1-8);ctx.moveTo(sx,y1+8);ctx.lineTo(sx,y2-8);ctx.moveTo(sx,y2+8);ctx.lineTo(sx,H);ctx.stroke();for(const y of [y1,y2])for(let r=L;r<900;r+=L){ctx.strokeStyle='rgba(114,155,163,'+Math.max(.08,.42-r/1200)+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(sx,y,r,-Math.PI/2,Math.PI/2);ctx.stroke()}const ix=630,top=36,ht=378;for(let y=0;y<ht;y++){const th=(y/ht-.5)*1.15,I=Math.cos(Math.PI*S*Math.sin(th)/L)**2;ctx.fillStyle='rgba(114,155,163,'+(.08+.78*I)+')';ctx.fillRect(ix,top+y,42,1.5)}ctx.fillStyle=ink;ctx.font='600 19px system-ui';ctx.fillText(en()?'Two slits':'İki yarık',55,420);ctx.fillStyle=muted;ctx.fillText(en()?'Fringe pattern':'Saçak deseni',590,420)}
 [wl,sp].forEach(x=>x.addEventListener('input',paint));paint();
 }
 }
