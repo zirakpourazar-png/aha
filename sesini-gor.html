@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sesini Gör</title>
+<meta name="description" content="Konuş, ıslık çal, bağır. Sesin ekranda dalga dalga görünsün; ne kadar tiz, ne kadar yüksek?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0E14;--ink:#E9ECF4;--muted:#8E97A8;--card:#141A22;--line:#232B37;--a:#4FD1C5;--b:#F0A04A;--c:#E05A7A;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45;overflow-x:hidden}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-weight:700;font-size:clamp(40px,9vw,98px);line-height:.95;letter-spacing:-.045em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:32em;color:var(--muted)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#070A0F;margin:1em 0 10px}
+.stage canvas{display:block;width:100%;height:clamp(240px,38vh,340px)}
+.btn{font:inherit;font-weight:800;font-size:18px;padding:15px 24px;min-height:58px;border-radius:999px;border:0;background:var(--a);color:#06231F;cursor:pointer;width:100%}
+.btn.sec{background:transparent;border:2px solid var(--line);color:var(--ink);font-size:16px;min-height:52px}
+button:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media (min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card b{display:block;font-family:"Space Mono",monospace;font-size:clamp(20px,4vw,28px);line-height:1.05}
+.card span{color:var(--muted);font-size:13.5px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.tabs button{font:inherit;font-weight:600;font-size:14.5px;padding:9px 13px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 1.4em}
+.chal h2{margin:0 0 .3em;font-size:19px}
+.chal p{margin:0 0 .6em;color:var(--muted);font-size:15px}
+.chal .score{font-family:"Space Mono",monospace;font-weight:700;font-size:clamp(24px,5vw,36px);line-height:1.05}
+.facts h2{font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em;letter-spacing:-.02em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Sesini Gör</h1>
+    <p class="lede">Mikrofonu aç, konuş, ıslık çal, şarkı söyle. Sesin ekranda dalga ve renk olarak görünsün; ne kadar tiz ve ne kadar yüksek olduğunu ölç.</p>
+  </header>
+  <main>
+    <div class="tabs" id="tabs"></div>
+    <div class="stage"><canvas id="cv" role="img" aria-label="Sesin canlı görüntüsü"></canvas></div>
+    <button class="btn" id="start" type="button">Mikrofonu aç</button>
+    <div class="grid">
+      <div class="card"><b id="pitch">—</b><span>frekans</span></div>
+      <div class="card"><b id="note">—</b><span>en yakın nota</span></div>
+      <div class="card"><b id="level">—</b><span>bağıl ses şiddeti</span></div>
+      <div class="card"><b id="peak">—</b><span>bu oturumdaki en tiz sesin</span></div>
+    </div>
+    <section class="chal">
+      <h2>Meydan okuma: tek nefeste ne kadar?</h2>
+      <p>Bir nota tuttur ve bırakmadan devam et. Sesin kesildiğinde süre durur.</p>
+      <p class="score" id="hold">0,0 saniye</p>
+      <p class="score" id="best" style="font-size:18px;color:var(--muted)">En iyi: 0,0 saniye</p>
+      <button class="btn sec" id="resetBest" type="button">Rekoru sıfırla</button>
+    </section>
+    <section class="facts">
+      <h2>Sesin neden böyle görünüyor?</h2>
+      <p>Ses, havadaki basınç dalgalarıdır. Dalganın saniyedeki tekrar sayısına frekans denir ve tizliği belirler. Erkek konuşma sesi genellikle 85-180 hertz, kadın sesi 165-255 hertz aralığındadır. Islık ise çoğu insanda 1.000 hertzin üstüne çıkar; bu yüzden ekrandaki dalga sıklaşır.</p>
+      <h2>Aynı notayı farklı duyman</h2>
+      <p>Bir keman ile bir flüt aynı notayı çaldığında frekans aynıdır, ama sesleri farklı duyulur. Fark, ana frekansın üstüne binen <b>harmoniklerdedir</b>. Ekrandaki renkli sütunlar bunu gösterir: tek bir tepe değil, bir tepe ve onun katları.</p>
+      <h2>Yüksek ses kulağı yorar</h2>
+      <p>Ses şiddeti logaritmik ölçülür: her 10 desibel, algılanan yüksekliğin kabaca iki katına çıkması demektir. 85 desibelin üstündeki sürekli maruziyet zamanla kalıcı işitme kaybı yapabilir; konser ve kulaklık sesleri bu sınırı kolayca aşar.</p>
+    </section>
+    <p class="fine">Ses şiddeti burada gerçek desibel olarak ölçülemez; cihazın mikrofonuna göre değişen bağıl bir değer gösterilir. Frekans ölçümü ortam gürültüsünden etkilenir. Mikrofon verisi yalnızca tarayıcında işlenir, hiçbir yere gönderilmez ve kaydedilmez. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 600, H = 300, ac = null, an = null, buf = null, freqBuf = null, running = false, mode = 0;
+  let peak = 0, holdStart = 0, hold = 0, best = 0, lastLoud = 0;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 300; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  const MODES = ['Dalga', 'Frekans sütunları', 'Boyalı iz'];
+  MODES.forEach((n, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    b.addEventListener('click', () => { mode = i; trail.length = 0; paintTabs(); }); $('tabs').appendChild(b); });
+  function paintTabs(){ [...$('tabs').children].forEach((b, i) => b.setAttribute('aria-pressed', i === mode ? 'true' : 'false')); }
+  paintTabs();
+  const NOTES = ['Do', 'Do#', 'Re', 'Re#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'Si'];
+  function noteOf(f){ const n = Math.round(12 * Math.log2(f / 440) + 69); return NOTES[(n % 12 + 12) % 12] + (Math.floor(n / 12) - 1); }
+  function autocorr(b, rate){
+    let rms = 0; for (let i = 0; i < b.length; i++) rms += b[i] * b[i];
+    rms = Math.sqrt(rms / b.length);
+    if (rms < .012) return [-1, rms];
+    let r1 = 0, r2 = b.length - 1;
+    for (let i = 0; i < b.length / 2; i++) if (Math.abs(b[i]) < .2){ r1 = i; break; }
+    for (let i = 1; i < b.length / 2; i++) if (Math.abs(b[b.length - i]) < .2){ r2 = b.length - i; break; }
+    const t = b.slice(r1, r2), c = new Array(t.length).fill(0);
+    for (let i = 0; i < t.length; i++) for (let j = 0; j < t.length - i; j++) c[i] += t[j] * t[j + i];
+    let d = 0; while (c[d] > c[d + 1]) d++;
+    let mx = -1, mi = -1;
+    for (let i = d; i < c.length; i++) if (c[i] > mx){ mx = c[i]; mi = i; }
+    if (mi <= 0) return [-1, rms];
+    return [rate / mi, rms];
+  }
+  const trail = [];
+  function draw(){
+    ctx.fillStyle = '#070A0F'; ctx.fillRect(0, 0, W, H);
+    if (!running){
+      ctx.fillStyle = css('--muted'); ctx.font = '600 15px "Space Grotesk", system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Mikrofonu açınca sesin burada görünecek', W / 2, H / 2); ctx.textAlign = 'left';
+      requestAnimationFrame(draw); return;
+    }
+    an.getFloatTimeDomainData(buf);
+    an.getByteFrequencyData(freqBuf);
+    const [f, rms] = autocorr(buf, ac.sampleRate);
+    const loud = Math.min(1, rms * 7);
+    if (f > 60 && f < 4000){
+      $('pitch').textContent = Math.round(f) + ' Hz';
+      $('note').textContent = noteOf(f);
+      if (f > peak){ peak = f; $('peak').textContent = Math.round(peak) + ' Hz'; }
+    } else { $('pitch').textContent = '—'; $('note').textContent = '—'; }
+    $('level').textContent = Math.round(loud * 100) + '%';
+    // tek nefes sayacı
+    if (loud > .12){ if (!holdStart) holdStart = performance.now(); hold = (performance.now() - holdStart) / 1000; }
+    else { if (holdStart && hold > best){ best = hold; $('best').textContent = 'En iyi: ' + best.toFixed(1).replace('.', ',') + ' saniye'; } holdStart = 0; hold = 0; }
+    $('hold').textContent = hold.toFixed(1).replace('.', ',') + ' saniye';
+    if (mode === 0){
+      ctx.lineWidth = 2.5; ctx.strokeStyle = `hsl(${170 + loud * 120} 80% 60%)`;
+      ctx.beginPath();
+      for (let i = 0; i < buf.length; i += 2){ const xx = i / buf.length * W, yy = H / 2 + buf[i] * H * .42;
+        i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+    } else if (mode === 1){
+      const n = 64, bw = W / n;
+      for (let i = 0; i < n; i++){
+        const vv = freqBuf[i * 2] / 255, h2 = vv * H * .9;
+        ctx.fillStyle = `hsl(${180 + i * 3} 85% ${35 + vv * 35}%)`;
+        ctx.fillRect(i * bw + 1, H - h2, bw - 2, h2);
+      }
+      ctx.fillStyle = css('--muted'); ctx.font = '600 11px "Space Grotesk", sans-serif';
+      ctx.fillText('pes', 6, H - 6); ctx.fillText('tiz', W - 26, H - 6);
+    } else {
+      if (f > 60 && f < 4000) trail.push({ f, loud });
+      if (trail.length > 220) trail.shift();
+      trail.forEach((p, i) => {
+        const xx = i / 220 * W;
+        const yy = H - (Math.log2(p.f / 60) / Math.log2(4000 / 60)) * H;
+        ctx.fillStyle = `hsl(${(p.f % 360)} 85% ${40 + p.loud * 40}%)`;
+        ctx.beginPath(); ctx.arc(xx, yy, 2 + p.loud * 9, 0, 7); ctx.fill();
+      });
+      ctx.fillStyle = css('--muted'); ctx.font = '600 11px "Space Grotesk", sans-serif';
+      ctx.fillText('tiz', 6, 14); ctx.fillText('pes', 6, H - 8);
+    }
+    requestAnimationFrame(draw);
+  }
+  $('start').addEventListener('click', async () => {
+    if (running){ running = false; $('start').textContent = 'Mikrofonu aç'; if (ac) ac.suspend(); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      await ac.resume();
+      const src = ac.createMediaStreamSource(stream);
+      an = ac.createAnalyser(); an.fftSize = 2048;
+      buf = new Float32Array(an.fftSize); freqBuf = new Uint8Array(an.frequencyBinCount);
+      src.connect(an);
+      running = true; $('start').textContent = 'Mikrofonu kapat';
+    } catch (e) {
+      $('start').textContent = 'Mikrofona erişilemedi';
+      $('pitch').textContent = '—';
+      alert('Mikrofon izni verilmedi ya da cihaz erişime kapalı. Tarayıcı ayarlarından izin verip tekrar deneyebilirsin.');
+    }
+  });
+  $('resetBest').addEventListener('click', () => { best = 0; peak = 0; $('best').textContent = 'En iyi: 0,0 saniye'; $('peak').textContent = '—'; });
+  window.addEventListener('resize', size);
+  size(); draw();
+})();
+</script>
+</body>
+</html>

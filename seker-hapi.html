@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Şeker Hapı</title>
+<meta name="description" content="Kendi plasebo denemeni kur: hapın rengini, fiyatını, veriliş biçimini seç ve 100 hastada ne olduğunu izle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F0F3F6;--ink:#131A21;--muted:#566370;--card:#FFFFFF;--line:#D2DAE2;--pl:#C2622E;--dr:#2F6FD8;--no:#B4452E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1116;--ink:#E6EDF3;--muted:#93A2AF;--card:#131B22;--line:#232E38;--pl:#E39160;--dr:#7FB0FF;--no:#EE7A5F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1116;--ink:#E6EDF3;--muted:#93A2AF;--card:#131B22;--line:#232E38;--pl:#E39160;--dr:#7FB0FF;--no:#EE7A5F;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Sora",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{padding:8vh 0 2vh}
+h1{margin:0;font-weight:800;font-size:clamp(50px,11vw,124px);line-height:.92;letter-spacing:-.05em}
+.lede{margin:.5em 0 0;font-size:clamp(19px,2.4vw,24px);line-height:1.35;max-width:28em;color:var(--muted)}
+.setup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:1.6em 0 14px}
+.setup h2{margin:0 0 .8em;font-size:20px}
+.grp{margin:0 0 16px}
+.grp .lab{font-weight:600;font-size:15.5px;margin:0 0 6px;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:7px}
+.seg button{font:inherit;font-weight:600;font-size:15px;padding:9px 13px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--dr);outline-offset:3px}
+.run{font:inherit;font-weight:800;font-size:18px;padding:14px 24px;min-height:56px;border-radius:999px;border:0;background:var(--dr);color:#fff;cursor:pointer}
+.run[disabled]{opacity:.5;cursor:default}
+.arms{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 14px}
+@media (min-width:720px){.arms{grid-template-columns:1fr 1fr}}
+.arm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.arm h3{margin:0 0 .2em;font-size:19px}
+.arm .sub{margin:0 0 .8em;color:var(--muted);font-size:15px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:0 0 12px}
+.dots i{aspect-ratio:1/1;border-radius:50%;background:var(--line);transition:background .18s}
+.dots i.ok{background:var(--pl)}
+.arm.d .dots i.ok{background:var(--dr)}
+.dots i.se{box-shadow:inset 0 0 0 3px var(--no)}
+.pct{font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1;font-variant-numeric:tabular-nums}
+.pct small{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:4px}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 2em}
+.verdict[hidden]{display:none}
+.verdict h2{margin:0 0 .4em;font-size:22px}
+.verdict p{margin:0 0 .8em}
+.verdict ul{margin:.4em 0 0;padding-left:1.1em;color:var(--muted)}
+.verdict li{margin:0 0 .5em}
+.facts h2{font-size:clamp(24px,3.2vw,30px);margin:1.4em 0 .4em;letter-spacing:-.02em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Şeker Hapı</h1>
+    <p class="lede">Kendi denemeni kur. 100 hastanın yarısına gerçek ağrı kesici, yarısına etkisiz hap vereceğiz. Ama hapın nasıl verildiğini sen belirleyeceksin.</p>
+  </header>
+  <main>
+    <section class="setup">
+      <h2>Denemeni kur</h2>
+      <div class="grp"><p class="lab">Nasıl veriliyor?</p><div class="seg" id="g-form"></div></div>
+      <div class="grp"><p class="lab">Hap nasıl görünüyor?</p><div class="seg" id="g-look"></div></div>
+      <div class="grp"><p class="lab">Hekim ne kadar vakit ayırıyor?</p><div class="seg" id="g-doc"></div></div>
+      <div class="grp"><p class="lab">Hastaya ne söyleniyor?</p><div class="seg" id="g-tell"></div></div>
+      <div class="grp"><p class="lab">Yan etkiler nasıl anlatılıyor?</p><div class="seg" id="g-warn"></div></div>
+      <button class="run" id="run" type="button">100 hastayı tedavi et</button>
+    </section>
+
+    <div class="arms">
+      <div class="arm p"><h3>Plasebo kolu</h3><p class="sub">Etkin madde yok</p><div class="dots" id="dp"></div><p class="pct" id="pp">—<small>ağrısı anlamlı azalan hasta</small></p></div>
+      <div class="arm d"><h3>İlaç kolu</h3><p class="sub">Gerçek ağrı kesici</p><div class="dots" id="dd"></div><p class="pct" id="pd">—<small>ağrısı anlamlı azalan hasta</small></p></div>
+    </div>
+
+    <section class="verdict" id="verdict" hidden>
+      <h2 id="vh"></h2>
+      <p id="vt"></p>
+      <ul id="vl"></ul>
+    </section>
+
+    <section class="facts">
+      <h2>Plasebo neyi iyileştirir, neyi iyileştirmez?</h2>
+      <p>Ağrı, bulantı, yorgunluk, kaşıntı ve uykusuzluk gibi <b>kişinin hissettiği</b> belirtilerde etkisi güçlüdür. Tümörü küçültmez, enfeksiyonu temizlemez, kırığı kaynatmaz. Hissi değiştirir, hastalığın seyrini çoğu zaman değiştirmez. Bu ayrımı bilmemek tehlikelidir: ciddi bir hastalıkta plaseboya güvenmek, gerçek tedaviyi geciktirir.</p>
+      <h2>"Sadece kafanda" değil</h2>
+      <p>Beklenti, beynin kendi ağrı kesici sistemlerini harekete geçirir. Bazı deneylerde plasebo etkisi, opioid sistemini bloke eden bir ilaç verildiğinde ortadan kalkar. Yani kafandaki beklenti, vücutta gerçek kimyasal karşılık üretir.</p>
+      <h2>Nosebo: aynı madalyonun öteki yüzü</h2>
+      <p>Yan etki beklentisi gerçek yan etki üretir. Kas ağrısı yüzünden kolesterol ilacını bırakan hastalarla yapılan bir çalışmada hastalar, dönüşümlü olarak ilaç, plasebo ve hiçbir şey aldıkları aylarda günlük ağrı puanı tuttu. Ağrı puanları ilaç ve plasebo aylarında neredeyse aynıydı; ikisi de hiçbir şey alınmayan aylardan yüksekti. Şikâyet gerçekti, kaynağı ilaç değildi.</p>
+    </section>
+    <p class="fine">Bu bir simülasyondur: sayılar, yapılmış çalışmalarda görülen <i>yönleri</i> yansıtan basitleştirilmiş bir modelden üretilir, gerçek bir denemenin tahmini değildir. Model, şu bulgulara dayanır: açık etiketli plasebonun yine de etki göstermesi (Kaptchuk, 2010), sahte cerrahinin gerçek diz artroskopisinden geri kalmaması (Moseley, NEJM 2002), pahalı denilen plasebonun daha etkili bulunması (Waber, JAMA 2008), hekimin ilgili tutumunun etkiyi artırması ve yan etki uyarısının şikâyetleri artırması (SAMSON, 2020). Bilgilendirme amaçlıdır, tedavi önerisi değildir.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const G = {
+    form: { label: 'form', opts: [['Hap', 0], ['Enjeksiyon', 8], ['Sahte işlem (cihaz/iğneleme)', 14]], v: 0 },
+    look: { label: 'look', opts: [['Sade beyaz hap', 0], ['Renkli, markalı kapsül', 5], ['"Pahalı, yeni nesil" denilen hap', 10]], v: 0 },
+    doc: { label: 'doc', opts: [['İki dakika, mesafeli', -6], ['Normal muayene', 0], ['Uzun, ilgili, açıklayıcı', 9]], v: 1 },
+    tell: { label: 'tell', opts: [['"Bu güçlü bir ağrı kesici"', 6], ['"Bu bir deneme, hangisini aldığınızı bilmiyoruz"', 0], ['"Bu hapta etkin madde yok, plasebo"', -8]], v: 1 },
+    warn: { label: 'warn', opts: [['Yan etki anlatılmıyor', 0], ['Kısaca söyleniyor', 8], ['Uzun uzun, korkutucu biçimde', 22]], v: 0 }
+  };
+  Object.entries(G).forEach(([k, g]) => {
+    const box = $('g-' + k);
+    g.opts.forEach(([txt], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = txt;
+      b.addEventListener('click', () => { g.v = i; paint(k); }); box.appendChild(b);
+    });
+    paint(k);
+  });
+  function paint(k){ [...$('g-' + k).children].forEach((b, i) => b.setAttribute('aria-pressed', i === G[k].v ? 'true' : 'false')); }
+  const dp = $('dp'), dd = $('dd');
+  [dp, dd].forEach(box => { for (let i = 0; i < 50; i++) box.appendChild(document.createElement('i')); });
+  let busy = false;
+  function rate(){
+    const base = 26;
+    const add = G.form.opts[G.form.v][1] + G.look.opts[G.look.v][1] + G.doc.opts[G.doc.v][1] + G.tell.opts[G.tell.v][1];
+    return Math.max(8, Math.min(72, base + add));
+  }
+  function seRate(){ return Math.max(2, Math.min(60, 4 + G.warn.opts[G.warn.v][1])); }
+  async function run(){
+    if (busy) return; busy = true; $('run').disabled = true; $('verdict').hidden = true;
+    [...dp.children, ...dd.children].forEach(d => d.className = '');
+    const pRate = rate(), dRate = Math.min(92, pRate + 26);
+    const pList = pick(pRate), dList = pick(dRate);
+    const se = seRate(), seP = pick(se), seD = pick(Math.min(75, se + 6));
+    let pn = 0, dn = 0;
+    for (let i = 0; i < 50; i++){
+      if (pList[i]) { dp.children[i].classList.add('ok'); pn++; }
+      if (seP[i]) dp.children[i].classList.add('se');
+      if (dList[i]) { dd.children[i].classList.add('ok'); dn++; }
+      if (seD[i]) dd.children[i].classList.add('se');
+      $('pp').innerHTML = `${pn * 2}%<small>ağrısı anlamlı azalan hasta</small>`;
+      $('pd').innerHTML = `${dn * 2}%<small>ağrısı anlamlı azalan hasta</small>`;
+      await new Promise(r => setTimeout(r, 26));
+    }
+    verdict(pn * 2, dn * 2, seP.filter(Boolean).length * 2, seD.filter(Boolean).length * 2);
+    busy = false; $('run').disabled = false;
+  }
+  function pick(pct){ const a = Array.from({ length: 50 }, () => Math.random() * 100 < pct); return a; }
+  function verdict(p, d, sp, sd){
+    $('vh').textContent = `Plasebo kolunda 100 hastanın ${p}'si, ilaç kolunda ${d}'si rahatladı.`;
+    const diff = d - p;
+    $('vt').textContent = `İlacın kendi katkısı aradaki fark kadar: ${diff} puan. Geri kalan ${p} puan, hapta hiçbir etkin madde olmadan ortaya çıktı. Bir ilacın "işe yaradığını" göstermek için plasebo koluyla karşılaştırmak zorunda olmamızın sebebi tam olarak bu.`;
+    const ul = $('vl'); ul.textContent = '';
+    const notes = [];
+    if (G.form.v === 2) notes.push('Sahte işlem seçtin: cerrahi ve işlem plasebosu, hap plasebosundan daha güçlüdür. Diz kireçlenmesinde yapılan bir çalışmada sahte ameliyat, gerçek artroskopiden geri kalmamıştı.');
+    if (G.form.v === 1) notes.push('Enjeksiyon seçtin: iğne, hapa göre daha "ciddi" algılandığı için beklentiyi ve etkiyi artırır.');
+    if (G.look.v === 2) notes.push('Pahalı dedin: aynı plasebo, pahalı olduğu söylendiğinde daha etkili bulunuyor. Renk, boyut ve marka da sonucu değiştiriyor.');
+    if (G.doc.v === 0) notes.push('Hekimi mesafeli seçtin: ilgi ve açıklama azaldığında plasebo yanıtı düşüyor. Hekimin tavrı tedavinin bir parçası.');
+    if (G.doc.v === 2) notes.push('Hekime uzun vakit ayırttın: ilgili ve açıklayıcı görüşme, plasebo yanıtını belirgin biçimde artırıyor.');
+    if (G.tell.v === 2) notes.push('Hastaya açıkça "bu plasebo" dedin ve etki tamamen kaybolmadı. Açık etiketli plasebo çalışmalarında da böyle: hasta bilse bile şikâyetler azalabiliyor. Demek ki etkinin tamamı kandırılmaya bağlı değil.');
+    if (G.warn.v === 2) notes.push(`Yan etkileri korkutucu biçimde anlattın: plasebo kolunda hastaların ${sp}'si yan etki bildirdi. Hiçbiri etkin madde almamıştı. Buna nosebo denir; şikâyet gerçek, kaynağı beklenti.`);
+    else notes.push(`Plasebo kolunda yan etki bildiren hasta oranı: ${sp}. Bu hastalar etkin madde almadı.`);
+    notes.forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    $('verdict').hidden = false;
+  }
+  $('run').addEventListener('click', run);
+})();
+</script>
+</body>
+</html>

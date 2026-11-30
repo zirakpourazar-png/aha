@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salgın</title>
+<meta name="description" content="Bir kişiye virüs bırak, yayılmasını izle. Aşıyı, maskeyi ve izolasyonu sen ayarla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFF2F3;--ink:#12191C;--muted:#566268;--card:#FFFFFF;--line:#D3DBDE;--s:#7C8B94;--i:#D6283B;--r:#2E7D5B;--v:#2F6FD8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1113;--ink:#E6EDEF;--muted:#93A2A8;--card:#121A1D;--line:#222E33;--s:#5B6A72;--i:#FF5A6A;--r:#5FC79B;--v:#7FB0FF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1113;--ink:#E6EDEF;--muted:#93A2A8;--card:#121A1D;--line:#222E33;--s:#5B6A72;--i:#FF5A6A;--r:#5FC79B;--v:#7FB0FF;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{padding:3.5vh 0 1vh}
+h1{margin:0;font-weight:700;font-size:clamp(34px,7vw,70px);line-height:.95;letter-spacing:-.04em}
+.lede{margin:.35em 0 0;font-size:clamp(16px,2vw,19px);line-height:1.35;max-width:34em;color:var(--muted)}
+.lab{margin:1em 0 10px}
+.city{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.city canvas{display:block;width:100%;height:clamp(240px,38vh,360px);cursor:crosshair}
+.panel{display:grid;gap:10px;grid-template-columns:1fr;margin:0 0 12px}
+@media (min-width:760px){.panel{grid-template-columns:1fr 1fr}}
+.panel .box{padding:14px}
+.ctls{display:grid;gap:10px 18px;grid-template-columns:1fr 1fr}
+@media (max-width:560px){.ctls{grid-template-columns:1fr}}
+.actions{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0 0 12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box h2{margin:0 0 .5em;font-size:18px}
+.ctl{margin:0 0 12px}
+.ctl .t{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:2px}
+.ctl .t b{font-variant-numeric:tabular-nums}
+.ctl .hint{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.35}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.presets button{font:inherit;font-weight:600;font-size:13.5px;padding:7px 11px;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--v);margin:0}
+.btn{font:inherit;font-weight:700;font-size:16px;padding:12px 18px;min-height:50px;border-radius:10px;border:0;background:var(--i);color:#fff;cursor:pointer;width:100%}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats p{margin:0}
+.stats b{display:block;font-weight:700;font-size:20px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:13.5px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:8px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 1.2em}
+.chart canvas{display:block;width:100%;height:110px}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 2em}
+.verdict[hidden]{display:none}
+.verdict h2{margin:0 0 .3em;font-size:21px}
+.verdict p{margin:0 0 .6em}
+.facts h2{font-size:clamp(23px,3vw,30px);margin:1.4em 0 .4em;letter-spacing:-.02em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Salgın</h1>
+    <p class="lede">Beş yüz kişilik bir kasaba. Birine grip virüsü bırak ve yayılmasını izle. Aşı, maske ve izolasyonu sen ayarlıyorsun; hastane kapasitesi sabit.</p>
+  </header>
+  <main>
+    <section class="lab">
+      <div class="city"><canvas id="cv" role="img" aria-label="Kasabadaki insanlar ve bulaşma"></canvas></div>
+    </section>
+
+    <div class="actions">
+      <button class="btn" id="go" type="button">Virüsü bırak</button>
+      <button class="btn sec" id="reset" type="button">Sıfırla</button>
+    </div>
+
+    <div class="panel">
+      <div class="box">
+        <h2>Virüs</h2>
+        <div class="presets" id="presets"></div>
+        <div class="ctls">
+          <div class="ctl"><div class="t"><span>Ne kadar bulaşıcı?</span><b id="r0v">2,5 kişi</b></div><input type="range" id="r0" min="1" max="6" step="0.1" value="2.5" aria-label="Bir hastanın kaç kişiye bulaştırdığı"><p class="hint" id="r0h">Bir hasta, kimse bağışık değilken ortalama kaç kişiye bulaştırıyor?</p></div>
+          <div class="ctl"><div class="t"><span>Hastalık kaç gün sürüyor?</span><b id="dv">7 gün</b></div><input type="range" id="dur" min="3" max="14" step="1" value="7" aria-label="Hastalık süresi"><p class="hint">Bu süre boyunca hasta bulaştırabiliyor.</p></div>
+        </div>
+      </div>
+      <div class="box">
+        <h2>Önlemler</h2>
+        <div class="ctls">
+          <div class="ctl"><div class="t"><span>Kasabanın ne kadarı aşılı?</span><b id="vv">%0</b></div><input type="range" id="vac" min="0" max="95" step="1" value="0" aria-label="Aşılı oranı"></div>
+          <div class="ctl"><div class="t"><span>Maske takan oranı</span><b id="mv">%0</b></div><input type="range" id="mask" min="0" max="90" step="1" value="0" aria-label="Maske"></div>
+          <div class="ctl" style="grid-column:1/-1"><div class="t"><span>Hastaların kaçı evde kalıyor?</span><b id="iv">%0</b></div><input type="range" id="iso" min="0" max="95" step="1" value="0" aria-label="İzolasyon"><p class="hint">Evde kalan hasta kimseye bulaştırmıyor.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" style="margin:0 0 14px">
+      <div class="stats">
+        <p><b id="day">0</b><span>gün</span></p>
+        <p><b id="inf" style="color:var(--i)">0</b><span>şu an hasta</span></p>
+        <p><b id="rec" style="color:var(--r)">0</b><span>iyileşen</span></p>
+        <p><b id="tot">0</b><span>toplam hastalanan</span></p>
+      </div>
+      <div class="legend"><span><i style="background:var(--s)"></i>sağlam</span><span><i style="background:var(--i)"></i>hasta</span><span><i style="background:var(--r)"></i>bağışık</span><span><i style="background:var(--v)"></i>aşılı</span></div>
+    </div>
+
+    <div class="chart"><canvas id="ch" role="img" aria-label="Günlere göre hasta sayısı ve hastane kapasitesi"></canvas></div>
+
+    <section class="verdict" id="verdict" hidden>
+      <h2 id="vh"></h2>
+      <p id="vt"></p>
+      <p id="vt2"></p>
+    </section>
+
+    <section class="facts">
+      <h2>Eşiği kendin bul</h2>
+      <p>Aşılı oranını yavaşça artır ve salgının bir anda söndüğü noktayı yakala. O nokta tesadüf değil. Mantığı şu: bir hasta ortalama 2,5 kişiye bulaştırıyorsa, bu 2,5 kişinin en az 1,5'i bağışıksa hastalık ortalama birden az kişiye geçer ve zincir kendi kendine kırılır. Yani kasabanın yaklaşık %60'ının bağışık olması yeter. Daha bulaşıcı bir virüste, mesela bir hasta 5 kişiye bulaştırıyorsa, bu oran %80'e çıkar. Kızamık çok bulaşıcı olduğu için çok yüksek aşı oranı ister; oran birkaç puan düştüğünde salgınlar geri döner. Bilimciler bir hastanın ortalama kaç kişiye bulaştırdığını gösteren bu sayıya <b>R₀</b> der; sayfadaki ilk kaydırıcı tam olarak budur.</p>
+      <h2>Eğriyi yaymak neden işe yarıyor?</h2>
+      <p>Grafikteki kesikli çizgi hastane kapasitesi. Toplam hastalanan sayısını değiştirmesen bile, eğriyi yayarsan aynı hastalar aynı anda değil, aylara dağılarak hastaneye gelir. Kapasitenin üstünde kalan her gün, tedavi edilemeyen hasta demektir. 2020'de dünyanın konuştuğu "eğriyi düzleştirmek" tam olarak bu.</p>
+      <h2>Bu bir oyun, ama modeli gerçek</h2>
+      <p>Buradaki mantık epidemiyolojinin temel modelidir: sağlam, hasta, iyileşmiş. Gerçek modellerde yaş grupları, temas ağları, bağışıklığın zamanla azalması ve virüsün değişmesi de hesaba katılır. Yine de eşik, zirve ve yayma davranışı bu basit hâliyle bile doğru yönü gösterir.</p>
+    </section>
+    <p class="fine">Basitleştirilmiş bir etmen tabanlı modeldir: 500 kişi rastgele hareket eder, temas mesafesinde bulaşma olasılığı R₀'a göre hesaplanır. Gerçek bir salgın tahmini değildir; parametreler gerçekçi aralıklarda seçilmiştir. Aşı burada tam koruma sağlıyormuş gibi modellenmiştir, gerçekte koruma kısmidir. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d'), ch = $('ch'), cc = ch.getContext('2d');
+  const N = 500, CAP = 40;           // hastane kapasitesi: aynı anda 40 hasta
+  let W = 600, H = 400, people = [], day = 0, running = false, hist = [], peak = 0, over = 0, t0 = 0;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){ [[cv, ctx], [ch, cc]].forEach(([c, x]) => { const d = Math.min(devicePixelRatio || 1, 2), r = c.getBoundingClientRect();
+    c.width = Math.round((r.width || 600) * d); c.height = Math.round((r.height || 200) * d); x.setTransform(d, 0, 0, d, 0, 0); });
+    const r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 400; }
+  const P = () => ({ r0: +$('r0').value, dur: +$('dur').value, vac: +$('vac').value / 100, mask: +$('mask').value / 100, iso: +$('iso').value / 100 });
+  function init(){
+    size(); const p = P(); people = []; day = 0; hist = []; peak = 0; over = 0; running = false;
+    for (let i = 0; i < N; i++){
+      const vac = Math.random() < p.vac;
+      people.push({ x: Math.random() * W, y: Math.random() * H, a: Math.random() * 6.28,
+        st: vac ? 'v' : 's', t: 0, iso: false, sp: .25 + Math.random() * .35 });
+    }
+    $('verdict').hidden = true; $('go').textContent = 'Virüsü bırak'; stats(); draw(); chart();
+  }
+  function seed(){
+    const c = people.filter(p => p.st === 's');
+    if (!c.length) return;
+    for (let k = 0; k < 3 && c.length; k++){
+      const p = c.splice(Math.floor(Math.random() * c.length), 1)[0];
+      p.st = 'i'; p.t = 0; p.iso = Math.random() < P().iso;
+    }
+    running = true; t0 = performance.now(); $('go').textContent = 'Duraklat';
+  }
+  cv.addEventListener('click', e => {
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    let best = null, bd = 1e9;
+    people.forEach(p => { const d = Math.hypot(p.x - x, p.y - y); if (d < bd){ bd = d; best = p; } });
+    if (best && bd < 30 && best.st === 's'){ best.st = 'i'; best.t = 0; best.iso = Math.random() < P().iso; running = true; $('go').textContent = 'Duraklat'; }
+  });
+  let acc = 0;
+  function step(dt){
+    const p = P();
+    const contactR = 9;
+    // R0 → temas başına bulaşma olasılığı (kaba kalibrasyon)
+    // temas başına bulaşma olasılığı: R0'ı hastalık süresine ve ortalama komşu sayısına göre kalibre ediyoruz
+    const beta = (p.r0 / p.dur) * 0.08 * (1 - p.mask * .55);
+    people.forEach(a => {
+      if (a.st === 'i' && a.iso) return;
+      a.a += (Math.random() - .5) * .6;
+      a.x += Math.cos(a.a) * a.sp * dt * 60; a.y += Math.sin(a.a) * a.sp * dt * 60;
+      if (a.x < 4 || a.x > W - 4){ a.a = Math.PI - a.a; a.x = Math.max(4, Math.min(W - 4, a.x)); }
+      if (a.y < 4 || a.y > H - 4){ a.a = -a.a; a.y = Math.max(4, Math.min(H - 4, a.y)); }
+    });
+    const inf = people.filter(x => x.st === 'i');
+    inf.forEach(a => {
+      if (a.iso) return;
+      people.forEach(b => {
+        if (b.st !== 's') return;
+        if (Math.abs(a.x - b.x) > contactR || Math.abs(a.y - b.y) > contactR) return;
+        if (Math.random() < beta * dt * 60) { b.st = 'i'; b.t = 0; b.iso = Math.random() < p.iso; }
+      });
+    });
+    acc += dt;
+    if (acc > .5){ // yarım saniye = 1 gün
+      acc = 0; day++;
+      people.forEach(a => { if (a.st === 'i'){ a.t++; if (a.t >= p.dur) a.st = 'r'; } });
+      const now = people.filter(x => x.st === 'i').length;
+      hist.push(now); peak = Math.max(peak, now); if (now > CAP) over++;
+      if (!now) finish();
+      if (day > 400) finish();
+    }
+  }
+  function stats(){
+    const i = people.filter(p => p.st === 'i').length, r = people.filter(p => p.st === 'r').length;
+    $('day').textContent = day; $('inf').textContent = i; $('rec').textContent = r;
+    $('tot').textContent = i + r;
+  }
+  function draw(){
+    ctx.fillStyle = css('--card'); ctx.fillRect(0, 0, W, H);
+    people.forEach(p => {
+      ctx.fillStyle = p.st === 'i' ? css('--i') : p.st === 'r' ? css('--r') : p.st === 'v' ? css('--v') : css('--s');
+      ctx.globalAlpha = p.st === 'i' && p.iso ? .45 : 1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.st === 'i' ? 4 : 3, 0, 7); ctx.fill();
+      if (p.st === 'i' && !p.iso){ ctx.globalAlpha = .18; ctx.beginPath(); ctx.arc(p.x, p.y, 9, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = 1;
+    });
+  }
+  function chart(){
+    const r = ch.getBoundingClientRect(), w = r.width || 600, h = r.height || 150;
+    cc.clearRect(0, 0, w, h);
+    const maxY = Math.max(CAP * 1.6, peak * 1.15, 10), maxX = Math.max(60, hist.length);
+    cc.strokeStyle = css('--muted'); cc.setLineDash([5, 5]); cc.lineWidth = 1.5;
+    const capY = h - 18 - (CAP / maxY) * (h - 30);
+    cc.beginPath(); cc.moveTo(30, capY); cc.lineTo(w - 8, capY); cc.stroke(); cc.setLineDash([]);
+    cc.fillStyle = css('--muted'); cc.font = '600 11.5px "Space Grotesk", system-ui, sans-serif';
+    cc.fillText('hastane kapasitesi', 34, capY - 5);
+    cc.strokeStyle = css('--i'); cc.lineWidth = 2.5; cc.beginPath();
+    hist.forEach((v, i) => { const x = 30 + i / maxX * (w - 40), y = h - 18 - (v / maxY) * (h - 30); i ? cc.lineTo(x, y) : cc.moveTo(x, y); });
+    cc.stroke();
+    cc.fillStyle = css('--muted'); cc.fillText('gün', w - 28, h - 4); cc.fillText('hasta', 2, 14);
+  }
+  function finish(){
+    running = false; $('go').textContent = 'Virüsü bırak';
+    const tot = people.filter(p => p.st === 'r' || p.st === 'i').length;
+    const pct = Math.round(tot / N * 100), vpct = Math.round(P().vac * 100);
+    const need = Math.round((1 - 1 / P().r0) * 100);
+    $('vh').textContent = `${day} günde bitti. Kasabanın %${pct} kadarı hastalandı.`;
+    $('vt').textContent = `Zirvede aynı anda ${peak} kişi hastaydı; hastane kapasitesi ${CAP}. ${over ? `${over} gün boyunca kapasite aşıldı.` : 'Kapasite hiç aşılmadı.'}`;
+    const r0txt = P().r0.toLocaleString('tr-TR', { maximumFractionDigits: 1 });
+    $('vt2').textContent = pct < 10
+      ? `Salgın tutunamadı. Bir hasta ${r0txt} kişiye bulaştırabiliyorken zincirin kırılması için kasabanın kabaca %${need} kadarının bağışık olması yeterli; sen %${vpct} aşılamayla oraya yaklaşmışsın, kalanını maske ve evde kalma kapatmış.`
+      : `Bir hasta ${r0txt} kişiye bulaştırabiliyor. Zincirin kendiliğinden kırılması için kasabanın kabaca %${need} kadarının bağışık olması gerekiyordu; aşılı oran %${vpct}'ti, aradaki farkı insanlar hastalanarak kapattı. Aşı oranını yukarı çekip tekrar dene.`;
+    $('verdict').hidden = false;
+  }
+  let last = 0;
+  function loop(now){
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (running) step(dt);
+    draw(); stats(); chart();
+    requestAnimationFrame(loop);
+  }
+  ['r0', 'dur', 'vac', 'mask', 'iso'].forEach(id => $(id).addEventListener('input', () => {
+    const r0 = +$('r0').value;
+    $('r0v').textContent = r0.toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' kişi';
+    $('r0h').textContent = r0 < 1.6 ? 'Mevsimsel grip bu aralıkta.' : r0 < 3.2 ? 'Bir hasta ortalama bu kadar kişiye bulaştırıyor; birçok solunum yolu virüsü burada.' : r0 < 5 ? 'Oldukça bulaşıcı: suçiçeği bu aralığa yakın.' : 'Çok bulaşıcı: kızamık bu kadar ve daha fazlası.';
+    $('dv').textContent = $('dur').value + ' gün';
+    $('vv').textContent = '%' + $('vac').value; $('mv').textContent = '%' + $('mask').value; $('iv').textContent = '%' + $('iso').value;
+    if (!running && id === 'vac') init();
+  }));
+  $('go').addEventListener('click', () => {
+    if (running){ running = false; $('go').textContent = 'Devam et'; return; }
+    if (!people.some(p => p.st === 'i')) seed(); else { running = true; $('go').textContent = 'Duraklat'; }
+  });
+  [['Mevsimsel grip', 1.4, 5], ['Yaygın solunum virüsü', 2.6, 8], ['Kızamık gibi', 5.5, 8]].forEach(([n, r0, dur]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    b.addEventListener('click', () => { $('r0').value = r0; $('dur').value = dur; $('r0').dispatchEvent(new Event('input')); init(); });
+    $('presets').appendChild(b);
+  });
+  $('reset').addEventListener('click', init);
+  window.addEventListener('resize', () => { size(); });
+  init(); last = performance.now(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

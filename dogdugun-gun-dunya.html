@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doğduğun Gün Dünya</title>
+<meta name="description" content="Sen doğduğunda dünyada kaç kişi vardı, hava neydi, insanlar kaç yıl yaşıyordu? O günden beri neler değişti?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F1EC;--ink:#1A1813;--muted:#635E53;--card:#FFFFFF;--line:#E0DACC;--then:#8A6A3B;--now:#2F6F8F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13110C;--ink:#F1EDE3;--muted:#A89F8E;--card:#1C1912;--line:#332D22;--then:#D6AC6B;--now:#74B8D8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13110C;--ink:#F1EDE3;--muted:#A89F8E;--card:#1C1912;--line:#332D22;--then:#D6AC6B;--now:#74B8D8;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+header{padding:8vh 0 2vh}
+h1{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(46px,10vw,112px);line-height:.95;letter-spacing:-.03em}
+.lede{margin:.5em 0 0;font-size:clamp(19px,2.4vw,24px);line-height:1.35;max-width:28em;color:var(--muted)}
+.ask{margin:1.4em 0 0;display:flex;flex-direction:column;gap:6px;font-weight:600;max-width:16em}
+.ask input{font:inherit;font-size:19px;padding:11px 13px;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+.out[hidden]{display:none}
+.rows{display:grid;gap:12px;margin:1.6em 0 2em}
+.row{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.row h2{margin:0 0 .5em;font-size:18px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.pair .v{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(22px,4.2vw,32px);line-height:1.05;font-variant-numeric:tabular-nums}
+.pair .then .v{color:var(--then)} .pair .now .v{color:var(--now)}
+.pair small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.pair .arrow{color:var(--muted);font-size:20px}
+.pair .now{text-align:right}
+.row p.note{margin:.6em 0 0;color:var(--muted);font-size:15.5px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 2em}
+.big b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(34px,7vw,62px);line-height:1;font-variant-numeric:tabular-nums;color:var(--now)}
+.big p{margin:.3em 0 0;color:var(--muted)}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}.pair{grid-template-columns:1fr;gap:6px}.pair .now{text-align:left}.pair .arrow{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Doğduğun Gün Dünya</h1>
+    <p class="lede">Sen doğduğunda gezegende kaç kişi vardı, hava neydi, insanlar ortalama kaç yıl yaşıyordu? Doğum tarihini gir.</p>
+    <label class="ask" for="dob">Doğum tarihin<input type="date" id="dob" autocomplete="bday"></label>
+  </header>
+  <main class="out" id="out" hidden>
+    <div class="big"><b id="bornSince"></b><p id="bornTxt"></p></div>
+    <div class="rows" id="rows"></div>
+    <section class="facts">
+      <p><b>Neden bu kadar çok değişti?</b> Yirminci yüzyılın ortasından bu yana dünya nüfusu üç katına çıktı, ortalama yaşam süresi yaklaşık yirmi beş yıl uzadı ve atmosferdeki karbondioksit sanayi öncesi seviyenin çok üstüne taşındı. Bu üçü birbirinden bağımsız değil: aynı dönemde enerji kullanımı, gıda üretimi ve tıbbi bakım hep birlikte büyüdü.</p>
+      <p><b>Yaşam süresindeki artışın büyük kısmı çocukluktan geliyor.</b> Ortalama ömrün uzaması, yaşlıların çok daha uzun yaşamasından çok, bebek ve çocuk ölümlerinin düşmesinden kaynaklandı. Aşılar, temiz su ve antibiyotikler bu düşüşün başlıca sebepleri.</p>
+      <p><b>Karbondioksit ölçümü 1958'de başladı.</b> Hawaii'deki Mauna Loa gözlemevinde tutulan bu kesintisiz kayıt, iklim biliminin en uzun süreli veri setlerinden biri. Senin doğduğun günden bugüne olan fark, o eğrinin sana düşen parçası.</p>
+    </section>
+    <p class="fine">Değerler yıl ortası tahminlerine dayanır ve ara yıllar için hesaplanır: nüfus ve doğum sayıları Birleşmiş Milletler nüfus tahminlerinden, karbondioksit değerleri Mauna Loa yıllık ortalamalarından, yaşam süresi dünya ortalamalarından alınmıştır. Yaklaşık değerlerdir. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // [yıl, değer] — ara yıllar doğrusal hesaplanır
+  const POP = [[1950, 2536], [1960, 3035], [1970, 3700], [1980, 4458], [1990, 5327], [2000, 6149], [2010, 6957], [2020, 7841], [2025, 8230]]; // milyon
+  const TR = [[1950, 21], [1960, 27.5], [1970, 35.6], [1980, 44.1], [1990, 54.3], [2000, 63.2], [2010, 72.3], [2020, 83.4], [2025, 85.7]]; // milyon
+  const CO2 = [[1959, 316], [1970, 325.7], [1980, 338.8], [1990, 354.4], [2000, 369.5], [2010, 389.9], [2020, 414.2], [2025, 424]];
+  const LE = [[1950, 46.5], [1960, 50.9], [1970, 56.1], [1980, 60.2], [1990, 64], [2000, 66.6], [2010, 70.1], [2019, 72.6], [2023, 73.2], [2025, 73.5]];
+  const BIRTHS = [[1950, 97], [1960, 110], [1970, 121], [1980, 122], [1990, 136], [2000, 131], [2010, 138], [2020, 134], [2025, 131]]; // milyon/yıl
+  const at = (arr, y) => {
+    if (y <= arr[0][0]) return arr[0][1];
+    if (y >= arr[arr.length - 1][0]) return arr[arr.length - 1][1];
+    for (let i = 0; i < arr.length - 1; i++){
+      if (y >= arr[i][0] && y <= arr[i + 1][0]){
+        const f = (y - arr[i][0]) / (arr[i + 1][0] - arr[i][0]);
+        return arr[i][1] + (arr[i + 1][1] - arr[i][1]) * f;
+      }
+    }
+    return arr[arr.length - 1][1];
+  };
+  const nf = (x, d = 0) => x.toLocaleString('tr-TR', { maximumFractionDigits: d });
+  const now = new Date(), nowY = now.getFullYear() + now.getMonth() / 12;
+  function row(title, thenV, thenL, nowV, nowL, note){
+    const d = document.createElement('div'); d.className = 'row';
+    d.innerHTML = `<h2></h2><div class="pair"><div class="then"><span class="v"></span><small></small></div><span class="arrow">→</span><div class="now"><span class="v"></span><small></small></div></div><p class="note"></p>`;
+    d.querySelector('h2').textContent = title;
+    d.querySelector('.then .v').textContent = thenV; d.querySelector('.then small').textContent = thenL;
+    d.querySelector('.now .v').textContent = nowV; d.querySelector('.now small').textContent = nowL;
+    d.querySelector('.note').textContent = note;
+    return d;
+  }
+  function render(b){
+    const y = b.getFullYear() + b.getMonth() / 12;
+    const yrs = (Date.now() - b.getTime()) / (365.2425 * 86400000);
+    // o günden beri doğan insan sayısı
+    let born = 0;
+    for (let t = y; t < nowY; t += .05) born += at(BIRTHS, t) * .05;
+    const popThen = at(POP, y), popNow = at(POP, nowY);
+    const trThen = at(TR, y), trNow = at(TR, nowY);
+    const co2Then = at(CO2, y), co2Now = at(CO2, nowY);
+    const leThen = at(LE, y), leNow = at(LE, nowY);
+    // bugün yaşayanların kaçta kaçı senden sonra doğdu (kaba tahmin):
+    // o günkü nüfustan bugüne kalanları çıkarıyoruz
+    const survivors = popThen * Math.exp(-yrs / 55);
+    const share = Math.max(0, Math.min(95, (popNow - survivors) / popNow * 100));
+    $('bornSince').textContent = nf(born * 1e6) + ' kişi';
+    $('bornTxt').textContent = `Sen doğduğundan beri dünyaya bu kadar bebek geldi. Bugün yaşayan insanların kabaca %${nf(share)} kadarı senden sonra doğmuş. Sen doğduğun gün, bugünkü insanlığın büyük bölümü henüz yoktu.`;
+    const rows = $('rows'); rows.textContent = '';
+    rows.append(
+      row('Dünya nüfusu', nf(popThen / 1000, 2) + ' milyar', 'sen doğduğunda', nf(popNow / 1000, 2) + ' milyar', 'bugün',
+        `Sen doğduğundan beri dünyaya ${nf((popNow - popThen) / 1000, 2)} milyar kişi eklendi, yani nüfus ${nf(popNow / popThen, 2)} katına çıktı.`),
+      row('Türkiye nüfusu', nf(trThen, 1) + ' milyon', 'sen doğduğunda', nf(trNow, 1) + ' milyon', 'bugün',
+        `Aradaki fark ${nf(trNow - trThen, 1)} milyon kişi.`),
+      row('Ortalama yaşam süresi', nf(leThen, 1) + ' yıl', 'dünya ortalaması', nf(leNow, 1) + ' yıl', 'bugün',
+        `Sen doğduğundan bu yana ortalama ömür ${nf(leNow - leThen, 1)} yıl uzadı. Bu artışın büyük kısmı, yaşlıların daha uzun yaşamasından değil, çocuk ölümlerinin düşmesinden geliyor.`),
+      row('Atmosferdeki karbondioksit', nf(co2Then, 1) + ' ppm', 'sen doğduğunda', nf(co2Now, 1) + ' ppm', 'bugün',
+        `Fark ${nf(co2Now - co2Then, 1)} ppm. Sanayi öncesinde bu değer yaklaşık 280 ppm'di.`),
+      row('Dünya\'nın turu', nf(Math.floor(yrs)) + ' tur', 'Güneş çevresinde', nf(Math.floor(yrs * 365.2425)) + ' gün', 'toplam yaşadığın',
+        `Bu süre boyunca Dünya yörüngesinde yaklaşık ${nf(yrs * 940)} milyon kilometre yol aldın.`)
+    );
+    $('out').hidden = false;
+  }
+  const dob = $('dob'), t = new Date();
+  dob.max = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+  dob.min = '1950-01-01';
+  const set = v => { if (!v) return; const [y, m, d] = v.split('-').map(Number); const b = new Date(y, m - 1, d); if (!isFinite(b.getTime()) || b > new Date()) return; render(b); };
+  dob.addEventListener('change', () => set(dob.value));
+  dob.addEventListener('input', () => { if (dob.value.length === 10) set(dob.value); });
+})();
+</script>
+</body>
+</html>

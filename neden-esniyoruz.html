@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neden Esniyoruz?</title>
+<meta name="description" content="Kimse kesin bilmiyor. Ama bulaşıcı olduğu kesin: ekrana bak ve dayanabiliyor musun gör.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F1EC;--ink:#1A1813;--muted:#635E54;--card:#FFFFFF;--line:#E2DCCF;--acc:#9A6B3F;--ok:#2E7D5B;color-scheme:light;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13110D;--ink:#F1EDE4;--muted:#A89F8E;--card:#1C1914;--line:#332E24;--acc:#D6A86B;--ok:#5FC79B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13110D;--ink:#F1EDE4;--muted:#A89F8E;--card:#1C1914;--line:#332E24;--acc:#D6A86B;--ok:#5FC79B;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(40px,8.5vw,96px);line-height:.95;letter-spacing:-.03em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:33em;color:var(--muted)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);margin:1em 0 10px}
+.stage canvas{display:block;width:100%;height:clamp(250px,40vh,340px)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.btn{font:inherit;font-weight:800;font-size:17px;padding:14px 18px;min-height:56px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.res{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-left-color:var(--acc);border-radius:0 16px 16px 0;padding:16px;margin:0 0 14px}
+.res b{font-size:19px}
+.theories{display:grid;gap:10px;margin:0 0 1.4em}
+.th{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.th h3{margin:0 0 .2em;font-family:"Fraunces",Georgia,serif;font-size:19px}
+.th .ev{font-size:13.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.th p{margin:.4em 0 0;color:var(--muted);font-size:15.5px}
+.facts h2{font-family:"Fraunces",Georgia,serif;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Neden Esniyoruz?</h1>
+    <p class="lede">Bilim bunu hâlâ tam olarak bilmiyor. Ama bir şey kesin: bulaşıcı. Aşağıdaki deneyi başlat, ekrana bak ve kendini ne kadar tutabiliyorsun gör.</p>
+  </header>
+  <main>
+    <div class="stage"><canvas id="cv" role="img" aria-label="Esneyen yüz animasyonu"></canvas></div>
+    <div class="row">
+      <button class="btn" id="go" type="button">Deneyi başlat</button>
+      <button class="btn sec" id="hit" type="button" disabled>Esnedim!</button>
+    </div>
+    <div class="res" id="res">
+      <b id="rh">Hazır mısın?</b>
+      <p id="rp" style="margin:.3em 0 0;color:var(--muted)">Başlat'a bastığında karşındaki yüz esnemeye başlayacak. Esnediğin anda ikinci düğmeye bas.</p>
+    </div>
+    <div class="theories" id="theories"></div>
+    <section class="facts">
+      <h2>Anne karnında bile esniyoruz</h2>
+      <p>Esneme, doğumdan sonra öğrenilen bir davranış değil. Ultrasonla yapılan incelemelerde bebeklerin anne karnında, gebeliğin daha ilk üçte birinde esnediği görülüyor. Yani refleks, nefes almayı öğrenmeden önce yerleşmiş durumda.</p>
+      <h2>Bulaşıcılık türler arasında bile geçiyor</h2>
+      <p>Bulaşıcı esneme insanlarda yaklaşık dört-beş yaşından sonra belirginleşiyor; küçük çocuklarda ve otizmli bireylerin bir kısmında daha az görülüyor. Daha şaşırtıcı olanı: köpeklerin, sahipleri esnediğinde esnediği gösterildi. Bu bulgular esnemenin sosyal bir eşzamanlama işlevi olabileceğini düşündürüyor.</p>
+      <h2>Yorgunlukla ilgisi var ama uyku getirmiyor</h2>
+      <p>Esneme genellikle uyanıklığın değiştiği anlarda artar: uyanınca, uyumadan önce, sıkılınca ve dikkat dağıldığında. Yani esneme uykuya dalma işareti değil, uyanıklık durumunun yeniden ayarlandığı an olabilir. Paraşütçülerin atlamadan hemen önce, sporcuların yarış öncesi esnemesi bu yüzden sıra dışı değil.</p>
+      <h2>Kesin bilgi azlığı rahatsız edici değil</h2>
+      <p>Esneme, günlük hayatta sürekli karşılaştığımız ama bilimin hâlâ net bir açıklama veremediği birkaç şeyden biri. Kuramlar var, kanıtlar kısmi ve kimse "sebebi budur" diyemiyor. Bilimin çoğu alanı aslında böyle görünür: bilinenler değil, bilinmeyenler sınırı belirler.</p>
+    </section>
+    <p class="fine">Buradaki "deney" eğlencelik bir kendi kendine gözlemdir, bilimsel ölçüm değildir. Esneme sıklığında ani ve belirgin artış nadiren bazı nörolojik durumlarla ilişkilendirilebilir; kalıcı bir değişiklik fark edersen hekime danış. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 600, H = 320, t = 0, last = 0, running = false, t0 = 0, open = 0, cycles = 0, best = 0;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 320; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  const TH = [
+    ['Beyin soğutma', 'kısmi destek', 'Derin nefes ve çene kaslarının kasılması, beyne giden kanın sıcaklığını bir miktar düşürebilir. Bazı çalışmalar sıcak havada esnemenin azaldığını gösterdi; bazıları bu etkiyi bulamadı.'],
+    ['Uyanıklığı ayarlama', 'en çok kabul gören', 'Esneme, uykudan uyanıklığa ya da tersine geçişlerde yoğunlaşır. Beynin uyanıklık düzeyini yeniden kalibre eden bir geçiş refleksi olabilir.'],
+    ['Sosyal eşzamanlama', 'güçlü gözlemsel destek', 'Bulaşıcı esneme, grubun uyanıklık ve dinlenme ritmini birbirine uydurmaya yarıyor olabilir. Yakınlık arttıkça bulaşma olasılığı artıyor: en çok aile ve yakın arkadaşlardan bulaşıyor.'],
+    ['Oksijen alma', 'çürütüldü', 'Uzun süre "oksijen eksikliğinden esniyoruz" denildi. Deneylerde solunan havanın oksijen ve karbondioksit oranı değiştirildiğinde esneme sıklığı değişmedi. Bu açıklama artık geçerli sayılmıyor.']
+  ];
+  TH.forEach(([n, ev, p]) => {
+    const d = document.createElement('div'); d.className = 'th';
+    d.innerHTML = '<p class="ev"></p><h3></h3><p></p>';
+    d.querySelector('.ev').textContent = ev;
+    d.querySelector('h3').textContent = n;
+    d.querySelector('p:last-child').textContent = p;
+    $('theories').appendChild(d);
+  });
+  function face(x, y, s, o){
+    // kafa
+    ctx.fillStyle = '#E8C9A0'; ctx.strokeStyle = 'rgba(0,0,0,.12)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(x, y, s * .78, s * (1 + o * .07), 0, 0, 7); ctx.fill(); ctx.stroke();
+    // saç
+    ctx.fillStyle = '#4A382A'; ctx.beginPath(); ctx.ellipse(x, y - s * .72, s * .82, s * .42, 0, Math.PI, 0); ctx.fill();
+    // gözler: esnerken kısılır
+    const eh = s * .12 * (1 - o * .92);
+    ctx.fillStyle = '#2A2118';
+    [-1, 1].forEach(sg => {
+      ctx.beginPath(); ctx.ellipse(x + sg * s * .3, y - s * .12, s * .1, Math.max(1.2, eh), 0, 0, 7); ctx.fill();
+      if (o > .5){ ctx.strokeStyle = '#2A2118'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(x + sg * s * .2, y - s * .14); ctx.quadraticCurveTo(x + sg * s * .3, y - s * .2, x + sg * s * .4, y - s * .14); ctx.stroke(); }
+    });
+    // kaşlar yukarı
+    ctx.strokeStyle = '#4A382A'; ctx.lineWidth = 3;
+    [-1, 1].forEach(sg => { ctx.beginPath();
+      ctx.moveTo(x + sg * s * .18, y - s * .3 - o * s * .05);
+      ctx.quadraticCurveTo(x + sg * s * .3, y - s * .38 - o * s * .07, x + sg * s * .42, y - s * .3 - o * s * .04); ctx.stroke(); });
+    // ağız: esneme
+    const mh = s * (.08 + o * .52), mw = s * (.18 + o * .22);
+    ctx.fillStyle = '#7A3A38';
+    ctx.beginPath(); ctx.ellipse(x, y + s * (.42 + o * .1), mw, mh, 0, 0, 7); ctx.fill();
+    if (o > .25){ ctx.fillStyle = '#C96E6A';
+      ctx.beginPath(); ctx.ellipse(x, y + s * (.52 + o * .16), mw * .55, mh * .38, 0, 0, 7); ctx.fill(); }
+    // göz yaşı
+    if (o > .8){ ctx.fillStyle = 'rgba(140,200,235,.9)';
+      ctx.beginPath(); ctx.arc(x - s * .42, y - s * .02 + (o - .8) * s * .6, 3.4, 0, 7); ctx.fill(); }
+  }
+  function draw(dt){
+    ctx.fillStyle = css('--card'); ctx.fillRect(0, 0, W, H);
+    if (running){
+      const cyc = (t - t0) % 5.2;
+      open = cyc < 3 ? Math.sin(Math.min(1, cyc / 2.4) * Math.PI) : 0;
+      if (cyc < dt * 2 && t - t0 > 1) cycles++;
+      const secs = t - t0;
+      $('rh').textContent = `${secs.toFixed(1).replace('.', ',')} saniyedir dayanıyorsun`;
+      $('rp').textContent = `Karşındaki ${cycles} kez esnedi. Esnediğin an düğmeye bas; yakalanana kadar devam.`;
+    } else open *= .94;
+    face(W * .5, H * .48, Math.min(W, H) * .3, open);
+    ctx.fillStyle = css('--muted'); ctx.font = '600 13px "Instrument Sans", system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(running ? 'ona bakmaya devam et…' : 'hazır olduğunda başlat', W / 2, H - 16);
+    ctx.textAlign = 'left';
+  }
+  function loop(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; draw(dt); requestAnimationFrame(loop); }
+  $('go').addEventListener('click', () => {
+    running = true; t0 = t; cycles = 0; $('hit').disabled = false;
+    $('go').textContent = 'Yeniden başlat';
+  });
+  $('hit').addEventListener('click', () => {
+    if (!running) return;
+    const secs = t - t0; running = false; $('hit').disabled = true;
+    if (secs > best) best = secs;
+    $('rh').textContent = `${secs.toFixed(1).replace('.', ',')} saniye dayandın.`;
+    $('rp').textContent = secs < 12
+      ? `Bulaşıcı esnemeye açık çoğunluktansın: insanların yaklaşık yarısından fazlası bir dakika içinde esniyor. En iyi süren ${best.toFixed(1).replace('.', ',')} saniye.`
+      : `İyi dayandın. Bulaşıcı esneme herkeste aynı güçte değil; yakınlık hissi, dikkat ve yaş bunu etkiliyor. En iyi süren ${best.toFixed(1).replace('.', ',')} saniye.`;
+  });
+  window.addEventListener('resize', size);
+  size(); last = performance.now(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

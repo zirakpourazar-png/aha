@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sekiz Sahte Hasta</title>
+<meta name="description" content="1973'te sağlıklı gönüllüler psikiyatri hastanelerine yattı. Çıkmak sandıkları kadar kolay olmadı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F1EE;--ink:#161713;--muted:#5C5E57;--card:#FFFFFF;--line:#DBDCD4;--acc:#2F5D50;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0F0C;--ink:#EAEBE5;--muted:#999B92;--card:#171813;--line:#282A23;--acc:#7FC5AE;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E0F0C;--ink:#EAEBE5;--muted:#999B92;--card:#171813;--line:#282A23;--acc:#7FC5AE;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.6}
+.wrap{max-width:800px;margin:0 auto;padding:0 18px}
+header{padding:8vh 0 2vh}
+h1{margin:0;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(46px,10vw,112px);line-height:.98;letter-spacing:-.02em}
+.lede{margin:.5em 0 0;font-size:clamp(19px,2.4vw,24px);line-height:1.35;max-width:28em;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px;margin:1.6em 0 0}
+.card .n{margin:0;color:var(--muted);font-weight:600;font-size:15px}
+.card h2{margin:.1em 0 .6em;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(24px,3.6vw,33px);line-height:1.14}
+.card p{margin:0 0 1em}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-weight:600;text-align:left;font-size:16.5px;padding:14px 16px;min-height:54px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--muted)}
+.opt.pick{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.opt[disabled]{cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fb{margin:12px 0 0}
+.fb[hidden]{display:none}
+.fb .real{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,transparent);font-size:16px}
+.btn{font:inherit;font-weight:700;font-size:17px;padding:12px 20px;min-height:50px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;margin-top:1em}
+.end[hidden]{display:none}
+.end h2{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(28px,5vw,46px);line-height:1.05;margin:1.2em 0 .3em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}.card{padding:20px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Sekiz Sahte Hasta</h1>
+    <p class="lede">1973'te yayımlanan bir çalışma, psikiyatri tarihinin en tartışmalı deneyiydi. Sen de gönüllülerden birisin: hiçbir hastalığın yok ve hastaneye yatmak üzeresin.</p>
+  </header>
+  <main>
+    <section class="card" id="q" aria-live="polite">
+      <p class="n" id="n"></p>
+      <h2 id="title"></h2>
+      <p id="sit"></p>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb" hidden>
+        <p class="real" id="real"></p>
+        <button class="btn" id="next" type="button">Devam</button>
+      </div>
+    </section>
+    <section class="end" id="end" hidden>
+      <h2>Sonra ne oldu?</h2>
+      <p>Çalışma <i>Science</i> dergisinde "Akıl hastanelerinde akıllı olmak" başlığıyla yayımlandı ve büyük ses getirdi. Yazara göre sekiz sağlıklı gönüllü hastaneye kabul edilmiş, ortalama on dokuz gün yatmış ve neredeyse hepsi "remisyonda şizofreni" kaydıyla taburcu edilmişti. Sonuç şu şekilde okundu: psikiyatri, sağlıklıyı hastadan ayırt edemiyor.</p>
+      <p>Çalışma, psikiyatrik tanıların daha nesnel ölçütlere bağlanması yönündeki baskıyı artırdı; 1980'de yayımlanan ve tanıları belirli ölçütlere bağlayan DSM-III'ün arkasındaki tartışmanın önemli parçalarından biri oldu. Büyük hastanelerin kapatılması sürecinde de sık sık bu çalışmaya atıf yapıldı.</p>
+      <h2>Ama hikâyenin bir de sonu var</h2>
+      <p>2019'da gazeteci Susannah Cahalan yıllarca süren bir araştırmanın sonuçlarını yayımladı. Ulaştığı belgeler, araştırmacının kendi hastane kaydında anlattığından çok daha ağır belirtiler bildirdiğini gösteriyordu. Sekiz gönüllüden yalnızca birkaçının izine ulaşılabildi; bulunan bir katılımcı hastanede iyi muamele gördüğünü söylemiş ve verileri çalışmaya dahil edilmemişti.</p>
+      <p>Bugün çoğu araştırmacı, çalışmanın yöntemsel olarak çok zayıf ve kısmen güvenilmez olduğunu kabul ediyor. Buna karşılık ortaya attığı soru hâlâ geçerli: bir etiket, bir kez yapıştığında, sonraki her davranış o etikete göre mi okunuyor?</p>
+      <section class="facts">
+        <p><b>Asıl kalıcı bulgu etiket meselesi.</b> Gönüllüler koğuşta normal davrandı; not tutmaları "yazma davranışı" olarak dosyaya geçti, sıkıldıkları için koridorda dolaşmaları huzursuzluk diye kaydedildi. Aynı davranış, hastanın dosyasındaki tanıya göre farklı okunuyordu.</p>
+        <p><b>İlginç bir ayrıntı:</b> gönüllülerin sahte olduğunu fark edenler çoğu zaman personel değil, diğer hastalardı. "Sen hasta değilsin, gazetecisin ya da müfettişsin" diyen hastalar olmuştu.</p>
+        <p><b>Bugün ne değişti?</b> Tanılar belirli ölçütlere ve sürelere bağlandı, tek bir belirtiyle tanı konmuyor, yatış süreleri kısaldı ve kapalı kurum bakımının yerini büyük ölçüde ayakta tedavi aldı. Yine de "etiketin algıyı şekillendirmesi" sorunu tıbbın her alanında sürüyor: dosyasında bir tanı yazan hastanın yeni şikâyeti, o tanıya bağlanma eğilimindedir.</p>
+        <p><b>Ve bir ders daha:</b> çarpıcı bir çalışmanın çarpıcı olması, doğru olduğu anlamına gelmiyor. Bu deney elli yıl boyunca ders kitaplarında anlatıldı; verilerinin sorgulanması çok sonra geldi.</p>
+      </section>
+      <button class="btn" id="again" type="button">Baştan oyna</button>
+    </section>
+    <p class="fine">Kaynaklar: Rosenhan, Science 1973; Susannah Cahalan, "The Great Pretender", 2019 ve bu kitabın ardından yürütülen tartışmalar. Bu sayfa tarihsel bir çalışmayı anlatır; bugünkü psikiyatri uygulamasının tarifi değildir. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const Q = [
+    { t: 'Başvuru', s: 'Hastanenin kapısındasın. Tek bir şikâyet söyleyeceksin ve sonrasında tamamen kendin gibi davranacaksın. Ne dersin?',
+      o: ['"Sesler duyuyorum: boş, oyuk, güm."', '"Kendimi çok kötü hissediyorum."', '"Uyuyamıyorum."'],
+      r: 'Gerçek deneyde gönüllüler tam olarak bunu söyledi: kısa, tek ve belirsiz bir işitsel belirti. Bunun dışında hayatlarıyla ilgili her şeyi doğru anlattılar. Sekizi de hastaneye kabul edildi.' },
+    { t: 'Kabul', s: 'Kabul edildin. Şimdi, planladığın gibi, tamamen normal davranmaya başlıyorsun. Belirtin yok, öyle de söylüyorsun. Ne kadar süre kalacağını düşünüyorsun?',
+      o: ['Birkaç saat', 'Birkaç gün', 'Haftalarca'],
+      r: 'Gönüllülerin kendi tahmini birkaç gündü. Bildirilen ortalama yatış süresi 19 gün oldu; en uzunu iki aya yakındı.' },
+    { t: 'Koğuşta', s: 'Zaman geçirmek ve gözlemlerini kaydetmek için not tutuyorsun. Personel bunu görüyor. Sence dosyana nasıl geçer?',
+      o: ['Normal bir davranış, kaydedilmez', 'Belirti olarak kaydedilir', 'Sorulur, açıklaman istenir'],
+      r: 'Anlatılana göre not tutma davranışı, hastalığın bir parçası gibi dosyaya geçti. Aynı biçimde, koridorda sıkıntıdan dolaşmak huzursuzluk olarak, yemekhaneye erken gitmek "oral takıntı" olarak yorumlandı. Etiket bir kez konduğunda, sıradan davranışlar onun kanıtına dönüşüyordu.' },
+    { t: 'Kim fark etti?', s: 'Koğuşta biri senin aslında hasta olmadığını fark ediyor. Sence kim?',
+      o: ['Doktorlar', 'Hemşireler', 'Diğer hastalar'],
+      r: 'Bildirilene göre şüphelenenler çoğunlukla diğer hastalar oldu: "sen hasta değilsin, gazeteci ya da müfettişsin" diyenler çıktı. Personelin kaydında böyle bir şüphe yok.' },
+    { t: 'Çıkış', s: 'Sonunda taburcu oluyorsun. Dosyanda ne yazacak?',
+      o: ['Sağlıklı, yanlış başvuru', 'Remisyonda şizofreni', 'Tanı konulamadı'],
+      r: 'Bildirilene göre gönüllülerin neredeyse tamamı "remisyonda şizofreni" kaydıyla taburcu edildi. Yani sistem, hasta olmadıklarını değil, hastalıklarının şu an sessiz olduğunu kabul etti. Etiket, kapıdan çıkarken bile üzerlerinde kaldı.' }
+  ];
+  let i = 0;
+  function show(){
+    const q = Q[i];
+    $('n').textContent = `${i + 1} / ${Q.length}`; $('title').textContent = q.t; $('sit').textContent = q.s;
+    const box = $('opts'); box.textContent = '';
+    q.o.forEach(txt => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = txt;
+      b.addEventListener('click', () => pick(b)); box.appendChild(b); });
+    $('fb').hidden = true;
+  }
+  function pick(b){
+    [...$('opts').children].forEach(x => x.disabled = true);
+    b.classList.add('pick');
+    $('real').textContent = Q[i].r;
+    $('next').textContent = i + 1 < Q.length ? 'Devam' : 'Deneyin sonunu gör';
+    $('fb').hidden = false; $('next').focus({ preventScroll: true });
+  }
+  $('next').addEventListener('click', () => { i++; if (i < Q.length) show(); else { $('q').hidden = true; $('end').hidden = false; $('end').scrollIntoView({ block: 'start' }); } });
+  $('again').addEventListener('click', () => { i = 0; $('end').hidden = true; $('q').hidden = false; show(); });
+  show();
+})();
+</script>
+</body>
+</html>

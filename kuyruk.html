@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuyruk</title>
+<meta name="description" content="Aynı kasa, aynı insanlar. Tek sıra mı, ayrı sıralar mı daha iyi? İkisini yan yana çalıştır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E1114;--ink:#E9ECEF;--muted:#8E959E;--card:#171B1F;--line:#252B31;--a:#5FA8E0;--b:#E0A04B;--bad:#E05A5A;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-weight:700;font-size:clamp(42px,9vw,100px);line-height:.95;letter-spacing:-.04em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:34em;color:var(--muted)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#090C0F;margin:1em 0 10px}
+.stage canvas{display:block;width:100%;height:clamp(280px,42vh,380px)}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0 0 10px}
+.btn{font:inherit;font-weight:800;font-size:18px;padding:14px 18px;min-height:56px;border-radius:12px;border:0;background:var(--a);color:#04202E;cursor:pointer}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.ctl .t{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:4px}
+.ctl .t b{font-family:"Space Mono",monospace}
+input[type=range]{width:100%;accent-color:var(--a)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.side{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.side h2{margin:0 0 .4em;font-size:18px}
+.side.a h2{color:var(--a)} .side.b h2{color:var(--b)}
+.side div{display:grid;grid-template-columns:1fr auto;gap:8px;border-top:1px solid var(--line);padding-top:7px;font-size:14.5px;margin-top:6px}
+.side b{font-family:"Space Mono",monospace}
+.note{background:var(--card);border-left:4px solid var(--a);border-radius:0 12px 12px 0;padding:13px 15px;margin:0 0 1.4em;font-size:15.5px}
+.facts h2{font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em;letter-spacing:-.02em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Kuyruk</h1>
+    <p class="lede">Aynı anda iki market: solda herkes kendi kasasının sırasına giriyor, sağda tek bir ortak sıra var ve boşalan kasaya ilk kişi gidiyor. Aynı müşteriler, aynı kasiyerler. Hangisi daha iyi?</p>
+  </header>
+  <main>
+    <div class="stage"><canvas id="cv" role="img" aria-label="İki kuyruk düzeninin karşılaştırmalı benzetimi"></canvas></div>
+    <div class="row">
+      <button class="btn" id="go" type="button">Başlat</button>
+      <button class="btn sec" id="reset" type="button">Sıfırla</button>
+    </div>
+    <div class="ctl">
+      <div class="t"><span>Kasa sayısı</span><b id="kv">4</b></div>
+      <input type="range" id="k" min="2" max="6" step="1" value="4">
+      <div class="t" style="margin-top:10px"><span>Müşteri yoğunluğu</span><b id="lv">yoğun</b></div>
+      <input type="range" id="l" min="30" max="95" step="1" value="80">
+      <div class="t" style="margin-top:10px"><span>Hız</span><b id="sv">4×</b></div>
+      <input type="range" id="s" min="1" max="12" step="1" value="4">
+    </div>
+    <div class="cmp">
+      <div class="side a"><h2>Ayrı sıralar</h2>
+        <div><span>Ortalama bekleme</span><b id="a1">—</b></div>
+        <div><span>En uzun bekleme</span><b id="a2">—</b></div>
+        <div><span>"Yanlış sıraya girdim"</span><b id="a3">—</b></div>
+        <div><span>Hizmet verilen</span><b id="a4">0</b></div>
+      </div>
+      <div class="side b"><h2>Tek ortak sıra</h2>
+        <div><span>Ortalama bekleme</span><b id="b1">—</b></div>
+        <div><span>En uzun bekleme</span><b id="b2">—</b></div>
+        <div><span>"Yanlış sıraya girdim"</span><b id="b3">yok</b></div>
+        <div><span>Hizmet verilen</span><b id="b4">0</b></div>
+      </div>
+    </div>
+    <p class="note" id="note">Başlat'a bas ve birkaç dakikalık benzetimi izle. İki sistem birebir aynı müşterileri ve aynı işlem sürelerini alıyor; tek fark sıranın nasıl kurulduğu.</p>
+    <section class="facts">
+      <h2>Ortalama aynı, dağılım farklı</h2>
+      <p>Her iki düzende de aynı sayıda kasiyer aynı işi yapar, bu yüzden <b>ortalama bekleme süresi birbirine çok yakın çıkar</b>. Değişen şey dağılımdır: ayrı sıralarda kimi iki dakikada çıkar, kimi on beş dakika bekler. Tek sırada ise herkes ortalamaya yakın bir süre bekler. İnsanların adaletsizlik olarak hissettiği şey ortalama değil, bu uç farktır.</p>
+      <h2>Tek sıra neden daha adil?</h2>
+      <p>Ayrı sıralarda bir kasa tıkandığında o sıradaki herkes mahsur kalır; yan sıradaki kasa boş kalsa bile kimse oraya geçemez. Tek sırada ise boşalan ilk kasaya sıradaki kişi gider; hiçbir kasiyer boş beklemez, hiç kimse "yanlış sıraya girdim" demez. Bu yüzden havaalanları, bankalar ve çoğu acil servis tek sıra kullanır.</p>
+      <h2>Peki neden marketlerde tek sıra yok?</h2>
+      <p>Yer. Tek sıra uzun ve düz bir alan ister; market reyonlarının arasında bu yoktur. Ayrıca insanlar fiziksel olarak uzun tek bir kuyruk görünce, aynı süreyi bekleyecek olsalar bile daha uzun bekleyeceklerini düşünüp vazgeçebiliyor. Alışverişte algı, verimden daha pahalıya mal olabiliyor.</p>
+      <h2>Yoğunluk arttıkça kuyruk patlar</h2>
+      <p>Yoğunluğu yüzde doksanın üstüne çıkar: bekleme süresi yavaşça değil, aniden fırlar. Kuyruk teorisinin temel sonucu budur; sistem kapasitesine yaklaştıkça bekleme süresi doğrusal değil, üstel biçimde büyür. Bu yüzden acil servislerde yüzde yüz doluluk hedeflenmez; küçük bir boşluk payı, kuyruğun çökmesini engeller.</p>
+    </section>
+    <p class="fine">Basitleştirilmiş bir kuyruk benzetimidir: müşteri gelişleri rastgele, işlem süreleri değişkendir ve iki sistem aynı girdiyi alır. Gerçek mağazalarda kasiyer hızı, ödeme türü ve müşteri davranışı da işin içine girer. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 600, H = 340, running = false, t = 0, last = 0, nextArrival = 0;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 340; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  const K = () => +$('k').value, LOAD = () => +$('l').value / 100, SPD = () => +$('s').value;
+  let A = null, B = null, id = 0;
+  function mkSys(single){ return { single, tills: Array.from({ length: K() }, () => ({ busy: null, left: 0 })), queues: Array.from({ length: K() }, () => []), main: [], served: 0, totalWait: 0, maxWait: 0, regret: 0 }; }
+  function reset(){
+    A = mkSys(false); B = mkSys(true); t = 0; id = 0; nextArrival = 0; running = false;
+    ['a1','a2','a3','a4','b1','b2','b4'].forEach(k => $(k).textContent = k.endsWith('4') ? '0' : '—');
+    readout();
+  }
+  function readout(){
+    $('kv').textContent = K();
+    const l = +$('l').value;
+    $('lv').textContent = l < 50 ? 'sakin' : l < 75 ? 'normal' : l < 90 ? 'yoğun' : 'çok yoğun';
+    $('sv').textContent = SPD() + '×';
+  }
+  ['k','l','s'].forEach(x => $(x).addEventListener('input', () => { readout(); if (x === 'k') reset(); }));
+  const expRand = m => -Math.log(1 - Math.random()) * m;
+  function arrive(){
+    const svc = Math.max(12, expRand(70) + 20);          // saniye
+    const c = { id: ++id, svc, tA: t, tB: t };
+    // ayrı sıralar: en kısa görünen sıraya gir
+    let best = 0, bl = 1e9;
+    A.queues.forEach((q, i) => { const len = q.length + (A.tills[i].busy ? 1 : 0); if (len < bl){ bl = len; best = i; } });
+    A.queues[best].push({ ...c, line: best });
+    B.main.push({ ...c });
+  }
+  function serveSys(S, dt){
+    S.tills.forEach((till, i) => {
+      if (till.busy){
+        till.left -= dt;
+        if (till.left <= 0){
+          const c = till.busy; till.busy = null;
+          S.served++; const w = t - c.t0wait;
+          S.totalWait += w; S.maxWait = Math.max(S.maxWait, w);
+        }
+      }
+      if (!till.busy){
+        const q = S.single ? S.main : S.queues[i];
+        if (q.length){ const c = q.shift(); c.t0wait = c.tStart; till.busy = c; till.left = c.svc; }
+      }
+    });
+    // "yanlış sıraya girdim": ayrı sıralarda, kendi sıran ilerlemezken yan sıra boşalıyorsa
+    if (!S.single){
+      S.queues.forEach((q, i) => {
+        if (!q.length) return;
+        const mine = q.length + (S.tills[i].busy ? 1 : 0);
+        const others = S.queues.map((qq, j) => qq.length + (S.tills[j].busy ? 1 : 0));
+        if (others.some((o, j) => j !== i && o + 2 <= mine)) q.forEach(p => { if (!p.flag){ p.flag = true; S.regret++; } });
+      });
+    }
+  }
+  function step(dt){
+    if (!running) return;
+    t += dt;
+    if (t >= nextArrival){
+      arrive();
+      const rate = LOAD() * K() / 90;                      // müşteri/saniye
+      nextArrival = t + expRand(1 / rate);
+    }
+    [A, B].forEach(S => {
+      (S.single ? [S.main] : S.queues).forEach(q => q.forEach(c => { if (c.tStart === undefined) c.tStart = t; }));
+      serveSys(S, dt);
+    });
+    const f = x => x < 60 ? Math.round(x) + ' sn' : Math.floor(x / 60) + ' dk ' + Math.round(x % 60) + ' sn';
+    if (A.served){ $('a1').textContent = f(A.totalWait / A.served); $('a2').textContent = f(A.maxWait); }
+    $('a3').textContent = A.regret; $('a4').textContent = A.served;
+    if (B.served){ $('b1').textContent = f(B.totalWait / B.served); $('b2').textContent = f(B.maxWait); }
+    $('b4').textContent = B.served;
+    if (A.served > 25 && B.served > 25){
+      const da = A.maxWait, db = B.maxWait;
+      $('note').innerHTML = `<b>Ortalamalar birbirine yakın, uçlar değil.</b> Ayrı sıralarda en şanssız müşteri ${f(da)} bekledi, tek sırada ${f(db)}. Ayrı sıralarda ${A.regret} kişi yan sıranın daha hızlı ilerlediğini gördü; tek sırada bu his hiç oluşmuyor.`;
+    }
+  }
+  function person(x, y, c){ ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y - 7, 4.5, 0, 7); ctx.fill(); ctx.fillRect(x - 4, y - 2, 8, 11); }
+  function draw(){
+    ctx.fillStyle = '#090C0F'; ctx.fillRect(0, 0, W, H);
+    const half = W / 2;
+    ctx.strokeStyle = '#1D232A'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(half, 10); ctx.lineTo(half, H - 10); ctx.stroke();
+    ctx.fillStyle = css('--a'); ctx.font = '700 13px "Space Grotesk", system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('ayrı sıralar', half / 2, 20);
+    ctx.fillStyle = css('--b'); ctx.fillText('tek ortak sıra', half + half / 2, 20);
+    ctx.textAlign = 'left';
+    // sol: ayrı sıralar
+    const k = K(), colW = (half - 24) / k;
+    A.tills.forEach((till, i) => {
+      const x = 16 + colW * i + colW / 2;
+      ctx.fillStyle = till.busy ? '#2E4252' : '#1C242C'; ctx.fillRect(x - 15, 34, 30, 18);
+      ctx.fillStyle = css('--muted'); ctx.font = '600 10px "Space Grotesk", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('kasa', x, 46);
+      if (till.busy) person(x, 66, css('--a'));
+      A.queues[i].slice(0, 12).forEach((c, j) => person(x, 86 + j * 17, c.flag ? css('--bad') : css('--a')));
+      if (A.queues[i].length > 12){ ctx.fillStyle = css('--muted'); ctx.fillText('+' + (A.queues[i].length - 12), x, 86 + 12 * 17 + 6); }
+      ctx.textAlign = 'left';
+    });
+    // sağ: tek sıra
+    B.tills.forEach((till, i) => {
+      const x = half + 16 + colW * i + colW / 2;
+      ctx.fillStyle = till.busy ? '#4A3A22' : '#1C242C'; ctx.fillRect(x - 15, 34, 30, 18);
+      ctx.fillStyle = css('--muted'); ctx.font = '600 10px "Space Grotesk", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('kasa', x, 46);
+      if (till.busy) person(x, 66, css('--b'));
+      ctx.textAlign = 'left';
+    });
+    ctx.strokeStyle = '#2A3340'; ctx.setLineDash([4, 5]);
+    ctx.beginPath(); ctx.moveTo(half + 20, 90); ctx.lineTo(W - 20, 90); ctx.stroke(); ctx.setLineDash([]);
+    B.main.slice(0, 40).forEach((c, j) => {
+      const perRow = Math.max(4, Math.floor((half - 40) / 18));
+      const col = j % perRow, row = Math.floor(j / perRow);
+      person(half + 26 + col * 18, 112 + row * 20, css('--b'));
+    });
+    if (B.main.length > 40){ ctx.fillStyle = css('--muted'); ctx.font = '600 12px "Space Grotesk", sans-serif';
+      ctx.fillText('+' + (B.main.length - 40) + ' kişi', half + 26, H - 16); }
+    ctx.fillStyle = css('--muted'); ctx.font = '600 12px "Space Grotesk", sans-serif';
+    ctx.fillText(Math.floor(t / 60) + ' dk ' + Math.floor(t % 60) + ' sn', 16, H - 14);
+  }
+  function loop(now){
+    const dtReal = Math.min(.05, (now - last) / 1000); last = now;
+    const iters = SPD() * 6;
+    for (let i = 0; i < iters; i++) step(.25);   // her kare birkaç saniyelik benzetim ilerletir
+    draw(); requestAnimationFrame(loop);
+  }
+  $('go').addEventListener('click', () => { running = !running; $('go').textContent = running ? 'Duraklat' : 'Devam et'; });
+  $('reset').addEventListener('click', () => { reset(); $('go').textContent = 'Başlat'; });
+  window.addEventListener('resize', size);
+  size(); reset(); last = performance.now(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

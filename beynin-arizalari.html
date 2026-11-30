@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beynin Arızaları</title>
+<meta name="description" content="Hastanın yaşadığını gör, soruları sen seç, neyin koptuğunu şema üzerinde izle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F0F4;--ink:#181521;--muted:#5F5A6B;--card:#FFFFFF;--line:#DDD7E4;--acc:#6A4BA8;--ok:#2E7D5B;--no:#B4452E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#110F16;--ink:#EEEAF4;--muted:#A49DB4;--card:#1A1622;--line:#2C2636;--acc:#B79AF0;--ok:#5FC79B;--no:#EE7A5F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#110F16;--ink:#EEEAF4;--muted:#A49DB4;--card:#1A1622;--line:#2C2636;--acc:#B79AF0;--ok:#5FC79B;--no:#EE7A5F;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{padding:8vh 0 2vh}
+h1{margin:0;font-weight:700;font-size:clamp(46px,10vw,112px);line-height:.95;letter-spacing:-.04em}
+.lede{margin:.5em 0 0;font-size:clamp(19px,2.4vw,24px);line-height:1.35;max-width:28em;color:var(--muted)}
+.case{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin:1.6em 0 0}
+.case .n{margin:0;color:var(--muted);font-weight:600;font-size:15px}
+.case h2{margin:.1em 0 .6em;font-size:clamp(21px,3vw,27px);line-height:1.2}
+.view{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 10px;background:var(--bg)}
+.view canvas{display:block;width:100%;height:clamp(200px,32vh,280px)}
+.vtabs{display:flex;gap:7px;margin:0 0 14px;flex-wrap:wrap}
+.vtabs button{font:inherit;font-weight:600;font-size:14.5px;padding:8px 13px;min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.vtabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vtabs button[disabled]{opacity:.4;cursor:not-allowed}
+.chat{display:grid;gap:10px;margin:0 0 1.2em}
+.b{padding:12px 14px;border-radius:14px;max-width:88%;font-size:16.5px}
+.b.you{justify-self:end;background:color-mix(in srgb,var(--acc) 16%,transparent);border-bottom-right-radius:4px}
+.b.pt{justify-self:start;background:color-mix(in srgb,var(--ink) 7%,transparent);border-bottom-left-radius:4px}
+.b.sys{justify-self:center;color:var(--muted);font-size:15px;text-align:center;background:transparent;padding:4px}
+.acts{display:grid;gap:9px}
+.act{font:inherit;font-weight:600;text-align:left;font-size:16px;padding:13px 15px;min-height:52px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.act:hover:not([disabled]){border-color:var(--muted)}
+.act[disabled]{opacity:.4;cursor:default}
+.act.used{opacity:.45}
+.guessBtn{margin-top:10px;background:var(--acc);color:#fff;border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.opts{display:grid;gap:9px;margin:.4em 0 0}
+.opt{font:inherit;font-weight:600;text-align:left;font-size:16px;padding:13px 15px;min-height:52px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.wrong{border-color:var(--no)}
+.opt[disabled]{cursor:default}
+.fb{margin:14px 0 0}
+.fb[hidden]{display:none}
+.fb p{margin:0 0 .7em}
+.fb .mech{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 10%,transparent);font-size:16px}
+.btn{font:inherit;font-weight:700;font-size:17px;padding:12px 20px;min-height:50px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;margin-top:.6em}
+.end[hidden]{display:none}
+.end h2{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:1.2em 0 .3em;letter-spacing:-.03em}
+.end p{max-width:42em;color:var(--muted)}
+.end b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}.case{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Beynin Arızaları</h1>
+    <p class="lede">Yukarıdaki pencerede hastanın yaşadığını görüyorsun. Soruları sen seçiyorsun; tanıyı koyduğunda beyinde neyin koptuğunu şema üzerinde izleyeceksin.</p>
+  </header>
+  <main>
+    <section class="case" id="case" aria-live="polite">
+      <p class="n" id="n"></p>
+      <h2 id="title"></h2>
+      <div class="view"><canvas id="cv" role="img" aria-label="Hastanın yaşadığının canlandırması"></canvas></div>
+      <div class="vtabs" id="vtabs">
+        <button type="button" data-m="pt" aria-pressed="true">Hastanın yaşadığı</button>
+        <button type="button" data-m="me" aria-pressed="false">Sağlıklı beyinde</button>
+        <button type="button" data-m="dg" aria-pressed="false" disabled>Şema: ne koptu?</button>
+      </div>
+      <div class="chat" id="chat"></div>
+      <div class="acts" id="acts"></div>
+      <div class="fb" id="fb" hidden>
+        <p id="res" style="font-weight:700"></p>
+        <p class="mech" id="mech"></p>
+        <button class="btn" id="next" type="button">Sonraki hasta</button>
+      </div>
+    </section>
+    <section class="end" id="end" hidden>
+      <h2 id="eh"></h2>
+      <p>Beş şemanın ortak noktası: <b>"ben" dediğimiz şey tek parça değil.</b> Tanımak, hissetmek, sahiplenmek ve açıklamak ayrı hatlar. Normalde o kadar uyumlu çalışıyorlar ki tek bir bütün olduklarını sanıyoruz.</p>
+      <p>İkincisi: beyin asla "bilmiyorum" demiyor. Kopan hattın yerine bir hikâye koyuyor. Kolunu kaldıramayan gerekçe üretiyor, yüzü tanıyıp hissedemeyen "taklit" diyor, görmeyen göz görüntü üretiyor.</p>
+      <button class="btn" id="again" type="button">Yeniden başla</button>
+    </section>
+    <p class="fine">Hastalar kurgusaldır; diyaloglar ve şemalar bu tabloların klinik anlatımlarına dayanan basitleştirmelerdir. Gerçek beyin bağlantıları bu kadar düz çizgili değildir. Tabloların hepsi nadirdir ve tanı muayene, görüntüleme ve izlemle konur. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 600, H = 260, mode = 'pt', t = 0;
+  const dark = () => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().toLowerCase() === '#110f16';
+  const C = () => ({ ink: dark() ? '#EEEAF4' : '#181521', muted: dark() ? '#A49DB4' : '#5F5A6B', line: dark() ? '#2C2636' : '#DDD7E4', card: dark() ? '#1A1622' : '#FFFFFF', acc: '#6A4BA8', ok: '#2E7D5B', no: '#B4452E' });
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 260; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  // ---- çizim yardımcıları
+  function face(x, y, s, warm){
+    const c = C();
+    ctx.fillStyle = dark() ? '#C9A88A' : '#E9C9A8'; ctx.beginPath(); ctx.ellipse(x, y, s * .8, s, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#5A3E2B'; ctx.beginPath(); ctx.ellipse(x, y - s * .75, s * .85, s * .45, 0, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = '#2A2118';
+    ctx.beginPath(); ctx.arc(x - s * .3, y - s * .1, s * .09, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + s * .3, y - s * .1, s * .09, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#8A4A44'; ctx.lineWidth = 2.5; ctx.beginPath();
+    ctx.moveTo(x - s * .28, y + s * .38); ctx.quadraticCurveTo(x, y + s * .55, x + s * .28, y + s * .38); ctx.stroke();
+    if (warm > 0){ const g = ctx.createRadialGradient(x, y, s * .5, x, y, s * 2);
+      g.addColorStop(0, `rgba(255,170,90,${.35 * warm})`); g.addColorStop(1, 'rgba(255,170,90,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, s * 2, 0, 7); ctx.fill(); }
+  }
+  function wire(x1, y1, x2, y2, on, label, col){
+    const c = C();
+    ctx.strokeStyle = on ? (col || c.ok) : c.no; ctx.lineWidth = 3;
+    ctx.setLineDash(on ? [] : [7, 7]);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+    if (on){ const p = (t * .5) % 1, px = x1 + (x2 - x1) * p, py = y1 + (y2 - y1) * p;
+      ctx.fillStyle = col || c.ok; ctx.beginPath(); ctx.arc(px, py, 5, 0, 7); ctx.fill(); }
+    else { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      ctx.strokeStyle = c.no; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(mx - 8, my - 8); ctx.lineTo(mx + 8, my + 8); ctx.moveTo(mx + 8, my - 8); ctx.lineTo(mx - 8, my + 8); ctx.stroke(); }
+    if (label){ ctx.fillStyle = c.muted; ctx.font = '600 12.5px "Instrument Sans", system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(label, (x1 + x2) / 2, Math.min(y1, y2) - 12); ctx.textAlign = 'left'; }
+  }
+  function box(x, y, w, h, txt, col){
+    const c = C();
+    ctx.fillStyle = c.card; ctx.strokeStyle = col || c.line; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y - h / 2, w, h, 10) : ctx.rect(x - w / 2, y - h / 2, w, h); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col || c.ink; ctx.font = '700 13px "Instrument Sans", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    txt.split('\n').forEach((l, i, a) => ctx.fillText(l, x, y + (i - (a.length - 1) / 2) * 15));
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  }
+  function body(x, y, s, leftUp, rightUp, alienLeft){
+    const c = C();
+    ctx.strokeStyle = c.ink; ctx.lineWidth = 3; ctx.fillStyle = c.ink;
+    ctx.beginPath(); ctx.arc(x, y - s * 1.1, s * .32, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x, y - s * .78); ctx.lineTo(x, y + s * .4); ctx.stroke();
+    // sol kol (ekranda sağda)
+    ctx.beginPath(); ctx.moveTo(x, y - s * .55);
+    if (leftUp) ctx.lineTo(x + s * .75, y - s * 1.15); else ctx.lineTo(x + s * .62, y + s * .25);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y - s * .55);
+    if (rightUp) ctx.lineTo(x - s * .75, y - s * 1.15); else ctx.lineTo(x - s * .62, y + s * .25);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y + s * .4); ctx.lineTo(x - s * .45, y + s * 1.3); ctx.moveTo(x, y + s * .4); ctx.lineTo(x + s * .45, y + s * 1.3); ctx.stroke();
+    if (alienLeft){ const hx = x + s * .62 + Math.sin(t * 2) * 14, hy = y + s * .25 + Math.cos(t * 3) * 8;
+      ctx.fillStyle = C().no; ctx.beginPath(); ctx.arc(hx, hy, 8, 0, 7); ctx.fill(); }
+  }
+  // ---- sahneler
+  const SCENES = {
+    capgras: {
+      pt(){ const c = C();
+        ctx.fillStyle = c.muted; ctx.font = '600 14px "Instrument Sans", system-ui, sans-serif';
+        face(W * .32, H * .5, Math.min(W, H) * .2, 0);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = c.ink; ctx.font = '700 15px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('Tanıma: tam', W * .56, H * .4);
+        ctx.fillStyle = c.no; ctx.fillText('Tanıdıklık hissi: yok', W * .56, H * .56);
+        ctx.fillStyle = c.muted; ctx.font = '400 13.5px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('"Anneme benziyor ama o değil."', W * .56, H * .72);
+      },
+      me(){ const c = C();
+        face(W * .32, H * .5, Math.min(W, H) * .2, (Math.sin(t * 2) + 1) / 2 * .6 + .4);
+        ctx.fillStyle = c.ink; ctx.font = '700 15px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('Tanıma: tam', W * .56, H * .4);
+        ctx.fillStyle = c.ok; ctx.fillText('Tanıdıklık hissi: var', W * .56, H * .56);
+        ctx.fillStyle = c.muted; ctx.font = '400 13.5px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('"Annem." (sıcaklık hissi)', W * .56, H * .72);
+      },
+      dg(){ face(W * .16, H * .5, Math.min(W, H) * .16, 0);
+        box(W * .62, H * .28, 150, 42, 'Yüz tanıma alanı');
+        box(W * .62, H * .74, 150, 42, 'Duygusal tepki');
+        wire(W * .16 + 40, H * .45, W * .62 - 75, H * .28, true, 'görüntü');
+        wire(W * .16 + 40, H * .58, W * .62 - 75, H * .74, false, 'duygu hattı');
+      }
+    },
+    anozognozi: {
+      pt(){ const c = C();
+        body(W * .32, H * .55, Math.min(W, H) * .22, false, false, false);
+        ctx.fillStyle = c.ink; ctx.font = '700 15px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('Komut: "kolu kaldır"', W * .56, H * .38);
+        ctx.fillStyle = c.no; ctx.fillText('Kol: hareketsiz', W * .56, H * .54);
+        ctx.fillStyle = c.muted; ctx.font = '400 13.5px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('Hastanın algısı: "kaldırdım"', W * .56, H * .7);
+      },
+      me(){ const c = C();
+        const up = (t % 2) > 1;
+        body(W * .32, H * .55, Math.min(W, H) * .22, up, false, false);
+        ctx.fillStyle = c.ink; ctx.font = '700 15px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('Komut: "kolu kaldır"', W * .56, H * .38);
+        ctx.fillStyle = c.ok; ctx.fillText(up ? 'Kol: kalktı' : 'Kol: indi', W * .56, H * .54);
+        ctx.fillStyle = c.muted; ctx.font = '400 13.5px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('Geri bildirim doğrulandı', W * .56, H * .7);
+      },
+      dg(){ box(W * .24, H * .3, 140, 42, 'Hareket komutu');
+        box(W * .76, H * .3, 130, 42, 'Kol');
+        box(W * .5, H * .78, 190, 42, 'Sonucu denetleyen alan');
+        wire(W * .24 + 70, H * .3, W * .76 - 65, H * .3, true, 'emir gidiyor');
+        wire(W * .76, H * .3 + 21, W * .5 + 60, H * .78 - 21, false, 'geri bildirim');
+      }
+    },
+    bonnet: {
+      pt(){ const c = C();
+        ctx.fillStyle = dark() ? '#0B0910' : '#F4F1F7'; ctx.fillRect(0, 0, W, H);
+        // bulanık oda
+        ctx.globalAlpha = .25; ctx.fillStyle = c.muted;
+        ctx.fillRect(W * .1, H * .55, W * .3, H * .3); ctx.fillRect(W * .62, H * .45, W * .25, H * .4);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = 'rgba(0,0,0,0)';
+        // merkezde görme kaybı
+        const g = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, Math.min(W, H) * .42);
+        g.addColorStop(0, dark() ? 'rgba(10,8,14,1)' : 'rgba(210,206,216,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, H / 2, Math.min(W, H) * .42, 0, 7); ctx.fill();
+        // halüsinasyonlar
+        const a = (Math.sin(t * .9) + 1) / 2;
+        ctx.globalAlpha = .25 + a * .6;
+        ['#E06A8A', '#5FC79B', '#F0C860'].forEach((col, i) => {
+          const x = W * (.35 + i * .16), y = H * (.45 + (i % 2) * .16);
+          ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y - 14, 7, 0, 7); ctx.fill();
+          ctx.fillRect(x - 6, y - 6, 12, 22);
+        });
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = c.muted; ctx.font = '600 13.5px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('görme alanının boş kısmında beliriyorlar', 16, H - 16);
+      },
+      me(){ const c = C();
+        ctx.fillStyle = dark() ? '#161320' : '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+        ctx.globalAlpha = .5; ctx.fillStyle = c.muted;
+        ctx.fillRect(W * .1, H * .55, W * .3, H * .3); ctx.fillRect(W * .62, H * .45, W * .25, H * .4);
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = c.muted; ctx.font = '600 13.5px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('oda: net, boşluk yok, halüsinasyon yok', 16, H - 16);
+      },
+      dg(){ box(W * .2, H * .35, 110, 42, 'Göz');
+        box(W * .55, H * .35, 150, 42, 'Görme korteksi');
+        box(W * .55, H * .78, 190, 42, 'Kendi ürettiği görüntü', C().no);
+        wire(W * .2 + 55, H * .35, W * .55 - 75, H * .35, false, 'veri gelmiyor');
+        wire(W * .55, H * .35 + 21, W * .55, H * .78 - 21, true, '', C().no);
+      }
+    },
+    alien: {
+      pt(){ const c = C();
+        body(W * .34, H * .55, Math.min(W, H) * .22, false, false, true);
+        ctx.fillStyle = c.ink; ctx.font = '700 15px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('Sağ el: komuta uyuyor', W * .58, H * .4);
+        ctx.fillStyle = c.no; ctx.fillText('Sol el: kendi hareket ediyor', W * .58, H * .56);
+        ctx.fillStyle = c.muted; ctx.font = '400 13.5px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('"Ben istemedim."', W * .58, H * .72);
+      },
+      me(){ const c = C();
+        const up = (t % 2) > 1;
+        body(W * .34, H * .55, Math.min(W, H) * .22, up, up, false);
+        ctx.fillStyle = c.ok; ctx.font = '700 15px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('İki el de aynı planı izliyor', W * .58, H * .48);
+      },
+      dg(){ box(W * .22, H * .3, 150, 42, 'Sol yarım küre');
+        box(W * .78, H * .3, 150, 42, 'Sağ yarım küre');
+        box(W * .5, H * .8, 200, 42, '"Bunu ben yaptım" hissi');
+        wire(W * .22 + 75, H * .3, W * .78 - 75, H * .3, false, 'iki küre arası bağlantı');
+        wire(W * .78, H * .3 + 21, W * .5 + 100, H * .8 - 21, false, '');
+        wire(W * .22, H * .3 + 21, W * .5 - 100, H * .8 - 21, true, '');
+      }
+    },
+    cotard: {
+      pt(){ const c = C();
+        ctx.fillStyle = c.muted; ctx.font = '600 13.5px "Instrument Sans", system-ui, sans-serif';
+        ['Sevdiği kişi', 'Kendi eli', 'Yemek'].forEach((lab, i) => {
+          const y = H * (.25 + i * .25);
+          ctx.fillStyle = c.muted; ctx.fillText(lab, 18, y + 4);
+          ctx.fillStyle = c.line; ctx.fillRect(W * .42, y - 7, W * .42, 14);
+          ctx.fillStyle = c.no; ctx.fillRect(W * .42, y - 7, 4, 14);
+        });
+        ctx.fillStyle = c.no; ctx.font = '700 14px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('hiçbir şey hissettirmiyor', W * .42, H * .92);
+      },
+      me(){ const c = C();
+        ['Sevdiği kişi', 'Kendi eli', 'Yemek'].forEach((lab, i) => {
+          const y = H * (.25 + i * .25), v = (Math.sin(t * 1.6 + i) + 1) / 2 * .5 + .4;
+          ctx.fillStyle = c.muted; ctx.font = '600 13.5px "Instrument Sans", system-ui, sans-serif'; ctx.fillText(lab, 18, y + 4);
+          ctx.fillStyle = c.line; ctx.fillRect(W * .42, y - 7, W * .42, 14);
+          ctx.fillStyle = c.ok; ctx.fillRect(W * .42, y - 7, W * .42 * v, 14);
+        });
+        ctx.fillStyle = c.ok; ctx.font = '700 14px "Instrument Sans", system-ui, sans-serif';
+        ctx.fillText('her uyaran bir karşılık üretiyor', W * .42, H * .92);
+      },
+      dg(){ box(W * .22, H * .32, 140, 42, 'Dış dünya');
+        box(W * .6, H * .32, 170, 42, 'Duygusal karşılık');
+        box(W * .6, H * .8, 200, 42, 'Çıkarım: "ben yokum"', C().no);
+        wire(W * .22 + 70, H * .32, W * .6 - 85, H * .32, false, 'tüm hatlar sessiz');
+        wire(W * .6, H * .32 + 21, W * .6, H * .8 - 21, true, '', C().no);
+      }
+    }
+  };
+  const CASES = [
+    { t: 'Kadın, 34 yaşında', key: 'capgras', open: 'Hasta annesiyle geldi. Annesi ağlıyor: "Kızım beni tanımıyor."',
+      acts: [
+        ['"Yanınızdaki kim?"', '"Anneme çok benziyor. Sesi de aynı. Ama o değil."'],
+        ['"Neden annen olmadığını düşünüyorsun?"', '"İçimde bir şey eksik. Annemi görünce hissettiğim şeyi hissetmiyorum. Bu çok iyi bir taklit."'],
+        ['Annesini çıkarıp telefonla aratıyorsun.', '(Konuşuyor) "Anne, neredesin?" Kapatınca: "Evet, annemdi. Sesinden anladım."'],
+        ['"Aynaya bakar mısın?"', '"Benim. Sorun yok."'],
+        ['"Sana zarar vermek isteyen var mı?"', '"Hayır. Sadece annemin yerine birini koymuşlar."']
+      ],
+      opts: ['Şizofreni', 'Capgras sendromu', 'Yüz körlüğü', 'Demans'], a: 1,
+      mech: 'Yüz tanıma ile o yüze verilen duygusal tepki ayrı hatlardan gider. Duygu hattı koptuğunda yüz tanınır ama tanıdıklık sıcaklığı gelmez; beyin boşluğu "demek ki sahte" diye doldurur. Telefonda tanıması ayırt edicidir: ses ayrı bir hattır. Yüz körlüğünde tersi olur, hasta yüzü hiç tanıyamaz.' },
+    { t: 'Erkek, 71 yaşında', key: 'anozognozi', open: 'İki gün önce inme geçirdi. Sol kolu hiç hareket etmiyor, keyfi yerinde.',
+      acts: [
+        ['"Sol kolunuzu kaldırır mısınız?"', '(Kol yerinde) "Kaldırdım işte."'],
+        ['"Bakın, kol hareket etmedi."', '"Bugün canım istemiyor. Yorgunum."'],
+        ['"Bu kol kimin?"', '"Sizin olsa gerek. Benim kolum burada." (sağ kolunu gösteriyor)'],
+        ['"Sağ kolunuzu kaldırın."', '(Rahatça kalkıyor) "Buyurun."'],
+        ['"Neden yattınız hastaneye?"', '"Başım dönmüştü, kontrol için. Yarın çıkarım."']
+      ],
+      opts: ['Hasta yalan söylüyor', 'Anozognozi', 'Ağır depresyon', 'Afazi'], a: 1,
+      mech: 'Hareketi planlayan hat ile hareketin gerçekleşip gerçekleşmediğini denetleyen hat farklıdır. Denetim hattı koptuğunda beyin "emri verdim, demek ki oldu" varsayımında kalır. İnkâr psikolojik bir savunma değil, nörolojik bir eksikliktir; ikna etmek işe yaramaz.' },
+    { t: 'Kadın, 82 yaşında', key: 'bonnet', open: 'Torunu getirdi: "Olmayan şeyler görüyor." Hastanın ileri derecede görme kaybı var.',
+      acts: [
+        ['"Ne görüyorsunuz?"', '"Köşede küçük çocuklar oynuyor. Kıyafetleri renkli. Bana bakmıyorlar."'],
+        ['"Gerçek olduklarını düşünüyor musunuz?"', '"Elbette değil. Bu yüzden kimseye söylemedim, deli sanacaklar diye."'],
+        ['"Ses de duyuyor musunuz?"', '"Hayır, hiç ses yok. Sadece görüntü."'],
+        ['"Size emir veren biri var mı?"', '"Yok. Sessiz görüntüler sadece."'],
+        ['Görme keskinliğini ölçüyorsun.', 'İki gözde ileri görme kaybı; yıllardır sarı nokta hastalığı takipli.']
+      ],
+      opts: ['Psikotik bozukluk', 'Charles Bonnet sendromu', 'Deliryum', 'Demansa bağlı halüsinasyon'], a: 1,
+      mech: 'Görme yolundan veri gelmeyince görme korteksi boş kalmaz, kendi ürettiği örüntüleri sahneye koyar. Ayırt edici nokta: hasta görüntülerin gerçek olmadığını bilir, ses duymaz, başka psikotik belirti yoktur. Sağırlarda benzer biçimde müzik halüsinasyonu görülür. "Aklını kaçırmıyorsun" demek bile hastayı ciddi biçimde rahatlatır.' },
+    { t: 'Erkek, 58 yaşında', key: 'alien', open: 'Eşi getirdi: "Sol eli kendi kendine hareket ediyor." Hasta da şaşkın.',
+      acts: [
+        ['"Tam olarak ne oluyor?"', '"Gömleğimi iliklerken sol elim düğmeleri açıyor."'],
+        ['"O el sizin mi?"', '"Benim tabii. Ama ne yapacağını ben de bilmiyorum."'],
+        ['Masaya kalem koyup bekliyorsun.', '(Sol el kalemi alıyor.) "Gördünüz mü? Ben istemedim."'],
+        ['"Sol elinizi kapatıp açın."', '(Komutla düzgün çalışıyor.)'],
+        ['"Sizi biri yönlendiriyor mu?"', '"Yok, öyle bir şey yok. El kendi başına takılıyor."']
+      ],
+      opts: ['Tik bozukluğu', 'Yabancı el sendromu', 'Konversiyon bozukluğu', 'Nöbet'], a: 1,
+      mech: 'İki yarım küreyi birleştiren bağlantılar ya da hareket planlama alanları zarar gördüğünde bir el kendi planını yürütebilir. Ayrı olan şey irade değil, "bunu ben yaptım" hissidir: hareket olur, ama sana ait hissettirmez.' },
+    { t: 'Erkek, 46 yaşında', key: 'cotard', open: 'Aylardır ağır depresyon tablosu var; iki haftadır yemek yemiyor.',
+      acts: [
+        ['"Neden yemiyorsunuz?"', '"Gerek yok. Ben zaten öldüm."'],
+        ['"Öldüğünüzü nasıl anladınız?"', '"İçim boşaldı. Organlarım çürüdü. Kanım yok."'],
+        ['"Peki benimle nasıl konuşuyorsunuz?"', '(Sessizlik) "Bilmiyorum. Belki cezalandırıldım."'],
+        ['"Kendinize zarar verme düşünceniz var mı?"', '"Ölmüş birine ne zarar verilebilir ki."'],
+        ['Yakınlarıyla konuşuyorsun.', '"Altı aydır çökmüş durumda, son bir aydır bunları söylüyor."']
+      ],
+      opts: ['Cotard sendromu', 'Şizofreni', 'Deliryum', 'Şiddetli anksiyete'], a: 0,
+      mech: 'Çok nadir; genellikle ağır depresyon zemininde görülür. Bir açıklamaya göre dış dünyaya verilen duygusal karşılıkların tümüyle kaybolması, beynin "demek ki ben yokum" çıkarımına varmasına yol açar. Capgras\'ın aynadaki görüntüsü gibidir: orada bağ tek kişide kopar, burada her şeyde. Tedavi edilebilir bir tablodur ve beslenmeyi reddetme nedeniyle hayati risk taşır.' }
+  ];
+  let ci = 0, used = 0, score = 0, revealed = false;
+  const MAX = 3;
+  function loop(){ t += .016; size2(); const sc = SCENES[CASES[ci].key]; (sc[mode] || sc.pt)(); requestAnimationFrame(loop); }
+  let lastW = 0;
+  function size2(){ const r = cv.getBoundingClientRect(); if (Math.abs((r.width || 600) - lastW) > 1){ lastW = r.width || 600; size(); } ctx.clearRect(0, 0, W, H); }
+  function bubble(cls, txt){ const d = document.createElement('div'); d.className = 'b ' + cls; d.textContent = txt; $('chat').appendChild(d); }
+  function setMode(m){ mode = m; [...$('vtabs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m ? 'true' : 'false')); }
+  [...$('vtabs').children].forEach(b => b.addEventListener('click', () => { if (!b.disabled) setMode(b.dataset.m); }));
+  function show(){
+    const c = CASES[ci]; used = 0; revealed = false;
+    $('n').textContent = `Hasta ${ci + 1} / ${CASES.length}`;
+    $('title').textContent = c.t;
+    $('chat').textContent = ''; bubble('sys', c.open);
+    $('vtabs').children[2].disabled = true; setMode('pt');
+    const box = $('acts'); box.textContent = '';
+    c.acts.forEach(([q, a]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'act'; b.textContent = q;
+      b.addEventListener('click', () => {
+        if (used >= MAX) return;
+        used++; b.classList.add('used'); b.disabled = true;
+        bubble('you', q); bubble('pt', a);
+        if (used >= MAX){ [...box.children].forEach(x => { if (!x.classList.contains('guessBtn')) x.disabled = true; }); guess(); }
+      });
+      box.appendChild(b);
+    });
+    addGuessBtn();
+    $('fb').hidden = true;
+  }
+  function addGuessBtn(){
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'act guessBtn'; b.textContent = 'Kararımı vereceğim';
+    b.addEventListener('click', () => { [...$('acts').children].forEach(x => x.disabled = true); guess(); });
+    $('acts').appendChild(b);
+  }
+  function guess(){
+    if (revealed) return;
+    const c = CASES[ci];
+    const box = document.createElement('div'); box.className = 'opts';
+    c.opts.forEach((o, j) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = o;
+      b.addEventListener('click', () => reveal(j, box)); box.appendChild(b); });
+    const h = document.createElement('p'); h.style.fontWeight = '700'; h.style.margin = '1em 0 0'; h.textContent = 'Sence nedir?';
+    $('acts').append(h, box);
+  }
+  function reveal(j, box){
+    revealed = true;
+    const c = CASES[ci], ok = j === c.a;
+    if (ok) score++;
+    [...box.children].forEach((x, k) => { x.disabled = true; if (k === c.a) x.classList.add('right'); else if (k === j) x.classList.add('wrong'); });
+    $('res').textContent = ok ? `Doğru: ${c.opts[c.a]}.` : `Bu vaka ${c.opts[c.a]}.`;
+    $('mech').textContent = c.mech;
+    $('vtabs').children[2].disabled = false; setMode('dg');
+    $('next').textContent = ci + 1 < CASES.length ? 'Sonraki hasta' : 'Bitir';
+    $('fb').hidden = false;
+  }
+  $('next').addEventListener('click', () => { ci++; if (ci < CASES.length) show(); else end(); });
+  function end(){ $('case').hidden = true; $('end').hidden = false; $('eh').textContent = `${CASES.length} hastanın ${score} tanesini bildin.`; }
+  $('again').addEventListener('click', () => { ci = 0; score = 0; $('end').hidden = true; $('case').hidden = false; show(); });
+  size(); show(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

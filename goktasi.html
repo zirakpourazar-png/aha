@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Göktaşı</title>
+<meta name="description" content="Çapı, hızı ve açıyı sen seç. Krater ne kadar olur, hasar nereye kadar ulaşır?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0D12;--ink:#E9ECF4;--muted:#949CB2;--card:#131722;--line:#222838;--fire:#FF6B35;--heat:#FFB454;--blast:#4FA8E0;--crater:#E04B4B;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-family:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:clamp(38px,8vw,90px);line-height:.95;letter-spacing:-.03em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:34em;color:var(--muted)}
+.scene{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#07090D;margin:1em 0 10px}
+.scene canvas{display:block;width:100%;height:clamp(260px,42vh,380px)}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0 0 12px}
+.btn{font:inherit;font-weight:700;font-size:17px;padding:13px 20px;min-height:54px;border-radius:12px;border:0;background:var(--fire);color:#180600;cursor:pointer}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--heat);outline-offset:3px}
+.panel{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 12px}
+@media (min-width:760px){.panel{grid-template-columns:1fr 1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.box h2{margin:0 0 .5em;font-size:17px;font-family:"Chakra Petch",sans-serif}
+.ctl{margin:0 0 10px}
+.ctl .t{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600;margin-bottom:2px}
+.ctl .t b{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--fire)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-weight:600;font-size:13.5px;padding:8px 11px;min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.out{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 1.4em}
+.out[hidden]{display:none}
+.out .energy{font-family:"Chakra Petch",monospace;font-weight:700;font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0 0 .2em}
+.out .cmp{color:var(--muted);margin:0 0 1em}
+.rings{display:grid;gap:8px}
+.rings div{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px;font-size:15.5px}
+.rings i{width:14px;height:14px;border-radius:50%}
+.rings b{font-variant-numeric:tabular-nums}
+.freq{margin:1em 0 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--heat) 12%,transparent);font-size:15.5px}
+.facts h2{font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Göktaşı</h1>
+    <p class="lede">Haritadan bir nokta seç, gök taşını oraya düşür. Krater çapı, ateş topu ve basınç dalgası gerçek çarpma fiziğinden hesaplanıyor.</p>
+  </header>
+  <main>
+    <div class="scene"><canvas id="cv" role="img" aria-label="Türkiye haritası üzerinde çarpma bölgesi ve hasar halkaları"></canvas></div>
+    <div class="row">
+      <button class="btn" id="go" type="button">Düşür</button>
+      <button class="btn sec" id="reset" type="button">Temizle</button>
+    </div>
+    <div class="panel">
+      <div class="box">
+        <h2>Gök taşı</h2>
+        <div class="chips" id="presets"></div>
+        <div class="ctl" style="margin-top:10px"><div class="t"><span>Çap</span><b id="dv">50 m</b></div><input type="range" id="d" min="1" max="4" step="0.01" value="1.7" aria-label="Çap"></div>
+        <div class="ctl"><div class="t"><span>Hız</span><b id="vv">17 km/s</b></div><input type="range" id="v" min="11" max="72" step="1" value="17" aria-label="Hız"></div>
+      </div>
+      <div class="box">
+        <h2>Nasıl geliyor?</h2>
+        <div class="ctl"><div class="t"><span>Çarpma açısı</span><b id="av">45°</b></div><input type="range" id="a" min="10" max="90" step="5" value="45" aria-label="Açı"></div>
+        <div class="ctl"><div class="t"><span>Yapısı</span><b id="tv">Taş</b></div><input type="range" id="tt" min="0" max="2" step="1" value="1" aria-label="Tür"></div>
+        <p style="margin:0;color:var(--muted);font-size:14px">Buz parçaları atmosferde dağılır, demir çekirdekler yere ulaşır.</p>
+      </div>
+    </div>
+    <section class="out" id="out" hidden aria-live="polite">
+      <p class="energy" id="energy"></p>
+      <p class="cmp" id="cmp"></p>
+      <div class="rings" id="rings"></div>
+      <p class="freq" id="freq"></p>
+    </section>
+    <section class="facts">
+      <h2>Atmosfer bir kalkan</h2>
+      <p>Küçük gök taşları yere hiç ulaşmaz. Birkaç metrelik bir cisim atmosferde parçalanıp havada patlar; 2013'te Rusya'nın Çelyabinsk kentinin üstünde patlayan yaklaşık yirmi metrelik taş, yere çarpmadan camları kırdı ve binden fazla kişi yaralandı. 1908'de Sibirya'da patlayan Tunguska cismi ise iki bin kilometrekarelik ormanı devirdi ama krater bırakmadı.</p>
+      <h2>Asıl belirleyen hız</h2>
+      <p>Enerji kütleyle doğru, hızın karesiyle orantılı artar. Aynı taş iki kat hızlı gelirse dört kat enerji taşır. Dünya'ya çarpan cisimlerin hızı genellikle saniyede 11 ile 72 kilometre arasındadır; yani bir tüfek mermisinden onlarca kat hızlı.</p>
+      <h2>Dinozorları bitiren çarpma</h2>
+      <p>66 milyon yıl önce Meksika'ya düşen cisim yaklaşık 10-15 kilometre çapındaydı ve 180 kilometrelik bir krater bıraktı. Asıl yıkımı çarpmanın kendisi değil, atmosfere savrulan toz ve kükürt yaptı: güneş ışığı aylarca engellendi, besin zinciri çöktü.</p>
+    </section>
+    <p class="fine">Hesaplar, çarpma etkilerini tahmin etmek için kullanılan standart ölçekleme bağıntılarının basitleştirilmiş hâlidir (krater için pi-ölçekleme, ısı ve basınç için enerjinin kübik kökü ile ölçekleme). Gerçek sonuç zemin yapısına, atmosferdeki parçalanmaya, açıya ve hedefin kara mı deniz mi olduğuna göre belirgin biçimde değişir. Sayılar büyüklük sırası tahminidir. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 600, H = 340, result = null, anim = 0, raf = 0;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 340; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  const RHO = [900, 3000, 7800], TNAME = ['Buz', 'Taş', 'Demir'];
+  const nf = (x, d = 1) => x.toLocaleString('tr-TR', { maximumFractionDigits: d });
+  // çok büyük yarıçaplarda bu ölçekleme bağıntıları anlamını yitirir
+  const km = v => v > 2000 ? 'kıta ölçeğinde, küresel etki' : nf(v, v < 10 ? 2 : v < 100 ? 1 : 0) + ' km';
+  const diam = () => Math.pow(10, +$('d').value);      // 10^1..10^4 m
+  function readout(){
+    $('dv').textContent = diam() >= 1000 ? nf(diam() / 1000, 2) + ' km' : nf(diam(), 0) + ' m';
+    $('vv').textContent = $('v').value + ' km/s';
+    $('av').textContent = $('a').value + '°';
+    $('tv').textContent = TNAME[+$('tt').value];
+  }
+  ['d', 'v', 'a', 'tt'].forEach(id => $(id).addEventListener('input', () => { readout(); }));
+  [['Çelyabinsk (20 m)', 20, 19, 18, 1], ['Tunguska (60 m)', 60, 15, 45, 1], ['Meteor Krateri (50 m, demir)', 50, 12.8, 80, 2], ['Şehir yok edici (300 m)', 300, 17, 45, 1], ['Dinozorlar (10 km)', 10000, 20, 60, 1]]
+  .forEach(([n, D, v, a, t]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    b.addEventListener('click', () => { $('d').value = Math.log10(D); $('v').value = v; $('a').value = a; $('tt').value = t; readout(); fire(); });
+    $('presets').appendChild(b);
+  });
+  function compute(){
+    const L = diam(), v = +$('v').value * 1000, th = +$('a').value * Math.PI / 180, rho = RHO[+$('tt').value];
+    const m = Math.PI / 6 * Math.pow(L, 3) * rho;
+    const E = .5 * m * v * v;                           // joule
+    const Mt = E / 4.184e15;                            // megaton TNT
+    const kt = Mt * 1000;
+    // krater: basitleştirilmiş pi-ölçekleme (Collins ve ark.)
+    const g = 9.81, rhoT = 2500;
+    const Dtc = 1.161 * Math.pow(rho / rhoT, 1 / 3) * Math.pow(L, .78) * Math.pow(v, .44) * Math.pow(g, -.22) * Math.pow(Math.sin(th), 1 / 3);
+    const Dfinal = Dtc < 3200 ? 1.25 * Dtc : 1.17 * Math.pow(Dtc, 1.13) / Math.pow(3200, .13);
+    // atmosferde dağılma kabası
+    const airburst = (rho <= 1000 && L < 60) || (rho <= 3000 && L < 25);
+    // nükleer patlama ölçekleme katsayılarına göre (1 megaton referans alınarak)
+    const MtE = Math.max(kt, .001) / 1000;
+    const fire = 1.2 * Math.pow(MtE, .4);        // ateş topu yarıçapı, km
+    const burn = 11 * Math.pow(MtE, .41);        // ağır yanık, km
+    const blast = 6.2 * Math.pow(MtE, 1 / 3);    // ağır yapısal hasar, km
+    const glass = 17 * Math.pow(MtE, 1 / 3);     // cam kırılması, km
+    let freq;
+    if (L < 10) freq = 'Bu büyüklükte bir cisim Dünya atmosferine yaklaşık her yıl giriyor.';
+    else if (L < 30) freq = 'Bu büyüklükte bir çarpma ortalama her birkaç on yılda bir bekleniyor; Çelyabinsk 2013\'te olmuştu.';
+    else if (L < 100) freq = 'Bu büyüklükte bir olay ortalama bin yılda bir bekleniyor; Tunguska 1908\'de olmuştu.';
+    else if (L < 500) freq = 'Bu büyüklükte bir çarpma ortalama on binlerce yılda bir bekleniyor.';
+    else if (L < 2000) freq = 'Bu büyüklükte bir çarpma ortalama yüz binlerce yılda bir bekleniyor ve küresel iklimi etkiler.';
+    else freq = 'Bu büyüklükte bir çarpma ortalama on milyonlarca yılda bir olur ve kitlesel yok oluş anlamına gelir.';
+    return { L, Mt, kt, Dfinal: Dfinal / 1000, fire, burn, blast, glass, airburst, freq };
+  }
+  function cmpText(Mt){
+    if (Mt < .001) return `Yaklaşık ${nf(Mt * 1e6, 0)} ton TNT. Büyük bir yıkım patlaması kadar.`;
+    if (Mt < .02) return `Yaklaşık ${nf(Mt * 1000, 1)} kiloton TNT.`;
+    if (Mt < 1) return `Hiroşima'ya atılan bombanın yaklaşık ${nf(Mt * 1000 / 15, 0)} katı enerji.`;
+    if (Mt < 100) return `Bugüne kadar patlatılmış en güçlü nükleer bombanın (50 megaton) yaklaşık ${nf(Mt / 50, 1)} katı.`;
+    if (Mt < 1e6) return `Dünyadaki bütün nükleer silahların toplam gücünün kat kat üstünde.`;
+    return `Dinozorları bitiren çarpma mertebesinde: yaklaşık ${nf(Mt / 1e6, 1)} milyon megaton.`;
+  }
+  function fire(){
+    result = compute(); anim = 0;
+    $('energy').textContent = result.Mt >= 1 ? nf(result.Mt, 1) + ' megaton TNT' : nf(result.kt, 2) + ' kiloton TNT';
+    $('cmp').textContent = cmpText(result.Mt) + (result.airburst ? ' Bu cisim büyük olasılıkla yere ulaşmadan atmosferde patlardı; krater oluşmazdı.' : '');
+    const R = $('rings'); R.textContent = '';
+    const rows = [
+      ['var(--crater)', 'Krater çapı', result.airburst ? 'krater yok' : nf(result.Dfinal, result.Dfinal < 10 ? 2 : 1) + ' km'],
+      ['var(--fire)', 'Ateş topu yarıçapı', km(result.fire)],
+      ['var(--heat)', 'Ağır yanık bölgesi', km(result.burn)],
+      ['var(--blast)', 'Ağır yapısal hasar', km(result.blast)],
+      ['rgba(140,160,190,.8)', 'Camların kırılması', km(result.glass)]
+    ];
+    rows.forEach(([c, lab, val]) => { const d = document.createElement('div');
+      d.innerHTML = `<i style="background:${c}"></i><span>${lab}</span><b>${val}</b>`; R.appendChild(d); });
+    $('freq').textContent = result.freq;
+    $('out').hidden = false;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+  }
+  function loop(){ anim = Math.min(1, anim + .02); draw(); if (anim < 1) raf = requestAnimationFrame(loop); }
+  // kaba Türkiye sınırı (boylam, enlem) — şematiktir
+  const TR = [[26.0,40.1],[26.2,39.5],[26.7,38.8],[27.0,38.4],[27.2,37.9],[27.4,37.0],[28.2,36.6],[29.0,36.2],[30.5,36.3],[31.4,36.8],[32.8,36.1],[34.0,36.2],[35.5,36.6],[36.0,36.0],[36.6,36.2],[37.0,37.0],[38.5,36.9],[40.0,37.2],[42.0,37.3],[44.8,37.4],[44.3,38.5],[44.0,39.4],[43.5,40.0],[42.8,41.2],[41.5,41.5],[40.0,41.0],[38.0,40.9],[36.0,41.4],[34.5,41.9],[33.0,42.0],[31.5,41.3],[30.0,41.2],[29.0,41.2],[28.0,41.4],[27.0,41.9],[26.3,41.7],[26.1,41.0]];
+  const CITIES = [['İzmir',27.14,38.42],['İstanbul',28.98,41.01],['Ankara',32.86,39.93],['Antalya',30.70,36.90],['Adana',35.33,37.00],['Trabzon',39.72,41.00],['Van',43.38,38.49],['Konya',32.48,37.87],['Gaziantep',37.38,37.07],['Bursa',29.07,40.19]];
+  let hit = { lon: 27.14, lat: 38.42, name: 'İzmir' };
+  const KM_LAT = 111.32;
+  function proj(lon, lat, cx, cy, scale){
+    const x = cx + (lon - hit.lon) * KM_LAT * Math.cos(hit.lat * Math.PI / 180) * scale;
+    const y = cy - (lat - hit.lat) * KM_LAT * scale;
+    return [x, y];
+  }
+  function unproj(px, py, cx, cy, scale){
+    const lat = hit.lat - (py - cy) / (KM_LAT * scale);
+    const lon = hit.lon + (px - cx) / (KM_LAT * Math.cos(hit.lat * Math.PI / 180) * scale);
+    return [lon, lat];
+  }
+  let lastScale = 1;
+  function draw(){
+    ctx.fillStyle = '#07090D'; ctx.fillRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2;
+    const maxKm = result ? Math.max(result.glass, result.Dfinal, 25) * 1.35 : 1400;
+    const scale = Math.min(W, H) * .45 / maxKm;     // piksel / km
+    lastScale = scale;
+    // deniz ve kara
+    ctx.fillStyle = '#0A1420'; ctx.fillRect(0, 0, W, H);
+    ctx.beginPath();
+    TR.forEach(([lo, la], i) => { const [x, y] = proj(lo, la, cx, cy, scale); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.closePath();
+    ctx.fillStyle = '#1E2A3A'; ctx.fill();
+    ctx.strokeStyle = '#3E5168'; ctx.lineWidth = 1.8; ctx.stroke();
+    // şehirler
+    ctx.font = '600 11.5px "Inter Tight", system-ui, sans-serif';
+    CITIES.forEach(([n, lo, la]) => {
+      const [x, y] = proj(lo, la, cx, cy, scale);
+      if (x < -40 || x > W + 40 || y < -20 || y > H + 20) return;
+      ctx.fillStyle = '#6B7E96'; ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill();
+      ctx.fillStyle = '#9AAAC0'; ctx.fillText(n, x + 6, y + 3);
+    });
+    // ölçek çubuğu
+    const barKm = Math.pow(10, Math.round(Math.log10(maxKm / 3)));
+    ctx.strokeStyle = '#2A3340'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(16, H - 18); ctx.lineTo(16 + barKm * scale, H - 18); ctx.stroke();
+    ctx.fillStyle = '#949CB2'; ctx.font = '600 12px "Inter Tight", system-ui, sans-serif';
+    ctx.fillText(barKm >= 1 ? nf(barKm, 0) + ' km' : nf(barKm * 1000, 0) + ' m', 16, H - 24);
+    if (!result){
+      const [hx, hy] = proj(hit.lon, hit.lat, cx, cy, scale);
+      ctx.strokeStyle = '#FF6B35'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(hx, hy, 7, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(hx - 12, hy); ctx.lineTo(hx + 12, hy); ctx.moveTo(hx, hy - 12); ctx.lineTo(hx, hy + 12); ctx.stroke();
+      ctx.fillStyle = '#949CB2'; ctx.font = '600 13px "Inter Tight", system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('haritaya dokunarak hedefi değiştir', cx, H - 44); ctx.textAlign = 'left';
+      return;
+    }
+    const [hx, hy] = proj(hit.lon, hit.lat, cx, cy, scale);
+    const rings = [
+      [result.glass, 'rgba(140,160,190,.16)', 'rgba(140,160,190,.6)'],
+      [result.blast, 'rgba(79,168,224,.20)', 'rgba(79,168,224,.75)'],
+      [result.burn, 'rgba(255,180,84,.22)', 'rgba(255,180,84,.8)'],
+      [result.fire, 'rgba(255,107,53,.45)', 'rgba(255,107,53,.95)']
+    ];
+    rings.forEach(([kmv, fill, stroke]) => {
+      const rad = kmv * scale * anim;
+      ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(hx, hy, rad, 0, 7); ctx.fill();
+      ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(hx, hy, rad, 0, 7); ctx.stroke();
+    });
+    if (!result.airburst){
+      ctx.fillStyle = '#E04B4B'; ctx.beginPath(); ctx.arc(hx, hy, Math.max(2, result.Dfinal / 2 * scale * anim), 0, 7); ctx.fill();
+    }
+    ctx.fillStyle = '#E9ECF4'; ctx.font = '700 13px "Inter Tight", system-ui, sans-serif';
+    ctx.fillText(hit.name, hx + 10, hy - 10);
+  }
+  cv.addEventListener('click', e => {
+    const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    const [lon, lat] = unproj(px, py, W / 2, H / 2, lastScale);
+    let near = null, nd = 1e9;
+    CITIES.forEach(([n, lo, la]) => { const d = Math.hypot((lo - lon) * .8, la - lat); if (d < nd){ nd = d; near = n; } });
+    hit = { lon, lat, name: nd < .6 ? near : (near + ' yakını') };
+    draw();
+  });
+  $('go').addEventListener('click', fire);
+  $('reset').addEventListener('click', () => { result = null; $('out').hidden = true; draw(); });
+  window.addEventListener('resize', () => { size(); draw(); });
+  size(); readout(); draw();
+})();
+</script>
+</body>
+</html>

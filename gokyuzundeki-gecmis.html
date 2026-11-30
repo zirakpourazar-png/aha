@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gökyüzündeki Geçmiş</title>
+<meta name="description" content="Gördüğün her yıldız farklı bir geçmişten geliyor. Birine dokun, o ışık yola çıktığında ne olduğunu gör.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070F;--ink:#E9ECF6;--muted:#939BB4;--card:#0D111C;--line:#1C2231;--acc:#FFD98A;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{padding:8vh 0 2vh}
+h1{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(52px,12vw,128px);line-height:.95;letter-spacing:-.01em}
+.lede{margin:.5em 0 0;font-size:clamp(19px,2.4vw,24px);line-height:1.4;max-width:28em;color:var(--muted)}
+.sky{position:relative;border:1px solid var(--line);border-radius:20px;background:radial-gradient(120% 90% at 50% 0%, #101932 0%, #05070F 70%);height:clamp(320px,52vh,460px);margin:1.6em 0 14px;overflow:hidden}
+.star{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;transform:translate(-50%,-50%)}
+.star i{display:block;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(255,255,255,.65)}
+.star span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+.star.on i{background:var(--acc);box-shadow:0 0 22px 7px rgba(255,217,138,.6)}
+.star:focus-visible{outline:3px solid var(--acc);outline-offset:6px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 2em}
+.info h2{margin:0 0 .1em;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(28px,4.6vw,40px);line-height:1.1}
+.info .d{color:var(--acc);font-weight:600;margin:0 0 .6em}
+.info p{margin:0 0 .8em}
+.info .then{font-size:18px}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}.star span{font-size:11.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Gökyüzündeki Geçmiş</h1>
+    <p class="lede">Gökyüzüne baktığında şimdiyi görmüyorsun. Her yıldızın ışığı farklı bir zamandan yola çıktı ve hepsi bu gece gözünde buluştu.</p>
+  </header>
+  <main>
+    <div class="sky" id="sky"></div>
+    <section class="info" id="info" aria-live="polite">
+      <h2 id="nm"></h2>
+      <p class="d" id="dist"></p>
+      <p class="then" id="then"></p>
+      <p id="note"></p>
+    </section>
+    <section class="facts">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px">Gökyüzü bir zaman makinesi</h2>
+      <p>Işık hızlıdır ama sonsuz hızlı değildir. Güneş şu anda sönse, bunu sekiz dakika on dokuz saniye boyunca bilemezdik: gökyüzü hâlâ aydınlık olurdu.</p>
+      <p>Çıplak gözle gördüğün yıldızların neredeyse tamamı birkaç yüz, en fazla birkaç bin ışık yılı uzaklıkta. Yani baktığın manzara, çoğunlukla Osmanlı'dan ya da Roma'dan kalma bir haber.</p>
+      <p><b>Bazıları artık yok mu?</b> Popüler cümlenin aksine, çıplak gözle gördüğün yıldızların büyük kısmı hâlâ yerinde duruyor; yıldızların ömrü milyonlarca yıl sürer ve bizden birkaç yüz yıllık gecikme onların ölçeğinde hiçbir şeydir. Ama Betelgeuse gibi ömrünün sonundaki devler için bu ihtimal gerçek: patlamış olabilir ve haberi henüz yola çıkmış olabilir.</p>
+      <p><b>En uzak gördüğün şey:</b> Karanlık bir gecede, gözün Andromeda Galaksisi'ni seçebilir. O ışık, insan diye bir tür yokken yola çıktı.</p>
+    </section>
+    <p class="fine">Uzaklıklar yaklaşık değerlerdir; bazı yıldızlarda (özellikle Polaris ve Betelgeuse) ölçümler arasında ciddi farklar vardır. Tarihler, ışığın yola çıktığı yılın kabaca karşılığıdır. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const YEAR = new Date().getFullYear();
+  const S = [
+    { n: 'Ay', secs: 1.3, x: 12, y: 78, r: 9, d: '1,3 ışık saniyesi', then: 'Aya baktığında bir buçuk saniye öncesini görüyorsun.', note: 'Telefonla konuşurken araya giren gecikme kadar. Ay\'a gönderilen bir sinyalin gidip dönmesi yaklaşık 2,6 saniye sürer.' },
+    { n: 'Güneş', secs: 499, x: 26, y: 24, r: 14, d: '8 dakika 19 saniye', then: 'Güneş\'e baktığında sekiz dakika öncesini görüyorsun.', note: 'Bu ışık yola çıktığında sen muhtemelen bu sayfayı henüz açmamıştın.' },
+    { n: 'Proxima Centauri', ly: 4.24, x: 46, y: 62, r: 6, d: '4,2 ışık yılı', note: 'En yakın yıldız komşumuz. Bugünkü en hızlı uzay aracıyla oraya gitmek on binlerce yıl sürerdi.' },
+    { n: 'Sirius', ly: 8.6, x: 62, y: 34, r: 11, d: '8,6 ışık yılı', note: 'Gece gökyüzünün en parlak yıldızı. Işığı, yaklaşık bir ortaokul dönemi kadar önce yola çıktı.' },
+    { n: 'Vega', ly: 25, x: 34, y: 46, r: 9, d: '25 ışık yılı', note: 'Yaz üçgeninin köşelerinden biri. Bu ışık yola çıktığında internet daha yeni yaygınlaşıyordu.' },
+    { n: 'Polaris', ly: 430, x: 74, y: 16, r: 8, d: 'yaklaşık 430 ışık yılı', note: 'Kuzey yıldızı. Uzaklığı konusunda ölçümler arasında ciddi fark var; 320 ile 440 ışık yılı arasında değerler bildirildi.' },
+    { n: 'Betelgeuse', ly: 640, x: 84, y: 54, r: 12, d: 'yaklaşık 640 ışık yılı', note: 'Ömrünün sonundaki kırmızı dev. Süpernova olduğunda gündüz bile görünecek. Belki çoktan patladı ve haberi hâlâ yolda.' },
+    { n: 'Andromeda Galaksisi', ly: 2.5e6, x: 56, y: 82, r: 16, d: '2,5 milyon ışık yılı', note: 'Çıplak gözle görebildiğin en uzak şey. Bu ışık yola çıktığında Homo sapiens henüz yoktu; ataları Afrika\'da taş aletler yapıyordu.' }
+  ];
+  const EV = [
+    [2.5e6, 'Dünya\'da henüz modern insan yoktu; atalarımız ilk taş aletleri kullanıyordu.'],
+    [10000, 'İnsanlar yeni yeni tarıma geçiyordu.'],
+    [2000, 'Roma İmparatorluğu kuruluyordu.'],
+    [640, 'Osmanlı Devleti kurulalı yüz yıl olmuştu; Avrupa\'da Orta Çağ sürüyordu.'],
+    [430, 'Galileo teleskobunu gökyüzüne yeni çevirmişti.'],
+    [200, 'Buhar makineleri yeni yeni yaygınlaşıyordu.'],
+    [80, 'İkinci Dünya Savaşı yeni bitmişti.'],
+    [25, 'Cep telefonları yeni yaygınlaşıyordu.'],
+    [9, 'Dokuz yıl önce: muhtemelen bugünkü telefonundan öncekini kullanıyordun.'],
+    [4, 'Dört yıl önce.'],
+    [0, 'Az önce.']
+  ];
+  const sky = $('sky');
+  S.forEach((s, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'star';
+    b.style.left = s.x + '%'; b.style.top = s.y + '%';
+    b.innerHTML = `<i style="width:${s.r}px;height:${s.r}px"></i><span></span>`;
+    b.querySelector('span').textContent = s.n;
+    b.setAttribute('aria-label', s.n);
+    b.addEventListener('click', () => pick(i));
+    sky.appendChild(b); s.el = b;
+  });
+  // arka plan yıldızları
+  for (let i = 0; i < 70; i++){
+    const d = document.createElement('div');
+    d.style.cssText = `position:absolute;left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${1 + Math.random() * 1.6}px;height:${1 + Math.random() * 1.6}px;border-radius:50%;background:rgba(255,255,255,${.3 + Math.random() * .5})`;
+    sky.appendChild(d);
+  }
+  function pick(i){
+    const s = S[i];
+    S.forEach(x => x.el.classList.toggle('on', x === s));
+    $('nm').textContent = s.n; $('dist').textContent = s.d;
+    if (s.ly){
+      const y = Math.round(YEAR - s.ly);
+      $('then').textContent = s.ly >= 1000
+        ? `Şu an gördüğün ışık, yaklaşık ${Math.round(s.ly).toLocaleString('tr-TR')} yıl önce yola çıktı.`
+        : `Şu an gördüğün ışık ${y} yılında yola çıktı.`;
+      let ev = EV[EV.length - 1];
+      EV.forEach(e => { if (s.ly >= e[0]) { ev = ev[0] >= e[0] ? ev : e; } });
+      ev = EV.filter(e => s.ly >= e[0])[0] || EV[EV.length - 1];
+      $('note').textContent = `${ev[1]} ${s.note}`;
+    } else {
+      $('then').textContent = s.then;
+      $('note').textContent = s.note;
+    }
+  }
+  pick(1);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deprem</title>
+<meta name="description" content="Dalganın periyodunu değiştir: hangi bina rezonansa girip yıkılıyor? Kat sayısı, periyot ve dayanım birlikte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E1013;--ink:#EBEDF0;--muted:#8E949E;--card:#171A1F;--line:#262B33;--acc:#E0783A;--ok:#4BB06A;--warn:#E0C04B;--bad:#E0483A;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-stretch:70%;font-weight:900;font-size:clamp(42px,9.5vw,104px);line-height:.92}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:34em;color:var(--muted)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#07090C;margin:1em 0 8px}
+.stage canvas{display:block;width:100%;height:clamp(280px,44vh,400px)}
+.curve{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0A0D11;margin:0 0 10px}
+.curve canvas{display:block;width:100%;height:130px}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px}
+.ctl .t{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:4px}
+.ctl .t b{font-family:"Space Mono",monospace}
+.ctl .hint{margin:3px 0 0;color:var(--muted);font-size:13px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0 0 10px}
+.btn{font:inherit;font-weight:800;font-size:18px;padding:14px 20px;min-height:58px;border-radius:12px;border:0;background:var(--acc);color:#1B0C03;cursor:pointer}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.chips button{font:inherit;font-weight:700;font-size:13.5px;padding:8px 12px;min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--acc);color:#1B0C03;border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 14px}
+@media (min-width:720px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.b{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:12px;padding:12px 14px}
+.b h3{margin:0 0 2px;font-size:17px;font-stretch:85%}
+.b .st{font-weight:800;font-size:15px}
+.b .meta{color:var(--muted);font-size:13.5px;margin-top:3px}
+.b .bar{height:8px;border-radius:4px;background:#232933;overflow:hidden;margin-top:7px}
+.b .bar i{display:block;height:100%}
+.b.ok{border-left-color:var(--ok)} .b.warn{border-left-color:var(--warn)} .b.bad{border-left-color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card b{display:block;font-family:"Space Mono",monospace;font-size:clamp(17px,3.6vw,23px);line-height:1.05}
+.card span{color:var(--muted);font-size:12.5px}
+.note{background:var(--card);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:13px 15px;margin:0 0 1.4em;font-size:15.5px}
+.facts h2{font-stretch:85%;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Deprem</h1>
+    <p class="lede">Üç bina, üç farklı yükseklik. Yer sarsıntısının periyodunu değiştir ve hangisinin rezonansa girip yıkıldığını izle. Her binanın kendi dayanım sınırı var.</p>
+  </header>
+  <main>
+    <div class="stage"><canvas id="cv" role="img" aria-label="Sarsılan zemin, binalar ve hasar durumu"></canvas></div>
+    <div class="curve"><canvas id="rc" role="img" aria-label="Periyoda göre bina tepkisi eğrisi"></canvas></div>
+    <div class="ctl">
+      <div class="t"><span>Sarsıntının periyodu</span><b id="tp">0,50 s</b></div>
+      <input type="range" id="p" min="0.1" max="3.2" step="0.02" value="0.5">
+      <p class="hint" id="tph"></p>
+      <div class="t" style="margin-top:10px"><span>Zemin ivmesi</span><b id="pg">0,30 g</b></div>
+      <input type="range" id="g" min="0.05" max="1.2" step="0.01" value="0.3">
+      <div class="t" style="margin-top:10px"><span>Sarsıntı süresi</span><b id="dv">20 s</b></div>
+      <input type="range" id="d" min="5" max="60" step="1" value="20">
+    </div>
+    <div class="chips" id="presets"></div>
+    <div class="row">
+      <button class="btn" id="go" type="button">Salla</button>
+      <button class="btn sec" id="reset" type="button">Onar ve sıfırla</button>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="grid">
+      <div class="card"><b id="energy">—</b><span>eşdeğer büyüklük</span></div>
+      <div class="card"><b id="tnt">—</b><span>enerji (TNT)</span></div>
+      <div class="card"><b id="worst">—</b><span>en çok zorlanan</span></div>
+      <div class="card"><b id="cyc">—</b><span>yaşanan salınım sayısı</span></div>
+    </div>
+    <p class="note" id="note"></p>
+    <section class="facts">
+      <h2>Her binanın bir "doğal periyodu" var</h2>
+      <p>Bir binayı itip bıraksan, kendi hızında sağa sola salınır. Bu salınımın bir turu kaç saniye sürüyorsa buna doğal periyot denir ve kabaca <b>kat sayısının onda biri saniyedir</b>: 5 katlı bina 0,5 saniyede, 12 katlı 1,2 saniyede, 25 katlı 2,5 saniyede bir salınır. Alçak binalar hızlı ve sert, yüksek binalar yavaş ve yumuşak sallanır.</p>
+      <h2>Rezonans: yanlış eşleşme</h2>
+      <p>Deprem dalgasının periyodu binanın doğal periyoduna yaklaştığında her itiş bir öncekinin üstüne biner ve salınım katlanarak büyür. Salıncağı tam zamanında ittiğinde yükselmesi gibi. Bu yüzden aynı depremde bir sokaktaki alçak binalar ayakta kalırken, yandaki yüksek bina yıkılabilir.</p>
+      <p>Yakın depremlerde kısa periyotlu dalgalar baskındır ve az katlı binaları zorlar. Uzak ve büyük depremlerde dalgalar yol boyunca süzülür, uzun periyotlu bileşen baskın hâle gelir ve yüksek binalar tehlikeye girer. 1985 Meksika depreminde merkez 350 kilometre uzaktaydı; yumuşak göl zemini dalganın periyodunu yaklaşık iki saniyeye çekti ve tam da bu periyoda sahip olan 10-20 katlı binalar yıkıldı.</p>
+      <h2>Dayanım da işin yarısı</h2>
+      <p>Bir bina ne kadar salınabileceğine göre tasarlanır. Yapının tepesindeki yatay yer değiştirmenin yüksekliğine oranına <b>göreli kat ötelemesi</b> denir; yönetmelikler buna sınır koyar. Sınırın aşılması önce çatlak, sonra kalıcı eğilme, en sonunda göçme demektir. Burada eski ve yeni yapılara farklı sınırlar verildi: aynı sarsıntıda biri ayakta kalırken diğeri yıkılabiliyor.</p>
+      <h2>Tekrar sayısı da önemli</h2>
+      <p>Hasar tek bir sarsıntıdan değil, aynı yükün defalarca tekrarlanmasından birikir. Sarsıntı süresini uzat: aynı ivmede bina önce çatlar, sonra dayanımını kaybeder. Bu yüzden süre, büyüklük kadar belirleyicidir.</p>
+    </section>
+    <p class="fine">Basitleştirilmiş tek serbestlik dereceli bir modeldir: her bina tek bir salınıcı olarak ele alınır, zemin-yapı etkileşimi, burulma, yumuşak kat ve malzeme davranışı modellenmez. Hasar eşikleri temsilîdir ve gerçek yönetmelik değerleri değildir. Yapısal değerlendirme için yetkili mühendislik incelemesi gerekir. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d'), rc = $('rc'), rctx = rc.getContext('2d');
+  let W = 600, H = 360, RW = 600, RH = 130, t = 0, last = 0, running = false, elapsed = 0, cycles = 0;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){
+    const dp = Math.min(devicePixelRatio || 1, 2);
+    let r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 360;
+    cv.width = Math.round(W * dp); cv.height = Math.round(H * dp); ctx.setTransform(dp, 0, 0, dp, 0, 0);
+    r = rc.getBoundingClientRect(); RW = r.width || 600; RH = r.height || 130;
+    rc.width = Math.round(RW * dp); rc.height = Math.round(RH * dp); rctx.setTransform(dp, 0, 0, dp, 0, 0);
+  }
+  // binalar: kat, doğal periyot, sönüm, dayanım sınırları (göreli öteleme)
+  const B = [
+    { n: 5, year: '1985 yapımı', q: 'eski yönetmelik', T: .5, z: .05, crack: .004, heavy: .010, fail: .017 },
+    { n: 12, year: '2002 yapımı', q: 'orta', T: 1.2, z: .045, crack: .005, heavy: .012, fail: .021 },
+    { n: 25, year: '2019 yapımı', q: 'yeni yönetmelik', T: 2.5, z: .035, crack: .007, heavy: .016, fail: .028 }
+  ].map(b => ({ ...b, x: 0, v: 0, peak: 0, state: 0, collapse: 0, dust: [] }));
+  const Tp = () => +$('p').value, PGA = () => +$('g').value, DUR = () => +$('d').value;
+  const PRESETS = [
+    ['Yakın, sığ deprem', .35, .8, 15],
+    ['Orta uzaklık', .9, .45, 25],
+    ['Uzak, büyük deprem', 2.2, .22, 45],
+    ['Meksika 1985 benzeri', 2.0, .18, 55]
+  ];
+  PRESETS.forEach(([n, p, g, d]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    b.addEventListener('click', () => { $('p').value = p; $('g').value = g; $('d').value = d; readout(); repair(); run(); }); $('presets').appendChild(b); });
+  // rezonans büyütme çarpanı
+  function amp(b, tp){ const r = tp / b.T; return 1 / Math.sqrt(Math.pow(1 - r * r, 2) + Math.pow(2 * b.z * r, 2)); }
+  function groundDisp(tp, pga){ return pga * 9.81 * Math.pow(tp / (2 * Math.PI), 2); }   // metre
+  function readout(){
+    const tp = Tp(), pga = PGA();
+    $('tp').textContent = tp.toFixed(2).replace('.', ',') + ' s';
+    $('pg').textContent = pga.toFixed(2).replace('.', ',') + ' g';
+    $('dv').textContent = DUR() + ' s';
+    $('tph').textContent = tp < .6 ? 'Kısa periyot: yakın ve sığ depremlerde baskın, az katlı binaları zorlar.'
+      : tp < 1.6 ? 'Orta periyot: 8-16 katlı binaların doğal periyoduna yakın.'
+      : 'Uzun periyot: uzak büyük depremlerde ve yumuşak zeminlerde baskın, yüksek binaları zorlar.';
+    const M = (Math.log10(pga) + 1.6 + .4) / .3;
+    $('energy').textContent = Math.max(3, Math.min(9, M)).toFixed(1).replace('.', ',');
+    const E = Math.pow(10, 1.5 * Math.max(3, Math.min(9, M)) + 4.8), tnt = E / 4.184e9;
+    $('tnt').textContent = tnt >= 1e6 ? (tnt / 1e6).toFixed(1).replace('.', ',') + ' Mt' : tnt >= 1000 ? (tnt / 1000).toFixed(0) + ' kt' : Math.round(tnt) + ' t';
+    const best = B.map(b => ({ b, a: amp(b, tp) })).reduce((x, y) => y.a > x.a ? y : x);
+    $('worst').textContent = best.b.n + ' katlı';
+    $('cyc').textContent = Math.round(DUR() / tp);
+    cards(); curve();
+  }
+  ['p', 'g', 'd'].forEach(id => $(id).addEventListener('input', readout));
+  const STATE = ['Hasarsız', 'Hafif hasar', 'Ağır hasar', 'Yıkıldı'];
+  const CLS = ['ok', 'ok', 'warn', 'bad'];
+  function cards(){
+    const box = $('cards'); box.textContent = '';
+    const tp = Tp();
+    B.forEach(b => {
+      const d = document.createElement('div'); d.className = 'b ' + (b.state === 0 ? 'ok' : CLS[b.state]);
+      const drift = b.peak;
+      const pct = Math.min(100, drift / b.fail * 100);
+      d.innerHTML = `<h3></h3><p class="st"></p><p class="meta"></p><div class="bar"><i></i></div>`;
+      d.querySelector('h3').textContent = `${b.n} katlı · ${b.year}`;
+      const st = d.querySelector('.st'); st.textContent = STATE[b.state];
+      st.style.color = b.state === 3 ? css('--bad') : b.state === 2 ? css('--warn') : css('--ok');
+      d.querySelector('.meta').textContent = `Doğal periyot ${b.T.toFixed(1).replace('.', ',')} s · rezonans çarpanı ${amp(b, tp).toFixed(1).replace('.', ',')}× · ${b.q} · göçme sınırı %${(b.fail * 100).toFixed(1).replace('.', ',')}`;
+      const i = d.querySelector('.bar i'); i.style.width = pct + '%';
+      i.style.background = b.state === 3 ? css('--bad') : b.state === 2 ? css('--warn') : css('--ok');
+      box.appendChild(d);
+    });
+  }
+  function curve(){
+    rctx.clearRect(0, 0, RW, RH);
+    rctx.fillStyle = '#0A0D11'; rctx.fillRect(0, 0, RW, RH);
+    const maxT = 3.2, cols = ['#4BB06A', '#E0C04B', '#5FB0E0'];
+    B.forEach((b, i) => {
+      rctx.strokeStyle = cols[i]; rctx.lineWidth = 2; rctx.beginPath();
+      for (let px = 0; px <= RW; px += 2){
+        const tp = px / RW * maxT, a = Math.min(12, amp(b, tp));
+        const y = RH - 18 - (a / 12) * (RH - 30);
+        px ? rctx.lineTo(px, y) : rctx.moveTo(px, y);
+      }
+      rctx.stroke();
+      rctx.fillStyle = cols[i]; rctx.font = '700 11px "Archivo", system-ui, sans-serif';
+      rctx.fillText(b.n + ' kat', (b.T / maxT) * RW - 14, 14 + i * 13);
+    });
+    const x = (Tp() / maxT) * RW;
+    rctx.strokeStyle = css('--acc'); rctx.lineWidth = 2; rctx.setLineDash([4, 4]);
+    rctx.beginPath(); rctx.moveTo(x, 4); rctx.lineTo(x, RH - 16); rctx.stroke(); rctx.setLineDash([]);
+    rctx.fillStyle = css('--muted'); rctx.font = '600 11px "Archivo", system-ui, sans-serif';
+    rctx.fillText('sarsıntı periyodu (s) →', 8, RH - 4);
+    rctx.fillText('tepki', 8, 14);
+  }
+  let ground = 0;
+  function step(dt){
+    const tp = Tp(), pga = PGA(), dur = DUR();
+    if (running){
+      elapsed += dt;
+      const env = elapsed < dur ? Math.min(1, elapsed / 1.5) * Math.max(0, 1 - Math.max(0, elapsed - dur * .7) / (dur * .3)) : 0;
+      const gd = groundDisp(tp, pga) * 100;   // cm
+      ground = Math.sin(2 * Math.PI * elapsed / tp) * gd * env;
+      if (elapsed > dur + 2){ running = false; finish(); }
+    } else ground *= .92;
+    B.forEach(b => {
+      if (b.state === 3){ b.collapse = Math.min(1, b.collapse + dt * .8);
+        if (b.dust.length < 40 && b.collapse < .6) b.dust.push({ x: (Math.random() - .5) * 90, y: -Math.random() * 40, a: 1, r: 6 + Math.random() * 16 });
+        b.dust.forEach(p => { p.x += (Math.random() - .5) * 2; p.y -= dt * 12; p.a -= dt * .5; p.r += dt * 12; });
+        b.dust = b.dust.filter(p => p.a > 0);
+        return; }
+      const w0 = 2 * Math.PI / b.T;
+      const a = -w0 * w0 * (b.x - ground) - 2 * b.z * w0 * b.v;
+      b.v += a * dt; b.x += b.v * dt;
+      const Hb = b.n * 3;                                  // bina yüksekliği (m)
+      const drift = Math.abs((b.x - ground) / 100) / Hb;   // zemine göre bağıl öteleme: hasarı bu yapar
+      b.peak = Math.max(b.peak, drift);
+      const prev = b.state;
+      b.state = b.peak > b.fail ? 3 : b.peak > b.heavy ? 2 : b.peak > b.crack ? 1 : 0;
+      if (b.state !== prev){ cards(); if (b.state === 3) b.collapse = 0.001; }
+    });
+  }
+  function finish(){
+    const dead = B.filter(b => b.state === 3).map(b => b.n + ' katlı');
+    const tp = Tp();
+    const best = B.map(b => ({ b, a: amp(b, tp) })).reduce((x, y) => y.a > x.a ? y : x);
+    $('note').innerHTML = dead.length
+      ? `<b>${dead.join(' ve ')} bina yıkıldı.</b> Sarsıntının periyodu ${tp.toFixed(2).replace('.', ',')} saniyeydi; en çok zorlanan ${best.b.n} katlı binaydı, çünkü doğal periyodu (${best.b.T.toFixed(1).replace('.', ',')} s) dalganınkine en yakın olanıydı ve tepkisi ${amp(best.b, tp).toFixed(1).replace('.', ',')} kat büyüdü. Aynı ivmeyi başka bir periyotla deneyip hangi binanın kurtulduğunu gör.`
+      : `<b>Üç bina da ayakta.</b> Bu periyotta (${tp.toFixed(2).replace('.', ',')} s) hiçbir binanın doğal periyoduna yeterince yaklaşılmadı; en çok zorlanan ${best.b.n} katlı bina oldu ve sınırını aşmadı. Periyodu ${best.b.T.toFixed(1).replace('.', ',')} saniyeye getirip tekrar dene.`;
+  }
+  function draw(){
+    ctx.fillStyle = '#07090C'; ctx.fillRect(0, 0, W, H);
+    const gy = H * .84;
+    ctx.save(); ctx.translate(ground * .35, 0);
+    ctx.fillStyle = '#20252D'; ctx.fillRect(-60, gy, W + 120, H - gy);
+    ctx.strokeStyle = '#2E353F'; ctx.lineWidth = 2;
+    for (let i = -2; i < 18; i++){ ctx.beginPath(); ctx.moveTo(i * 60, gy); ctx.lineTo(i * 60 - 18, H); ctx.stroke(); }
+    ctx.restore();
+    const slots = [W * .2, W * .5, W * .8];
+    B.forEach((b, i) => {
+      const fh = Math.min(9.5, (gy - 40) / 26), bw = 44 - i * 2;
+      const sx = slots[i];
+      if (b.state === 3 && b.collapse > 0){
+        const floors = b.n, fall = b.collapse;
+        for (let f = 0; f < floors; f++){
+          const drop = Math.min(f * fh + fh, fall * (f + 1) * fh * 2.2);
+          const yy = gy - (f + 1) * fh + drop;
+          if (yy > gy - 2) continue;
+          ctx.save(); ctx.translate(sx + (Math.random() - .5) * fall * 6, yy); ctx.rotate((Math.random() - .5) * fall * .25);
+          ctx.fillStyle = f % 2 ? '#2A3038' : '#343C46';
+          ctx.fillRect(-bw / 2, 0, bw, fh - 1.5); ctx.restore();
+        }
+        ctx.fillStyle = '#3A424C'; ctx.beginPath();
+        ctx.ellipse(sx, gy - 6, bw * .8, 10 + fall * 8, 0, 0, 7); ctx.fill();
+        b.dust.forEach(p => { ctx.fillStyle = `rgba(150,150,155,${Math.max(0, p.a) * .35})`;
+          ctx.beginPath(); ctx.arc(sx + p.x, gy + p.y - 10, p.r, 0, 7); ctx.fill(); });
+      } else {
+        const sway = b.x;
+        for (let f = 0; f < b.n; f++){
+          const frac = (f + 1) / b.n, off = sway * frac * frac;
+          ctx.fillStyle = f % 2 ? '#2C3540' : '#323C48';
+          ctx.fillRect(sx - bw / 2 + off, gy - (f + 1) * fh, bw, fh - 1.5);
+          ctx.fillStyle = b.state >= 2 ? 'rgba(224,72,58,.5)' : 'rgba(255,210,130,.5)';
+          for (let k = 0; k < 3; k++) ctx.fillRect(sx - bw / 2 + 7 + k * 13 + off, gy - (f + 1) * fh + 2.5, 5, Math.max(2, fh - 6));
+        }
+        if (b.state >= 1){
+          ctx.strokeStyle = b.state >= 2 ? css('--bad') : css('--warn'); ctx.lineWidth = 1.6;
+          for (let c = 0; c < b.state * 3; c++){
+            const yy = gy - (c + 1) * (b.n * fh) / (b.state * 3 + 1);
+            ctx.beginPath(); ctx.moveTo(sx - bw / 2 + 4, yy); ctx.lineTo(sx - bw / 4, yy - 7); ctx.lineTo(sx + bw / 6, yy + 3); ctx.stroke();
+          }
+        }
+      }
+      ctx.fillStyle = css('--muted'); ctx.font = '600 12px "Archivo", system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(b.n + ' kat · T=' + b.T.toFixed(1).replace('.', ',') + 's', sx, gy + 18);
+      ctx.fillStyle = b.state === 3 ? css('--bad') : b.state === 2 ? css('--warn') : css('--ok');
+      ctx.fillText(STATE[b.state] + (b.state < 3 ? ' · %' + (b.peak * 100).toFixed(1).replace('.', ',') : ''), sx, gy + 34);
+      ctx.textAlign = 'left';
+    });
+    // sismograf
+    ctx.strokeStyle = css('--acc'); ctx.lineWidth = 2; ctx.beginPath();
+    for (let i = 0; i < 140; i++){ const xx = 10 + i * (W - 20) / 140, tt = elapsed - (140 - i) * .02;
+      const env = running && tt > 0 && tt < DUR() ? 1 : 0;
+      const yy = 28 + Math.sin(2 * Math.PI * tt / Tp()) * 14 * env * PGA();
+      i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+    ctx.stroke();
+  }
+  function loop(now){
+    const dt = Math.min(.04, (now - last) / 1000); last = now; t += dt;
+    step(dt); draw(); requestAnimationFrame(loop);
+  }
+  function run(){ elapsed = 0; running = true; $('note').innerHTML = '<b>Sarsıntı sürüyor…</b> Binaların göreli ötelemesi kartlarda canlı olarak görünüyor.'; }
+  function repair(){ B.forEach(b => { b.x = 0; b.v = 0; b.peak = 0; b.state = 0; b.collapse = 0; b.dust = []; }); cards(); }
+  $('go').addEventListener('click', run);
+  $('reset').addEventListener('click', () => { running = false; repair(); $('note').innerHTML = 'Binalar onarıldı. Periyodu değiştirip tekrar dene.'; });
+  window.addEventListener('resize', () => { size(); curve(); draw(); });
+  size(); readout(); repair(); $('note').innerHTML = 'Bir periyot seç ve "Salla" düğmesine bas. Eğri üstündeki turuncu çizgi, seçtiğin periyodu gösteriyor.';
+  last = performance.now(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

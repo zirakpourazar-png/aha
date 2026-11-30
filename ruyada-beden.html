@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rüyada Beden</title>
+<meta name="description" content="Uyurken nabzın, gözlerin ve kaslarına ne oluyor? Uyku felci ve düşerek irkilme nereden geliyor?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C0E16;--ink:#E8EAF2;--muted:#8D93A8;--card:#141825;--line:#222838;--rem:#C47BE0;--deep:#4C6BD8;--light:#5FA8E0;--warn:#E0A04B;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(40px,8.5vw,96px);line-height:.95;letter-spacing:-.03em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:33em;color:var(--muted)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#090B12;margin:1em 0 8px}
+.stage canvas{display:block;width:100%;height:clamp(250px,38vh,330px)}
+.hyp{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#090B12;margin:0 0 10px}
+.hyp canvas{display:block;width:100%;height:120px;cursor:pointer}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.ctl .t{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--rem)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card b{display:block;font-family:"Fraunces",Georgia,serif;font-size:19px;line-height:1.1}
+.card span{color:var(--muted);font-size:12.5px}
+.note{background:var(--card);border-left:4px solid var(--rem);border-radius:0 14px 14px 0;padding:14px 16px;margin:0 0 14px;font-size:15.5px}
+.events{display:grid;gap:9px;margin:0 0 1.4em}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.ev h3{margin:0 0 .2em;font-family:"Fraunces",Georgia,serif;font-size:18px}
+.ev p{margin:0;color:var(--muted);font-size:15.5px}
+.facts h2{font-family:"Fraunces",Georgia,serif;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Rüyada Beden</h1>
+    <p class="lede">Uyurken bilinç kapanmıyor, değişiyor. Gece boyunca nabzın, gözlerin ve kaslarına ne olduğunu saat saat izle.</p>
+  </header>
+  <main>
+    <div class="stage"><canvas id="cv" role="img" aria-label="Uyuyan bedenin o anki durumu"></canvas></div>
+    <div class="hyp"><canvas id="hp" role="img" aria-label="Gece boyunca uyku evreleri"></canvas></div>
+    <div class="ctl">
+      <div class="t"><span>Gecenin kaçıncı saati</span><b id="tv">02:10</b></div>
+      <input type="range" id="t" min="0" max="480" step="2" value="130">
+    </div>
+    <div class="grid">
+      <div class="card"><b id="stage">—</b><span>uyku evresi</span></div>
+      <div class="card"><b id="hr">—</b><span>nabız</span></div>
+      <div class="card"><b id="tone">—</b><span>kas tonusu</span></div>
+      <div class="card"><b id="dream">—</b><span>rüya olasılığı</span></div>
+    </div>
+    <p class="note" id="note"></p>
+    <div class="events" id="events"></div>
+    <section class="facts">
+      <h2>REM'de vücut kilitleniyor</h2>
+      <p>Rüyaların en canlı olduğu evrede beyin neredeyse uyanıkken kadar etkin, ama gövde kasları geçici olarak felç edilir. Yalnızca göz kasları ve solunum kasları çalışmaya devam eder. Bu kilit, rüyada yaptığın hareketleri gerçekten yapmanı engeller: koşarken yataktan fırlamazsın.</p>
+      <h2>Uyku felci bu kilidin erken ya da geç açılması</h2>
+      <p>Bazen beyin uyanır ama kas kilidi birkaç saniye, bazen bir iki dakika açılmaz. Kişi etrafı görür, duyar, ama kımıldayamaz. Korkutucu olmasının sebebi şudur: bu sırada rüya üretimi de devam ettiği için odada biri varmış, göğsüne biri basıyormuş gibi canlı sanrılar eşlik edebilir. Zararsızdır, kendiliğinden geçer ve uykusuzlukta, düzensiz uyku saatlerinde ve sırtüstü uyurken daha sık görülür.</p>
+      <h2>Uykuya dalarken düşme hissi</h2>
+      <p>Hipnik sıçrama denir: uykuya dalarken kaslar gevşerken beynin bu gevşemeyi düşme olarak yorumladığı ve ani bir kasılmayla uyandırdığı düşünülür. Çoğu insanda görülür, zararsızdır. Kafein, yorgunluk ve düzensiz uyku sıklığını artırır.</p>
+      <h2>Rüyaları neden hatırlamıyoruz?</h2>
+      <p>Rüyayı hatırlamak için uyanmak gerekiyor: REM'den doğrudan uyananlar genellikle rüyayı anlatabilir, derin uykudan uyananlar çoğu zaman hiçbir şey hatırlamaz. Ayrıca hafızayı kaydeden sistemler REM sırasında farklı çalışır; bu yüzden rüyalar uyandıktan birkaç dakika sonra hızla silinir.</p>
+    </section>
+    <p class="fine">Buradaki gece akışı tipik bir yetişkin uykusunu temsil eder; evrelerin süresi ve sırası kişiye, yaşa ve o günkü yorgunluğa göre değişir. Sayılar temsilîdir. Uyku sorunların sürüyorsa hekime danış. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d'), hp = $('hp'), hctx = hp.getContext('2d');
+  let W = 600, H = 300, HW = 600, HH = 120, t = 0, last = 0;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){
+    const d = Math.min(devicePixelRatio || 1, 2);
+    let r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 300;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+    r = hp.getBoundingClientRect(); HW = r.width || 600; HH = r.height || 120;
+    hp.width = Math.round(HW * d); hp.height = Math.round(HH * d); hctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  // gece planı: [başlangıç dk, süre, evre]  (0 uyanık, 1 hafif, 2 derin, 3 REM)
+  const PLAN = [];
+  (function build(){
+    let m = 8;
+    PLAN.push({ s: 0, d: 8, st: 0 });                 // uykuya dalış
+    const cycles = [
+      [1, 20, 2, 45, 3, 10, 1, 15],
+      [1, 15, 2, 40, 3, 20, 1, 15],
+      [1, 15, 2, 20, 3, 30, 1, 25],
+      [1, 20, 2, 10, 3, 35, 1, 25],
+      [1, 20, 2, 5, 3, 40, 1, 25]
+    ];
+    cycles.forEach(c => { for (let i = 0; i < c.length; i += 2){ PLAN.push({ s: m, d: c[i + 1], st: c[i] }); m += c[i + 1]; } });
+    PLAN.push({ s: m, d: 480 - m, st: 0 });           // uyanış
+  })();
+  const STAGE = ['Uyanık', 'Hafif uyku (N1-N2)', 'Derin uyku (N3)', 'REM uykusu'];
+  const COL = [() => css('--warn'), () => css('--light'), () => css('--deep'), () => css('--rem')];
+  function stageAt(min){
+    let cur = PLAN[0];
+    PLAN.forEach(p => { if (min >= p.s) cur = p; });
+    return cur.st;
+  }
+  const M = () => +$('t').value;
+  function fmt(min){ const h = Math.floor((min + 1380) / 60) % 24, m = Math.floor(min % 60); return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'); }
+  const EV = [
+    ['Hipnik sıçrama', 'Uykuya dalarken, yani ilk dakikalarda görülür. Kaslar gevşerken beyin bunu düşme sanır ve ani bir kasılmayla seni uyandırır.', m => m < 15],
+    ['Derin uyku: uyandırması en zor an', 'Gecenin ilk yarısında yoğunlaşır. Bu evrede uyandırılırsan sersem ve dağınık olursun; buna uyku sarhoşluğu denir. Uyurgezerlik ve gece terörü de bu evrede olur.', m => stageAt(m) === 2],
+    ['REM: beyin uyanık, gövde kilitli', 'Göz küreleri hızla hareket eder, nabız ve solunum düzensizleşir, gövde kasları geçici olarak felçtir. Rüyaların en canlı olduğu evre budur.', m => stageAt(m) === 3],
+    ['Uyku felci penceresi', 'REM\'den uyanırken kas kilidi birkaç saniye geç açılırsa kişi uyanık ama hareketsiz kalır. Sabaha karşı REM uzadığı için bu durum daha çok o saatlerde görülür.', m => stageAt(m) === 3 && m > 300]
+  ];
+  function readout(){
+    const m = M(), st = stageAt(m);
+    $('tv').textContent = fmt(m);
+    $('stage').textContent = STAGE[st];
+    $('hr').textContent = st === 2 ? '48-55' : st === 3 ? '60-80, düzensiz' : st === 1 ? '55-65' : '70-80';
+    $('tone').textContent = st === 3 ? 'neredeyse sıfır' : st === 2 ? 'düşük' : st === 1 ? 'azalmış' : 'normal';
+    $('dream').textContent = st === 3 ? 'çok yüksek' : st === 2 ? 'düşük' : st === 1 ? 'orta' : '—';
+    $('note').textContent = st === 3
+      ? 'REM uykusundasın: beyin etkinliği neredeyse uyanıkken kadar yüksek, ama gövde kasların kilitli. Bu kilit, rüyadaki hareketleri gerçekten yapmanı engelliyor.'
+      : st === 2 ? 'Derin uykudasın: nabız ve solunum en yavaş hâlde, vücut onarım ve büyüme hormonunun salgılandığı dönemde. Şu an uyandırılmak en zor olduğu an.'
+      : st === 1 ? 'Hafif uykudasın: dış seslere hâlâ kısmen duyarlısın, uyandırılman kolay. Gecenin yaklaşık yarısı bu evrede geçer.'
+      : 'Henüz uyanıksın. Uykuya dalış genellikle 10-20 dakika sürer.';
+    const box = $('events'); box.textContent = '';
+    EV.filter(e => e[2](m)).forEach(([n, p]) => {
+      const d = document.createElement('div'); d.className = 'ev';
+      d.innerHTML = '<h3></h3><p></p>';
+      d.querySelector('h3').textContent = n; d.querySelector('p').textContent = p;
+      box.appendChild(d);
+    });
+    hyp();
+  }
+  $('t').addEventListener('input', readout);
+  hp.addEventListener('click', e => { const r = hp.getBoundingClientRect(); $('t').value = Math.round((e.clientX - r.left) / HW * 480); readout(); });
+  function hyp(){
+    hctx.fillStyle = '#090B12'; hctx.fillRect(0, 0, HW, HH);
+    const rows = [0, 1, 2, 3];
+    rows.forEach(r => { hctx.strokeStyle = 'rgba(255,255,255,.05)'; hctx.lineWidth = 1;
+      const y = 18 + r * ((HH - 36) / 3);
+      hctx.beginPath(); hctx.moveTo(30, y); hctx.lineTo(HW - 8, y); hctx.stroke(); });
+    const yOf = st => 18 + [0, 1, 3, 2][st] * ((HH - 36) / 3);
+    PLAN.forEach(p => {
+      const x0 = 30 + (p.s / 480) * (HW - 40), x1 = 30 + ((p.s + p.d) / 480) * (HW - 40);
+      hctx.strokeStyle = COL[p.st](); hctx.lineWidth = 4;
+      hctx.beginPath(); hctx.moveTo(x0, yOf(p.st)); hctx.lineTo(x1, yOf(p.st)); hctx.stroke();
+      if (p.st === 3){ hctx.fillStyle = COL[3](); hctx.globalAlpha = .18;
+        hctx.fillRect(x0, 10, x1 - x0, HH - 24); hctx.globalAlpha = 1; }
+    });
+    const x = 30 + (M() / 480) * (HW - 40);
+    hctx.strokeStyle = '#fff'; hctx.lineWidth = 2;
+    hctx.beginPath(); hctx.moveTo(x, 6); hctx.lineTo(x, HH - 14); hctx.stroke();
+    hctx.fillStyle = css('--muted'); hctx.font = '600 10.5px "Instrument Sans", system-ui, sans-serif';
+    ['Uyanık', 'Hafif', 'REM', 'Derin'].forEach((n, i) => hctx.fillText(n, 2, 22 + i * ((HH - 36) / 3)));
+    hctx.fillText('23:00', 30, HH - 3); hctx.fillText('07:00', HW - 44, HH - 3);
+  }
+  function draw(dt){
+    const st = stageAt(M());
+    ctx.fillStyle = '#090B12'; ctx.fillRect(0, 0, W, H);
+    // yatak
+    ctx.fillStyle = 'rgba(80,90,120,.18)';
+    ctx.beginPath(); (ctx.roundRect ? ctx.roundRect(W * .1, H * .55, W * .8, H * .3, 16) : ctx.rect(W * .1, H * .55, W * .8, H * .3)); ctx.fill();
+    // beden
+    const br = Math.sin(t * (st === 2 ? 1.1 : st === 3 ? 2.2 : 1.6)) * (st === 2 ? 3 : 2);
+    ctx.fillStyle = 'rgba(190,200,225,.9)';
+    ctx.beginPath(); ctx.arc(W * .25, H * .58, 20, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(120,135,175,.85)';
+    ctx.beginPath(); (ctx.roundRect ? ctx.roundRect(W * .28, H * .56 - br, W * .5, 36 + br, 16) : ctx.rect(W * .28, H * .56, W * .5, 36)); ctx.fill();
+    // göz hareketi
+    ctx.fillStyle = st === 3 ? css('--rem') : 'rgba(60,70,95,.9)';
+    const ex = st === 3 ? Math.sin(t * 7) * 5 : 0;
+    ctx.beginPath(); ctx.arc(W * .25 + 7 + ex, H * .575, 3.4, 0, 7); ctx.fill();
+    // beyin etkinliği dalgası
+    ctx.strokeStyle = COL[st](); ctx.lineWidth = 2.4; ctx.beginPath();
+    for (let x = 0; x <= W; x += 3){
+      const f = st === 2 ? .025 : st === 3 ? .16 : .07;
+      const a = st === 2 ? 26 : st === 3 ? 10 : 16;
+      const y = H * .25 + Math.sin(x * f + t * (st === 3 ? 7 : 3)) * a * (st === 2 ? 1 : .8)
+        + (st === 3 ? Math.sin(x * .4 + t * 9) * 5 : 0);
+      x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = css('--muted'); ctx.font = '600 12.5px "Instrument Sans", system-ui, sans-serif';
+    ctx.fillText('beyin dalgaları', 16, H * .25 - 34);
+    // kas tonusu göstergesi
+    const tone = st === 3 ? .05 : st === 2 ? .35 : st === 1 ? .55 : 1;
+    ctx.fillStyle = 'rgba(255,255,255,.1)';
+    ctx.fillRect(W * .72, H * .72, W * .2, 10);
+    ctx.fillStyle = st === 3 ? css('--rem') : css('--light');
+    ctx.fillRect(W * .72, H * .72, W * .2 * tone, 10);
+    ctx.fillStyle = css('--muted'); ctx.fillText('kas tonusu', W * .72, H * .70);
+    if (st === 3){
+      ctx.fillStyle = css('--rem'); ctx.font = '700 13px "Instrument Sans", system-ui, sans-serif';
+      ctx.fillText('gövde kasları kilitli', W * .72, H * .80);
+      // rüya baloncuğu
+      ctx.globalAlpha = .5 + Math.sin(t * 2) * .2;
+      ctx.fillStyle = 'rgba(196,123,224,.35)';
+      ctx.beginPath(); ctx.ellipse(W * .42, H * .34, 54, 26, 0, 0, 7); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#F0E4F8'; ctx.font = '600 12px "Instrument Sans", system-ui, sans-serif';
+      ctx.fillText('rüya', W * .40, H * .345);
+    }
+    ctx.fillStyle = css('--ink'); ctx.font = '700 14px "Instrument Sans", system-ui, sans-serif';
+    ctx.fillText(STAGE[st] + ' · ' + fmt(M()), 16, 26);
+  }
+  function loop(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; draw(dt); requestAnimationFrame(loop); }
+  window.addEventListener('resize', () => { size(); hyp(); });
+  size(); readout(); last = performance.now(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

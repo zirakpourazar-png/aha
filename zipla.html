@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zıpla</title>
+<meta name="description" content="Aynı bacaklarla Ay'da, Mars'ta ve Jüpiter'de zıpla. Ne kadar yükselirsin, havada ne kadar kalırsın?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0E1A;--ink:#EDEFF7;--muted:#949CB4;--card:#141A2A;--line:#232C42;--acc:#FFC857;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2",ui-rounded,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.4}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-weight:800;font-size:clamp(44px,10vw,112px);line-height:.92;letter-spacing:-.03em}
+.lede{margin:.3em 0 0;font-size:clamp(16px,2.1vw,20px);max-width:32em;color:var(--muted)}
+.worlds{display:flex;gap:7px;flex-wrap:wrap;margin:1em 0 10px}
+.worlds button{font:inherit;font-weight:700;font-size:14.5px;padding:9px 13px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.worlds button[aria-pressed="true"]{background:var(--acc);color:#1B1405;border-color:var(--acc)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#060912}
+.stage canvas{display:block;width:100%;height:clamp(260px,42vh,380px);touch-action:none}
+.btn{font:inherit;font-weight:800;font-size:20px;padding:18px;min-height:72px;border-radius:16px;border:0;background:var(--acc);color:#1B1405;cursor:pointer;width:100%;margin:10px 0}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
+.card b{display:block;font-family:"Space Mono",monospace;font-size:clamp(19px,4vw,26px);line-height:1.05}
+.card span{color:var(--muted);font-size:13px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 1.4em;font-size:15.5px;color:var(--muted)}
+.note b{color:var(--ink)}
+.facts h2{font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:17px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Zıpla</h1>
+    <p class="lede">Bacakların hep aynı: her zıplayışta aynı kuvveti uyguluyorsun. Değişen tek şey yerçekimi. Düğmeyi basılı tut, bırak ve zıpla.</p>
+  </header>
+  <main>
+    <div class="worlds" id="worlds"></div>
+    <div class="stage"><canvas id="cv" role="img" aria-label="Seçilen gökcisminde zıplayan figür"></canvas></div>
+    <button class="btn" id="jump" type="button">BASILI TUT, BIRAK</button>
+    <div class="grid">
+      <div class="card"><b id="h">—</b><span>zıpladığın yükseklik</span></div>
+      <div class="card"><b id="t">—</b><span>havada kaldığın süre</span></div>
+      <div class="card"><b id="g">—</b><span>yerçekimi</span></div>
+      <div class="card"><b id="rec">—</b><span>bu dünyadaki rekorun</span></div>
+    </div>
+    <p class="note" id="note"></p>
+    <section class="facts">
+      <h2>Neden Ay'da altı kat yükseliyorsun?</h2>
+      <p>Zıplarken bacakların belli bir hız kazandırır; ne kadar yükseleceğini bu hız ve yerçekimi belirler. Yükseklik, hızın karesiyle doğru, yerçekimiyle ters orantılıdır. Ay'ın çekimi Dünya'nın yaklaşık altıda biri olduğu için aynı zıplayış altı kat yükseğe çıkar ve havada kalma süren de kabaca altı katına uzar.</p>
+      <h2>Astronotlar neden sekerek yürüdü?</h2>
+      <p>Apollo astronotları Ay'da normal yürümeyi beceremedi; çünkü düşük çekimde ayak her adımda yerden kopuyordu. Bunun yerine iki ayakla birlikte sekerek ilerlediler. Üstelik üstlerinde yüz kilonun üstünde bir giysi vardı; Ay'da bu ağırlık az ama kütlesi hâlâ yüksek olduğu için yön değiştirmek zordu.</p>
+      <h2>Jüpiter'de zıplayabilir miydin?</h2>
+      <p>Jüpiter'in çekimi Dünya'nın yaklaşık iki buçuk katı. Aynı bacak gücüyle ancak bir karış yükselirdin ve havada kalma süren yarım saniyeyi bulmazdı. Üstelik Jüpiter'in katı bir yüzeyi yok; buradaki değer bulut tepelerindeki çekim için hesaplanıyor.</p>
+    </section>
+    <p class="fine">Hesap, her zıplayışta aynı kalkış hızının uygulandığı varsayımına dayanır: yükseklik hız karesinin iki katı yerçekimine bölümü, havada kalma süresi ise kalkış hızının iki katının yerçekimine bölümüdür. Gerçekte uzay giysisi, atmosfer ve zeminin sertliği sonucu değiştirir. Yerçekimi değerleri NASA verilerinden alınmıştır. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 600, H = 320;
+  const WORLDS = [
+    { n: 'Dünya', g: 9.81, sky: ['#0E1B2E', '#1D3A5C'], ground: '#2C4A2A', note: 'Sıradan bir insan dik zıplamada yaklaşık 40-50 santim yükselir ve havada yarım saniyeden az kalır.' },
+    { n: 'Ay', g: 1.62, sky: ['#05070C', '#0B0F18'], ground: '#6E6A62', note: 'Apollo astronotları burada sekerek yürüdü. Aynı zıplayış Dünya\'dakinin altı katı yükseğe çıkar.' },
+    { n: 'Mars', g: 3.71, sky: ['#2A1A12', '#6B3A22'], ground: '#9C4A28', note: 'Mars\'ta zıplayışın Dünya\'dakinin iki buçuk katı yükseğe çıkar; gelecekteki astronotlar için yürüyüş bile farklı olacak.' },
+    { n: 'Venüs', g: 8.87, sky: ['#3A2E14', '#8A6E2E'], ground: '#7A6230', note: 'Çekim Dünya\'ya yakın, ama yüzey 465 °C ve basınç deniz altında 900 metreye eşdeğer.' },
+    { n: 'Jüpiter', g: 24.79, sky: ['#2B1F14', '#6E5234'], ground: '#8C6A44', note: 'Katı bir yüzeyi yok; bu değer bulut tepeleri için. Aynı bacak gücüyle ancak bir karış yükselirdin.' },
+    { n: 'Ceres', g: 0.27, sky: ['#05060A', '#0A0C12'], ground: '#5C5A58', note: 'Asteroit kuşağındaki cüce gezegen. Burada zıplasan altı kat insan boyu yükselir ve havada neredeyse yirmi saniye kalırdın.' },
+    { n: 'Pluto', g: 0.62, sky: ['#070910', '#0E1220'], ground: '#8A8378', note: 'Güneş\'ten o kadar uzak ki öğle vakti alacakaranlık gibidir. Zıplayışın Dünya\'dakinin on altı katı yükseğe çıkar.' },
+    { n: 'Uzay istasyonu', g: 0.0001, sky: ['#02030A', '#05070F'], ground: '#3A4252', note: 'Burada ağırlık yok sayılır: hafif bir itiş seni karşı duvara kadar süzülerek götürür. "Yerçekimi yok" demek yanlış; istasyon sürekli düşüyor.' }
+  ];
+  let wi = 0, charge = 0, charging = false, y = 0, vy = 0, flying = false, flightT = 0, best = {}, lastH = 0;
+  const V0 = 3.1;   // kalkış hızı (m/s), yaklaşık 49 cm dik sıçrama
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 320; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  WORLDS.forEach((w, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = w.n;
+    b.addEventListener('click', () => { wi = i; y = 0; vy = 0; flying = false; paint(); }); $('worlds').appendChild(b); });
+  function paint(){
+    [...$('worlds').children].forEach((b, i) => b.setAttribute('aria-pressed', i === wi ? 'true' : 'false'));
+    const w = WORLDS[wi];
+    $('g').textContent = w.g.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) + ' m/s²';
+    $('note').innerHTML = `<b>${w.n}:</b> ${w.note}`;
+    $('rec').textContent = best[w.n] ? best[w.n].toFixed(2).replace('.', ',') + ' m' : '—';
+  }
+  const SCALE = () => { const w = WORLDS[wi]; const maxH = V0 * V0 / (2 * w.g); return Math.min(60, (H * .62) / Math.max(.6, maxH * 1.15)); };
+  function draw(){
+    const w = WORLDS[wi], gnd = H * .82;
+    const sky = ctx.createLinearGradient(0, 0, 0, gnd);
+    sky.addColorStop(0, w.sky[0]); sky.addColorStop(1, w.sky[1]);
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, gnd);
+    // yıldızlar
+    let seed = 11; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    for (let i = 0; i < 50; i++) ctx.fillRect(r() * W, r() * gnd * .9, 1.4, 1.4);
+    ctx.fillStyle = w.ground; ctx.fillRect(0, gnd, W, H - gnd);
+    ctx.fillStyle = 'rgba(0,0,0,.18)';
+    for (let i = 0; i < 6; i++) ctx.beginPath(), ctx.ellipse((i * 137) % W, gnd + 12 + (i % 3) * 9, 26, 6, 0, 0, 7), ctx.fill();
+    // ölçek çizgileri (metre)
+    const sc = SCALE();
+    ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.fillStyle = css('--muted');
+    ctx.font = '600 11px "Baloo 2", system-ui, sans-serif'; ctx.lineWidth = 1;
+    for (let m = 1; m <= 12; m++){ const yy = gnd - m * sc; if (yy < 10) break;
+      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
+      ctx.fillText(m + ' m', 6, yy - 3); }
+    // figür
+    const px = W * .5, py = gnd - y * sc;
+    const squat = charging ? Math.min(.35, charge * .35) : 0;
+    ctx.fillStyle = '#EDEFF7';
+    ctx.beginPath(); ctx.arc(px, py - 42 + squat * 30, 9, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#EDEFF7'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(px, py - 33 + squat * 30); ctx.lineTo(px, py - 14 + squat * 18); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px, py - 14 + squat * 18); ctx.lineTo(px - 9, py); ctx.moveTo(px, py - 14 + squat * 18); ctx.lineTo(px + 9, py); ctx.stroke();
+    ctx.beginPath();
+    if (flying){ ctx.moveTo(px - 12, py - 42); ctx.lineTo(px, py - 28); ctx.lineTo(px + 12, py - 42); }
+    else { ctx.moveTo(px - 12, py - 20 + squat * 20); ctx.lineTo(px, py - 28 + squat * 24); ctx.lineTo(px + 12, py - 20 + squat * 20); }
+    ctx.stroke(); ctx.lineCap = 'butt';
+    // şarj göstergesi
+    if (charging){ ctx.fillStyle = 'rgba(255,200,87,.25)'; ctx.fillRect(W * .5 - 40, gnd + 14, 80, 8);
+      ctx.fillStyle = css('--acc'); ctx.fillRect(W * .5 - 40, gnd + 14, 80 * Math.min(1, charge), 8); }
+    if (!flying && !charging){ ctx.fillStyle = css('--muted'); ctx.font = '600 13px "Baloo 2", system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(w.n, W / 2, 22); ctx.textAlign = 'left'; }
+  }
+  let last = 0;
+  function loop(now){
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const w = WORLDS[wi];
+    if (charging) charge = Math.min(1, charge + dt * 1.4);
+    if (flying){
+      vy -= w.g * dt; y += vy * dt; flightT += dt;
+      if (y <= 0){ y = 0; flying = false;
+        $('t').textContent = flightT.toFixed(2).replace('.', ',') + ' s';
+        if (!best[w.n] || lastH > best[w.n]){ best[w.n] = lastH; }
+        paint();
+      }
+    }
+    draw(); requestAnimationFrame(loop);
+  }
+  function startCharge(){ if (flying) return; charging = true; charge = 0; }
+  function release(){
+    if (!charging) return; charging = false;
+    const w = WORLDS[wi];
+    const v = V0 * (.55 + charge * .55);     // ne kadar çömelirsen o kadar güç
+    vy = v; y = 0; flying = true; flightT = 0;
+    lastH = v * v / (2 * w.g);
+    $('h').textContent = lastH < 1 ? Math.round(lastH * 100) + ' cm' : lastH.toFixed(2).replace('.', ',') + ' m';
+  }
+  const btn = $('jump');
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); startCharge(); });
+  btn.addEventListener('pointerup', e => { e.preventDefault(); release(); });
+  btn.addEventListener('pointerleave', () => { if (charging) release(); });
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); startCharge(); });
+  cv.addEventListener('pointerup', e => { e.preventDefault(); release(); });
+  document.addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat){ e.preventDefault(); startCharge(); } });
+  document.addEventListener('keyup', e => { if (e.code === 'Space'){ e.preventDefault(); release(); } });
+  window.addEventListener('resize', size);
+  size(); paint(); last = performance.now(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

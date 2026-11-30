@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Şifreni Kır</title>
+<meta name="description" content="Parolanı yaz, kırılması ne kadar sürerdi gör. Karakter ekledikçe süre nasıl patlıyor?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0D11;--ink:#E7EDF2;--muted:#8B97A5;--card:#121820;--line:#1F2832;--ok:#4BD47A;--warn:#E0C04B;--bad:#E05A5A;--acc:#4BD47A;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-weight:700;font-size:clamp(40px,9vw,98px);line-height:.95;letter-spacing:-.045em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:33em;color:var(--muted)}
+.pwbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:1.2em 0 10px}
+.pwbox input{font:inherit;font-family:"Space Mono",ui-monospace,monospace;font-size:clamp(18px,4vw,24px);width:100%;padding:14px 14px;min-height:60px;border-radius:12px;border:1.5px solid var(--line);background:#0B1016;color:var(--ink);letter-spacing:.04em}
+.pwbox .opts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.pwbox .opts button{font:inherit;font-weight:600;font-size:14px;padding:8px 12px;min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.verdict{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:0 16px 16px 0;padding:18px;margin:0 0 12px}
+.verdict .time{font-family:"Space Mono",monospace;font-weight:700;font-size:clamp(26px,6vw,46px);line-height:1.05}
+.verdict .sub{color:var(--muted);font-size:15px;margin-top:4px}
+.verdict.ok{border-left-color:var(--ok)} .verdict.warn{border-left-color:var(--warn)} .verdict.bad{border-left-color:var(--bad)}
+.crack{background:#070A0E;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-family:"Space Mono",monospace;font-size:15px;overflow:hidden}
+.crack .line{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crack .hit{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card b{display:block;font-family:"Space Mono",monospace;font-size:clamp(16px,3.4vw,21px);line-height:1.1}
+.card span{color:var(--muted);font-size:12.5px}
+.flags{display:grid;gap:7px;margin:0 0 1.4em}
+.flag{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--bad);border-radius:0 12px 12px 0;padding:10px 13px;font-size:15px}
+.flag.good{border-left-color:var(--ok)}
+.facts h2{font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em;letter-spacing:-.02em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Şifreni Kır</h1>
+    <p class="lede">Bir parola yaz. Kaba kuvvetle denenerek kırılması ne kadar sürerdi, hesaplayalım. Yazdığın şey tarayıcıdan dışarı çıkmıyor; hiçbir yere gönderilmiyor.</p>
+  </header>
+  <main>
+    <div class="pwbox">
+      <input type="text" id="pw" placeholder="parolanı buraya yaz" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Parola">
+      <div class="opts" id="examples"></div>
+    </div>
+    <div class="verdict" id="v">
+      <p class="time" id="time">—</p>
+      <p class="sub" id="sub">Yazmaya başla.</p>
+    </div>
+    <div class="crack"><p class="line" id="line">bekleniyor…</p></div>
+    <div class="grid">
+      <div class="card"><b id="len">0</b><span>karakter</span></div>
+      <div class="card"><b id="pool">0</b><span>alfabe büyüklüğü</span></div>
+      <div class="card"><b id="combo">—</b><span>olası kombinasyon</span></div>
+      <div class="card"><b id="online">—</b><span>çevrimiçi deneme süresi</span></div>
+    </div>
+    <div class="flags" id="flags"></div>
+    <section class="facts">
+      <h2>Uzunluk, karmaşıklıktan önemli</h2>
+      <p>Her yeni karakter, olası kombinasyon sayısını alfabe büyüklüğü kadar katlar. Sadece küçük harf kullanan 12 karakterlik bir parola, her türlü işareti barındıran 8 karakterlikten çok daha güçlüdür. Bu yüzden güvenlik kurumları artık karmaşık kısa parolalar yerine <b>uzun ve akılda kalır parolalar</b> öneriyor.</p>
+      <h2>"P@ssw0rd!" numarası işe yaramıyor</h2>
+      <p>Harf yerine rakam koymak (a yerine 4, o yerine 0) saldırganları şaşırtmıyor; kırma programları bu dönüşümleri standart olarak deniyor. Sözlükte geçen bir kelime, nasıl süslenirse süslensin, sözlük saldırısının ilk dakikalarında düşüyor.</p>
+      <h2>Asıl tehlike kaba kuvvet değil</h2>
+      <p>Parolaların çoğu tahmin edilerek değil, <b>bir sızıntıdan</b> ele geçiriliyor. Bir sitede kullandığın parola açığa çıktığında, saldırganlar aynı parolayı diğer sitelerde dener. Bu yüzden en önemli kural parolayı karmaşıklaştırmak değil, <b>her yerde farklı parola kullanmak</b> ve iki aşamalı doğrulamayı açmaktır.</p>
+      <h2>Buradaki süreler neye göre?</h2>
+      <p>Hesap, saldırganın parolanın şifrelenmiş hâlini ele geçirdiğini ve saniyede yüz milyar deneme yapabildiğini varsayar; güçlü ekran kartlarıyla zayıf algoritmalarda bu mümkündür. İyi tasarlanmış sistemlerde deneme hızı çok daha düşüktür, o yüzden çevrimiçi süre ayrıca gösteriliyor.</p>
+    </section>
+    <p class="fine">Yazdığın parola yalnızca tarayıcında işlenir; sunucuya gönderilmez, kaydedilmez. Buradaki süreler kaba tahminlerdir ve gerçek saldırı senaryosuna, kullanılan algoritmaya ve donanıma göre değişir. Gerçekten kullandığın bir parolayı herhangi bir siteye yazmamak iyi bir alışkanlıktır. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const GPS = 1e11, ONLINE = 1e4;          // saniyedeki deneme sayısı
+  const COMMON = ['123456', 'password', 'parola', 'sifre', '123456789', 'qwerty', 'abc123', 'iloveyou', 'admin', 'welcome', 'monkey', 'dragon', 'fenerbahce', 'galatasaray', 'besiktas', 'ankara', 'istanbul', 'merhaba', 'askim', 'canim'];
+  const WORDS = ['password', 'parola', 'sifre', 'merhaba', 'istanbul', 'ankara', 'izmir', 'seni', 'seviyorum', 'askim', 'canim', 'dragon', 'monkey', 'football', 'summer', 'winter', 'master', 'secret', 'hello', 'welcome', 'kedi', 'kopek', 'bebek', 'melek'];
+  const EX = ['123456', 'Kedi2020', 'P@ssw0rd!', 'mor-kedi-saat-rüzgar', 'Tr#9kLm2$Qp'];
+  EX.forEach(e => { const b = document.createElement('button'); b.type = 'button'; b.textContent = e;
+    b.addEventListener('click', () => { $('pw').value = e; update(); }); $('examples').appendChild(b); });
+  const fmt = n => {
+    if (!isFinite(n)) return 'sonsuza yakın';
+    if (n < 1) return 'anında';
+    const U = [[1, 'saniye'], [60, 'dakika'], [3600, 'saat'], [86400, 'gün'], [2592000, 'ay'], [31536000, 'yıl']];
+    if (n < 31536000){ for (let i = U.length - 1; i >= 0; i--) if (n >= U[i][0]) return Math.round(n / U[i][0]).toLocaleString('tr-TR') + ' ' + U[i][1]; }
+    const y = n / 31536000;
+    if (y < 1e3) return Math.round(y).toLocaleString('tr-TR') + ' yıl';
+    if (y < 1e6) return (y / 1e3).toFixed(1).replace('.', ',') + ' bin yıl';
+    if (y < 1e9) return (y / 1e6).toFixed(1).replace('.', ',') + ' milyon yıl';
+    if (y < 1e12) return (y / 1e9).toFixed(1).replace('.', ',') + ' milyar yıl';
+    const uni = y / 13.8e9;    // evrenin yaşı
+    if (uni < 1e6) return 'evrenin yaşından ' + Math.round(uni).toLocaleString('tr-TR') + ' kat uzun';
+    return 'evrenin yaşından ' + (uni).toExponential(0).replace('e+', '×10^') + ' kat uzun';
+  };
+  const big = n => {
+    if (n < 1e6) return Math.round(n).toLocaleString('tr-TR');
+    const e = Math.floor(Math.log10(n));
+    return (n / Math.pow(10, e)).toFixed(1).replace('.', ',') + '×10' + String(e).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+  };
+  function analyse(pw){
+    const flags = [];
+    let pool = 0;
+    if (/[a-z]/.test(pw)) pool += 26;
+    if (/[A-Z]/.test(pw)) pool += 26;
+    if (/[0-9]/.test(pw)) pool += 10;
+    if (/[^a-zA-Z0-9]/.test(pw)) pool += 33;
+    if (/[çğıöşüÇĞİÖŞÜ]/.test(pw)) pool += 12;
+    const lower = pw.toLowerCase();
+    const leet = lower.replace(/4/g, 'a').replace(/3/g, 'e').replace(/1/g, 'i').replace(/0/g, 'o').replace(/5/g, 's').replace(/@/g, 'a').replace(/\$/g, 's');
+    let penalty = 1;
+    if (COMMON.includes(lower) || COMMON.includes(leet)){ penalty = 1e-9; flags.push(['En çok kullanılan parolalar listesinde. Saniyeler içinde denenir.', false]); }
+    const word = WORDS.find(w => leet.includes(w) && w.length > 3);
+    if (word){ penalty = Math.min(penalty, 1e-5); flags.push([`İçinde sözlükte geçen bir kelime var ("${word}"). Sözlük saldırısı bunu rakam ve işaret oyunlarıyla birlikte dener.`, false]); }
+    if (/^(.)\1+$/.test(pw) && pw.length){ penalty = Math.min(penalty, 1e-7); flags.push(['Tek karakterin tekrarı. Hemen kırılır.', false]); }
+    if (/(19|20)\d\d/.test(pw)) { penalty = Math.min(penalty, 1e-2); flags.push(['İçinde bir yıl var. Doğum yılı ve güncel yıllar ilk denenenlerden.', false]); }
+    if (/qwe|asd|zxc|123|abc|qaz/i.test(lower)) { penalty = Math.min(penalty, 1e-3); flags.push(['Klavye sırası ya da ardışık karakter dizisi içeriyor.', false]); }
+    if (pw.length >= 16) flags.push(['Uzunluk iyi: 16 karakter ve üzeri, kaba kuvveti pratikte imkânsız kılar.', true]);
+    if (/[^a-zA-Z0-9]/.test(pw) && pw.length >= 12) flags.push(['Hem uzun hem çeşitli karakter kullanıyor.', true]);
+    if (pw.split(/[-_. ]/).filter(x => x.length > 2).length >= 3) flags.push(['Birden çok kelimeden oluşuyor: akılda kalır ve uzun; önerilen yaklaşım bu.', true]);
+    const combos = Math.pow(Math.max(pool, 1), pw.length) * penalty;
+    return { pool, combos, flags };
+  }
+  function update(){
+    const pw = $('pw').value;
+    $('len').textContent = pw.length;
+    if (!pw){ $('time').textContent = '—'; $('sub').textContent = 'Yazmaya başla.'; $('pool').textContent = '0';
+      $('combo').textContent = '—'; $('online').textContent = '—'; $('flags').textContent = ''; $('v').className = 'verdict'; return; }
+    const a = analyse(pw);
+    const secs = a.combos / 2 / GPS, onlineSecs = a.combos / 2 / ONLINE;
+    $('pool').textContent = a.pool; $('combo').textContent = big(a.combos);
+    $('time').textContent = fmt(secs);
+    $('online').textContent = fmt(onlineSecs);
+    const cls = secs < 86400 ? 'bad' : secs < 31536000 * 100 ? 'warn' : 'ok';
+    $('v').className = 'verdict ' + cls;
+    $('sub').textContent = cls === 'bad' ? 'Saniyede yüz milyar deneme yapabilen bir saldırgan için bu parola kısa sürede düşer.'
+      : cls === 'warn' ? 'Fena değil, ama güçlü donanım karşısında güvenli sayılmaz. Birkaç karakter daha ekle.'
+      : 'Kaba kuvvetle kırmak pratikte imkânsız. Asıl risk artık parolanın başka bir sitede sızması.';
+    const fl = $('flags'); fl.textContent = '';
+    a.flags.forEach(([txt, good]) => { const d = document.createElement('div'); d.className = 'flag' + (good ? ' good' : ''); d.textContent = txt; fl.appendChild(d); });
+  }
+  // deneme animasyonu
+  const CH = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%&*';
+  let tick = 0;
+  setInterval(() => {
+    const pw = $('pw').value;
+    if (!pw){ $('line').textContent = 'bekleniyor…'; return; }
+    tick++;
+    const known = Math.min(pw.length, Math.floor(tick / 6) % (pw.length + 4));
+    let s = pw.slice(0, known);
+    for (let i = known; i < pw.length; i++) s += CH[Math.floor(Math.random() * CH.length)];
+    const done = known >= pw.length;
+    $('line').innerHTML = (done ? '<span class="hit">eşleşti → ' : 'deneniyor → ') + s.replace(/</g, '&lt;') + (done ? '</span>' : '');
+  }, 70);
+  $('pw').addEventListener('input', update);
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Direnç</title>
+<meta name="description" content="Bir enfeksiyonu tedavi et. Dozu ve süreyi sen seç, bakterilerin direnci gözünün önünde evrimleşsin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFF3EF;--bgc:#F7FAF6;--ink:#121A14;--muted:#566258;--card:#FFFFFF;--line:#D3DED4;--sens:#2F6FD8;--res:#D6283B;--drug:#8A5AC0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B120D;--bgc:#101A13;--ink:#E6EFE8;--muted:#93A899;--card:#121C15;--line:#223228;--sens:#7FB0FF;--res:#FF5A6A;--drug:#C495F0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B120D;--bgc:#101A13;--ink:#E6EFE8;--muted:#93A899;--card:#121C15;--line:#223228;--sens:#7FB0FF;--res:#FF5A6A;--drug:#C495F0;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{padding:7vh 0 2vh}
+h1{margin:0;font-weight:700;font-size:clamp(54px,12vw,130px);line-height:.9;letter-spacing:-.05em}
+.lede{margin:.5em 0 0;font-size:clamp(19px,2.4vw,24px);line-height:1.35;max-width:28em;color:var(--muted)}
+.lab{display:grid;grid-template-columns:1fr;gap:14px;margin:1.4em 0}
+@media (min-width:860px){.lab{grid-template-columns:minmax(0,1fr) 290px;align-items:start}}
+.dish{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.dish canvas{display:block;width:100%;height:clamp(290px,44vh,400px)}
+.panel{display:grid;gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.box h2{margin:0 0 .5em;font-size:18px}
+.doses{display:grid;gap:8px}
+.dose{font:inherit;font-weight:600;font-size:15.5px;text-align:left;padding:11px 14px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.dose[aria-pressed="true"]{border-color:var(--drug);background:color-mix(in srgb,var(--drug) 14%,transparent)}
+.btn{font:inherit;font-weight:700;font-size:16px;padding:12px 18px;min-height:50px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;width:100%}
+.btn.stop{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--drug);outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stats p{margin:0}
+.stats b{display:block;font-weight:700;font-size:21px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:13.5px}
+.meter{margin:10px 0 0}
+.meter .t{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:4px}
+.meter .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--res)}
+.log{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px;max-height:150px;overflow:auto;font-size:15px}
+.log p{margin:0 0 4px;color:var(--muted)}
+.log p b{color:var(--ink)}
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 2em}
+.verdict[hidden]{display:none}
+.verdict h2{margin:0 0 .3em;font-size:21px}
+.verdict p{margin:0 0 .6em}
+.facts h2{font-size:clamp(23px,3vw,30px);margin:1.4em 0 .4em;letter-spacing:-.02em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Direnç</h1>
+    <p class="lede">Hastada bir enfeksiyon var. Her gün dozu sen seçiyorsun. Bakteriler çoğalırken mutasyon geçiriyor; hangi mutantın hayatta kalacağına da senin verdiğin ilaç karar veriyor.</p>
+  </header>
+  <main>
+    <section class="lab">
+      <div class="dish"><canvas id="cv" role="img" aria-label="Petri kabında duyarlı ve dirençli bakteriler"></canvas></div>
+      <div class="panel">
+        <div class="box">
+          <h2>Bugünkü doz</h2>
+          <div class="doses" id="doses"></div>
+        </div>
+        <button class="btn" id="next" type="button">Günü geçir</button>
+        <button class="btn stop" id="stop" type="button">Tedaviyi bitir</button>
+      </div>
+    </section>
+
+    <div class="box" style="margin:0 0 14px">
+      <div class="stats">
+        <p><b id="day">1</b><span>gün</span></p>
+        <p><b id="sens" style="color:var(--sens)">0</b><span>duyarlı bakteri</span></p>
+        <p><b id="res" style="color:var(--res)">0</b><span>dirençli bakteri</span></p>
+        <p><b id="sym">—</b><span>hastanın şikâyeti</span></p>
+      </div>
+      <div class="meter"><div class="t"><span>Vücudundaki diğer bakterilerde direnç birikimi</span><b id="flv">%0</b></div><div class="bar"><i id="fl" style="width:0%"></i></div></div>
+    </div>
+
+    <div class="log" id="log"></div>
+
+    <section class="verdict" id="verdict" hidden>
+      <h2 id="vh"></h2>
+      <p id="vt"></p>
+      <p id="vt2"></p>
+      <button class="btn" id="again" type="button" style="width:auto;padding:12px 22px">Yeni hasta</button>
+    </section>
+
+    <section class="facts">
+      <h2>Direnç nasıl ortaya çıkıyor?</h2>
+      <p>Bakteriler çoğalırken kopyalama hataları yapar. Bu hataların çok küçük bir kısmı, ilacın hedefini değiştirdiği için o ilaca dayanıklılık sağlar. Mutasyon ilacı görünce ortaya çıkmaz; zaten rastgele ortaya çıkar. İlacın yaptığı şey <b>seçim</b>: duyarlıları temizler, dirençliye boş bir alan bırakır. Bakteriler ayrıca direnç genlerini birbirlerine doğrudan aktarabilir; bu yüzden direnç türler arasında da yayılır.</p>
+      <h2>Gözle görülebilen evrim</h2>
+      <p>Harvard'da yapılan bir deneyde, dev bir petri kabı giderek artan antibiyotik şeritlerine bölündü. Bakteriler kabın kenarından ortaya doğru ilerledi ve yaklaşık iki hafta içinde, başlangıçtakinin binlerce katı antibiyotiğe dayanabilen soylar ortaya çıktı. Evrim, hızlandırılmış çekim gerektirmeyecek kadar hızlı olabiliyor.</p>
+      <h2>"Kutuyu mutlaka bitir" tartışması</h2>
+      <p>Yıllarca herkese "reçeteyi sonuna kadar bitir, yoksa direnç gelişir" denildi. Son yıllarda bu öğüt sorgulanıyor: pek çok yaygın enfeksiyonda kısa kürlerin en az uzun kürler kadar etkili olduğu gösterildi ve gereksiz uzun ilaç kullanımının da direnç seçtiği vurgulanıyor. Bugünkü ortak nokta şu: <b>süreyi hasta değil, hastalığın kendisi belirlemeli</b> ve bu süre hekim tarafından söylenmeli. Kendi kararınla erken bırakmak da, elinde kaldı diye fazladan kullanmak da riskli.</p>
+      <h2>Asıl büyük resim</h2>
+      <p>En büyük seçim baskısı hastanelerde değil, gereksiz reçetelerde ve hayvancılıkta oluşuyor. Viral bir üst solunum yolu enfeksiyonuna yazılan antibiyotik hastaya fayda sağlamaz, ama vücudundaki bakteriler için bir eleme turu olur.</p>
+    </section>
+    <p class="fine">Basitleştirilmiş bir modeldir: tek bir mutasyonla tam direnç, sabit büyüme hızı ve tek ilaç varsayılmıştır. Gerçekte direnç kademelidir, birden fazla mekanizma vardır, bağışıklık sistemi de işin içindedir ve tedavi süresi enfeksiyona göre değişir. Tedavi kararları için hekimine danış. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 600, H = 380, bugs = [], day = 1, dose = 2, flora = 0, drugDays = 0, over = false, symptomFreeDays = 0;
+  const CAP = 900, START = 180;
+  const DOSES = [['İlaç verme', 0], ['Yarım doz', 1], ['Tam doz', 2]];
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 380; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  const box = $('doses');
+  DOSES.forEach(([txt, v]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dose'; b.textContent = txt;
+    b.addEventListener('click', () => { dose = v; paint(); }); box.appendChild(b); });
+  function paint(){ [...box.children].forEach((b, i) => b.setAttribute('aria-pressed', i === dose ? 'true' : 'false')); }
+  function init(){
+    size(); bugs = []; day = 1; dose = 2; flora = 0; drugDays = 0; over = false; symptomFreeDays = 0;
+    for (let i = 0; i < START; i++) bugs.push({ x: W / 2 + (Math.random() - .5) * W * .3, y: H / 2 + (Math.random() - .5) * H * .3, r: false });
+    $('log').textContent = ''; $('verdict').hidden = true; $('next').disabled = false; $('stop').disabled = false;
+    log(`<b>1. gün.</b> Hastada ${START} bakterilik bir enfeksiyon var. Hiçbiri dirençli değil, ama her bölünmede küçük bir mutasyon şansı var.`);
+    paint(); stats(); draw();
+  }
+  function log(html){ const p = document.createElement('p'); p.innerHTML = html; $('log').prepend(p); }
+  function stats(){
+    const s = bugs.filter(b => !b.r).length, r = bugs.length - s, tot = bugs.length;
+    $('day').textContent = day; $('sens').textContent = s; $('res').textContent = r;
+    $('sym').textContent = tot === 0 ? 'iyi' : tot < 40 ? 'hafif' : tot < 200 ? 'orta' : 'ağır';
+    $('flv').textContent = '%' + Math.round(flora * 100); $('fl').style.width = (flora * 100) + '%';
+  }
+  function draw(){
+    ctx.fillStyle = css('--bgc'); ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = css('--line'); ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.ellipse(W / 2, H / 2, W * .46, H * .44, 0, 0, 7); ctx.stroke();
+    if (dose > 0){ ctx.fillStyle = `rgba(138,90,192,${dose === 2 ? .12 : .06})`; ctx.beginPath(); ctx.ellipse(W / 2, H / 2, W * .46, H * .44, 0, 0, 7); ctx.fill(); }
+    bugs.forEach(b => { ctx.fillStyle = b.r ? css('--res') : css('--sens');
+      ctx.beginPath(); ctx.ellipse(b.x, b.y, 4.2, 2.6, (b.x + b.y) % 3, 0, 7); ctx.fill(); });
+  }
+  function stepDay(){
+    if (over) return;
+    const before = bugs.length, beforeR = bugs.filter(b => b.r).length;
+    // ilaç etkisi
+    let killed = 0;
+    if (dose > 0){
+      drugDays++;
+      const killS = dose === 2 ? .70 : .32, killR = dose === 2 ? .36 : .04;
+      bugs = bugs.filter(b => { const k = b.r ? killR : killS; if (Math.random() < k){ killed++; return false; } return true; });
+      flora = Math.min(1, flora + (dose === 2 ? .045 : .03));
+    }
+    // çoğalma ve mutasyon
+    const room = CAP - bugs.length;
+    const news = [];
+    bugs.forEach(b => {
+      if (news.length >= room) return;
+      const g = b.r ? .33 : .45;                        // direncin bedeli: daha yavaş çoğalır
+      if (Math.random() < g * (1 - bugs.length / CAP)){
+        const mut = !b.r && Math.random() < .008;        // her bölünmede küçük mutasyon şansı
+        news.push({ x: b.x + (Math.random() - .5) * 16, y: b.y + (Math.random() - .5) * 16, r: b.r || mut });
+      }
+    });
+    bugs = bugs.concat(news);
+    bugs.forEach(b => { b.x = Math.max(W * .06, Math.min(W * .94, b.x)); b.y = Math.max(H * .08, Math.min(H * .92, b.y)); });
+    const r = bugs.filter(b => b.r).length;
+    if (beforeR === 0 && r > 0) log(`<b>${day}. gün.</b> İlk dirençli mutant ortaya çıktı. Tek bir bakteri, ama ilaç ona işlemiyor.`);
+    else if (dose > 0) log(`<b>${day}. gün.</b> ${DOSES[dose][0]} verildi, ${killed} bakteri öldü. Kalan: ${bugs.length} (${r} dirençli).`);
+    else log(`<b>${day}. gün.</b> İlaç verilmedi. Bakteri sayısı: ${bugs.length} (${r} dirençli).`);
+    day++;
+    if (!bugs.length) return finish('cured');
+    if (r > 250) return finish('resistant');
+    if (day > 40) return finish('timeout');
+    stats(); draw();
+  }
+  function finish(kind){
+    over = true; $('next').disabled = true; $('stop').disabled = true;
+    const r = bugs.filter(b => b.r).length, tot = bugs.length;
+    const fl = Math.round(flora * 100);
+    if (kind === 'cured'){
+      $('vh').textContent = `Enfeksiyon temizlendi: ${day - 1} gün, ${drugDays} gün ilaç.`;
+      $('vt').textContent = drugDays <= 7
+        ? 'Kısa ve yeterli bir tedavi. Bakteri popülasyonunu dirençli mutantlara fırsat vermeden düşürdün.'
+        : `Enfeksiyon bitti ama ${drugDays} gün ilaç kullandın. Gereğinden uzun tedavi, vücudundaki diğer bakteriler için de bir eleme turudur.`;
+      $('vt2').textContent = `Diğer bakterilerinde biriken direnç: %${fl}. Bu, hastanın bir sonraki enfeksiyonunda karşına çıkabilecek görünmez maliyet.`;
+    } else if (kind === 'resistant'){
+      $('vh').textContent = 'Dirençli enfeksiyon.';
+      $('vt').textContent = 'Popülasyonun neredeyse tamamı artık bu ilaca dayanıklı. İlacı kestiğinde de, sürdürdüğünde de tablo değişmiyor; başka bir antibiyotiğe geçmek gerekir.';
+      $('vt2').textContent = 'Bu genellikle şöyle olur: yetersiz doz duyarlıları öldürür ama dirençliyi öldürmez, ortadaki rekabeti kaldırınca dirençli soy rahatça çoğalır. Yarım doz, hiç ilaç vermemekten daha kötü sonuç verebilir.';
+    } else {
+      $('vh').textContent = '40 gün doldu.';
+      $('vt').textContent = `Enfeksiyon hâlâ sürüyor: ${tot} bakteri, ${r} tanesi dirençli.`;
+      $('vt2').textContent = 'Uzun süren, sonuç alınamayan tedaviler hem hastaya fayda sağlamaz hem de direnç için sürekli bir seçim baskısı yaratır.';
+    }
+    $('verdict').hidden = false; stats(); draw();
+  }
+  $('next').addEventListener('click', stepDay);
+  $('stop').addEventListener('click', () => {
+    if (over) return;
+    if (!bugs.length) return finish('cured');
+    // tedaviyi bırak: birkaç gün ilaçsız devam
+    log('<b>Tedavi bırakıldı.</b> Kalan bakterilere beş gün süre veriyoruz.');
+    dose = 0; paint();
+    for (let i = 0; i < 5 && !over; i++) stepDay();
+    if (over) return;
+    const r = bugs.filter(b => b.r).length;
+    if (bugs.length > START * .8){
+      $('vh').textContent = 'Enfeksiyon geri döndü.';
+      $('vt').textContent = `Bıraktığında kalan bakteriler çoğaldı: şimdi ${bugs.length} bakteri var ve ${r} tanesi dirençli.`;
+      $('vt2').textContent = 'Erken bırakmanın riski budur: geriye kalan az sayıda bakteri, üstelik ilacı en iyi atlatanlar, yeniden çoğalır. Süreye hastanın değil, hastalığın karar vermesi gerekir; bu da hekimin söylediği süredir.';
+      over = true; $('next').disabled = true; $('stop').disabled = true; $('verdict').hidden = false;
+    } else if (!bugs.length) finish('cured');
+    else { log(`Şimdilik toparlıyor: ${bugs.length} bakteri kaldı. İstersen devam et.`); over = false; $('next').disabled = false; }
+    stats(); draw();
+  });
+  $('again').addEventListener('click', init);
+  window.addEventListener('resize', () => { size(); draw(); });
+  init();
+})();
+</script>
+</body>
+</html>

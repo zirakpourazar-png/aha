@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yağmurda Koşmak</title>
+<meta name="description" content="Yağmurda koşarsan daha mı az ıslanırsın? Hızı, mesafeyi ve rüzgârı ayarla, damlaları say.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1016;--ink:#E6EDF3;--muted:#8A97A6;--card:#131A22;--line:#212B35;--top:#5FD3E0;--front:#E0A04B;--acc:#5FA8E0;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-weight:700;font-size:clamp(38px,8vw,90px);line-height:.95;letter-spacing:-.04em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:34em;color:var(--muted)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#070B10;margin:1em 0 10px}
+.stage canvas{display:block;width:100%;height:clamp(240px,38vh,330px)}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.ctl .t{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:4px}
+.ctl .t b{font-family:"Space Mono",monospace}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.chips button{font:inherit;font-weight:600;font-size:14px;padding:8px 12px;min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 12px}
+.res .big{font-family:"Space Mono",monospace;font-weight:700;font-size:clamp(26px,6vw,42px);line-height:1.05}
+.bars{display:grid;gap:8px;margin:10px 0 0}
+.bar .t{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:3px}
+.bar .track{height:12px;border-radius:6px;background:#1D242D;overflow:hidden}
+.bar .track i{display:block;height:100%}
+.curve{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#070B10;margin:0 0 1.4em}
+.curve canvas{display:block;width:100%;height:150px}
+.facts h2{font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em;letter-spacing:-.02em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Yağmurda Koşmak</h1>
+    <p class="lede">Şemsiyen yok, eve 300 metre var. Koşmak mı daha iyi, yürümek mi? Hızını değiştir ve üstüne düşen damlalarla önüne çarpan damlaları ayrı ayrı say.</p>
+  </header>
+  <main>
+    <div class="stage"><canvas id="cv" role="img" aria-label="Yağmurda ilerleyen kişi ve ona çarpan damlalar"></canvas></div>
+    <div class="ctl">
+      <div class="t"><span>Hızın</span><b id="vv">5 km/s</b></div>
+      <input type="range" id="v" min="1" max="25" step="0.5" value="5">
+      <div class="t" style="margin-top:10px"><span>Mesafe</span><b id="dv">300 m</b></div>
+      <input type="range" id="d" min="50" max="2000" step="50" value="300">
+      <div class="t" style="margin-top:10px"><span>Yağmurun şiddeti</span><b id="rv">orta</b></div>
+      <input type="range" id="r" min="1" max="40" step="1" value="8">
+      <div class="chips" id="wind"></div>
+    </div>
+    <div class="res">
+      <p class="big" id="total">—</p>
+      <p style="margin:.2em 0 0;color:var(--muted)" id="sub">—</p>
+      <div class="bars">
+        <div class="bar"><div class="t"><span>Üstüne yağan (baş ve omuz)</span><b id="t1">—</b></div><div class="track"><i id="b1" style="background:var(--top)"></i></div></div>
+        <div class="bar"><div class="t"><span>Önüne çarpan (gövde)</span><b id="t2">—</b></div><div class="track"><i id="b2" style="background:var(--front)"></i></div></div>
+      </div>
+    </div>
+    <div class="curve"><canvas id="cu" role="img" aria-label="Hıza göre ıslanma eğrisi"></canvas></div>
+    <section class="facts">
+      <h2>Islanma iki parçadan oluşuyor</h2>
+      <p>Birincisi <b>üstüne yağan yağmur</b>: baş ve omuzlarına dikey olarak düşer ve miktarı tamamen dışarıda geçirdiğin süreye bağlıdır. İki kat hızlı gidersen yarı yarıya azalır. İkincisi <b>önüne çarpan yağmur</b>: ilerlerken havada asılı damlaların içinden geçersin ve topladığın damla sayısı yalnızca kat ettiğin mesafeye bağlıdır. Hızlansan da yavaşlasan da aynıdır; sadece daha kısa sürede toplarsın.</p>
+      <h2>Yani cevap: koş</h2>
+      <p>Önden gelen pay hız değiştikçe sabit kaldığı, üstten gelen pay ise hızla azaldığı için toplam ıslanma koştukça düşer. Ama azalma sonsuza kadar sürmez: belli bir hızdan sonra eğri düzleşir, çünkü geriye yalnızca mesafeye bağlı sabit kısım kalır. Yani koşmak işe yarar, ama bir noktadan sonra daha hızlı koşmanın kazancı neredeyse sıfırdır.</p>
+      <h2>Rüzgâr her şeyi değiştirir</h2>
+      <p>Yağmur arkandan geliyorsa ve sen tam onun hızında gidersen, damlalar sana göre neredeyse hareketsiz kalır ve önden ıslanma düşer. Bu özel durumda yavaşlamak gerçekten işe yarar. Karşıdan gelen rüzgârda ise ters yönde ek bir hız binersin ve önden ıslanma artar; koşmanın kazancı azalır.</p>
+      <h2>Sezgiye neden aykırı geliyor?</h2>
+      <p>İnsanlar koşarken "daha çok damlaya çarpıyorum" diye düşünüyor. Doğru: saniyede daha çok damlaya çarpıyorsun. Ama aynı mesafeyi çok daha kısa sürede bitiriyorsun ve bu iki etki önden gelen payda birbirini götürüyor. Geriye sadece yukarıdan yağanın süreye bağlı kısmı kalıyor; onu da ancak hızlanarak azaltabiliyorsun.</p>
+    </section>
+    <p class="fine">Basit bir modeldir: kişi dik bir dikdörtgen prizma olarak alınır (yaklaşık 0,16 m² üst alan, 0,6 m² ön alan), damlalar sabit hızla düşer ve rüzgâr yatay bir bileşen ekler. Sıçrayan su, giysinin emiciliği ve koşarken artan vücut hareketi hesaba katılmaz. Sayılar yaklaşık ve göreli karşılaştırma içindir. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d'), cu = $('cu'), cctx = cu.getContext('2d');
+  let W = 600, H = 300, CW = 600, CH = 150, t = 0, last = 0;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){
+    const dp = Math.min(devicePixelRatio || 1, 2);
+    let r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 300;
+    cv.width = Math.round(W * dp); cv.height = Math.round(H * dp); ctx.setTransform(dp, 0, 0, dp, 0, 0);
+    r = cu.getBoundingClientRect(); CW = r.width || 600; CH = r.height || 150;
+    cu.width = Math.round(CW * dp); cu.height = Math.round(CH * dp); cctx.setTransform(dp, 0, 0, dp, 0, 0);
+  }
+  const WIND = [['Rüzgârsız', 0], ['Arkadan rüzgâr', -2.5], ['Karşıdan rüzgâr', 2.5]];
+  let wi = 0;
+  WIND.forEach(([n], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    b.addEventListener('click', () => { wi = i; paint(); compute(); }); $('wind').appendChild(b); });
+  function paint(){ [...$('wind').children].forEach((b, i) => b.setAttribute('aria-pressed', i === wi ? 'true' : 'false')); }
+  const V = () => +$('v').value / 3.6, D = () => +$('d').value, R = () => +$('r').value;
+  const A_TOP = .16, A_FRONT = .6, VDROP = 6;   // m², m², m/s
+  function wetness(v){
+    const rate = R() / 1000 / 3600;             // m/s (mm/saat → m/s)
+    const dens = rate / VDROP;                  // hacimsel oran
+    const time = D() / Math.max(.3, v);
+    const vRel = Math.max(0, v + WIND[wi][1]);  // önden gelen bağıl hız
+    const top = A_TOP * rate * time;            // m³
+    const front = A_FRONT * dens * vRel * time; // m³
+    return { top: top * 1000, front: front * 1000, time };   // litre
+  }
+  function compute(){
+    $('vv').textContent = (+$('v').value).toLocaleString('tr-TR', { maximumFractionDigits: 1 }) + ' km/s';
+    $('dv').textContent = D() + ' m';
+    $('rv').textContent = R() < 3 ? 'çiseliyor' : R() < 10 ? 'orta' : R() < 25 ? 'kuvvetli' : 'sağanak';
+    const w = wetness(V());
+    const tot = w.top + w.front;
+    $('total').textContent = tot.toFixed(2).replace('.', ',') + ' litre';
+    $('sub').textContent = `${Math.round(w.time)} saniye yağmurda kalıyorsun. Bu yaklaşık ${Math.round(tot * 1000 / 50).toLocaleString('tr-TR')} damla eder.`;
+    const mx = Math.max(w.top, w.front);
+    $('t1').textContent = w.top.toFixed(2).replace('.', ',') + ' L';
+    $('t2').textContent = w.front.toFixed(2).replace('.', ',') + ' L';
+    $('b1').style.width = (w.top / mx * 100) + '%';
+    $('b2').style.width = (w.front / mx * 100) + '%';
+    curve();
+  }
+  ['v', 'd', 'r'].forEach(id => $(id).addEventListener('input', compute));
+  function curve(){
+    cctx.fillStyle = '#070B10'; cctx.fillRect(0, 0, CW, CH);
+    const vmaxKm = 25, pts = [];
+    for (let i = 0; i <= 120; i++){ const vk = 1 + (vmaxKm - 1) * i / 120, w = wetness(vk / 3.6); pts.push({ vk, tot: w.top + w.front, top: w.top, front: w.front }); }
+    const maxY = Math.max(...pts.map(p => p.tot));
+    const X = vk => 30 + (vk - 1) / (vmaxKm - 1) * (CW - 40);
+    const Y = v => CH - 22 - (v / maxY) * (CH - 36);
+    const line = (key, col) => { cctx.strokeStyle = col; cctx.lineWidth = 2; cctx.beginPath();
+      pts.forEach((p, i) => { const x = X(p.vk), y = Y(p[key]); i ? cctx.lineTo(x, y) : cctx.moveTo(x, y); }); cctx.stroke(); };
+    line('top', css('--top')); line('front', css('--front'));
+    cctx.strokeStyle = '#E9ECF2'; cctx.lineWidth = 2.5; cctx.beginPath();
+    pts.forEach((p, i) => { const x = X(p.vk), y = Y(p.tot); i ? cctx.lineTo(x, y) : cctx.moveTo(x, y); }); cctx.stroke();
+    const vk = +$('v').value;
+    cctx.strokeStyle = css('--acc'); cctx.setLineDash([4, 4]); cctx.lineWidth = 2;
+    cctx.beginPath(); cctx.moveTo(X(vk), 6); cctx.lineTo(X(vk), CH - 20); cctx.stroke(); cctx.setLineDash([]);
+    cctx.fillStyle = css('--muted'); cctx.font = '600 11px "Space Grotesk", system-ui, sans-serif';
+    cctx.fillText('hız (km/s) →', 30, CH - 5);
+    cctx.fillText('toplam', CW - 58, Y(pts[pts.length - 1].tot) - 6);
+    cctx.fillStyle = css('--front'); cctx.fillText('önden', CW - 58, Y(pts[pts.length - 1].front) + 12);
+    cctx.fillStyle = css('--top'); cctx.fillText('üstten', CW - 58, Y(pts[pts.length - 1].top) + 12);
+  }
+  // sahne
+  const drops = Array.from({ length: 180 }, () => ({ x: Math.random(), y: Math.random(), s: .7 + Math.random() * .6 }));
+  let px = 0;
+  function draw(dt){
+    ctx.fillStyle = '#070B10'; ctx.fillRect(0, 0, W, H);
+    const gy = H * .84, v = V(), wind = WIND[wi][1];
+    ctx.fillStyle = '#121A22'; ctx.fillRect(0, gy, W, H - gy);
+    // yağmur
+    const fall = 260 + R() * 6;
+    ctx.strokeStyle = 'rgba(150,200,240,.5)'; ctx.lineWidth = 1.3;
+    drops.forEach(d => {
+      d.y += (fall * d.s * dt) / H; if (d.y > 1){ d.y = -.05; d.x = Math.random(); }
+      d.x += (wind * dt) / 40; if (d.x > 1) d.x -= 1; if (d.x < 0) d.x += 1;
+      const x = d.x * W, y = d.y * H;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - wind * 2.2, y + 11 * d.s); ctx.stroke();
+    });
+    // kişi
+    px = (px + v * dt * 12) % (W + 80);
+    const x = 40 + px * .0 + (W * .25);
+    ctx.save(); ctx.translate(x, gy);
+    const bob = Math.sin(t * Math.max(2, v * 1.4)) * Math.min(4, v * .4);
+    ctx.fillStyle = '#E6EDF3'; ctx.beginPath(); ctx.arc(0, -64 + bob, 10, 0, 7); ctx.fill();
+    ctx.fillStyle = '#5FA8E0'; ctx.fillRect(-9, -52 + bob, 18, 30);
+    ctx.strokeStyle = '#5FA8E0'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    const leg = Math.sin(t * Math.max(2, v * 1.6)) * Math.min(14, 3 + v * 1.4);
+    ctx.beginPath(); ctx.moveTo(0, -22 + bob); ctx.lineTo(-leg * .6, 0); ctx.moveTo(0, -22 + bob); ctx.lineTo(leg * .6, 0); ctx.stroke();
+    const arm = Math.sin(t * Math.max(2, v * 1.6) + Math.PI) * Math.min(12, 2 + v);
+    ctx.beginPath(); ctx.moveTo(0, -46 + bob); ctx.lineTo(arm * .5, -30 + bob); ctx.moveTo(0, -46 + bob); ctx.lineTo(-arm * .5, -30 + bob); ctx.stroke();
+    ctx.lineCap = 'butt';
+    // çarpan damlalar
+    const w = wetness(v), ratio = w.front / (w.front + w.top);
+    ctx.fillStyle = css('--top');
+    for (let i = 0; i < 6; i++) if (Math.random() > ratio) ctx.fillRect(-8 + Math.random() * 16, -74 + Math.random() * 6, 2, 4);
+    ctx.fillStyle = css('--front');
+    for (let i = 0; i < 6; i++) if (Math.random() < ratio) ctx.fillRect(9, -52 + Math.random() * 28, 3, 3);
+    ctx.restore();
+    ctx.fillStyle = css('--muted'); ctx.font = '600 12.5px "Space Grotesk", system-ui, sans-serif';
+    ctx.fillText(v * 3.6 < 7 ? 'yürüyor' : v * 3.6 < 13 ? 'hızlı yürüyor' : 'koşuyor', 16, 24);
+    ctx.fillStyle = css('--top'); ctx.fillText('üstten', 16, H - 30);
+    ctx.fillStyle = css('--front'); ctx.fillText('önden', 16, H - 14);
+  }
+  function loop(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; draw(dt); requestAnimationFrame(loop); }
+  window.addEventListener('resize', () => { size(); curve(); });
+  size(); paint(); compute(); last = performance.now(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

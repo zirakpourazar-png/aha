@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siren Geçiyor</title>
+<meta name="description" content="Ambulans sana doğru gelirken ses tizleşir, geçtikten sonra peseltir. Kulağınla duy, gözünle gör.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0E15;--ink:#E8ECF4;--muted:#8E98AC;--card:#141A25;--line:#232C3B;--acc:#5FB0E0;--warn:#E0C04B;--bad:#E05A5A;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-weight:700;font-size:clamp(40px,9vw,98px);line-height:.95;letter-spacing:-.04em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:33em;color:var(--muted)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#06090F;margin:1em 0 10px}
+.stage canvas{display:block;width:100%;height:clamp(240px,38vh,330px)}
+.btn{font:inherit;font-weight:800;font-size:18px;padding:15px 22px;min-height:58px;border-radius:12px;border:0;background:var(--acc);color:#04202E;cursor:pointer;width:100%;margin:0 0 10px}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink);font-size:16px;min-height:50px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.ctl .t{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:4px}
+.ctl .t b{font-family:"Space Mono",monospace}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card b{display:block;font-family:"Space Mono",monospace;font-size:clamp(17px,3.6vw,23px)}
+.card span{color:var(--muted);font-size:12.5px}
+.note{background:var(--card);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:13px 15px;margin:0 0 1.4em;font-size:15.5px;color:var(--muted)}
+.facts h2{font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em;letter-spacing:-.02em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Siren Geçiyor</h1>
+    <p class="lede">Ambulans sana doğru gelirken sesi tiz, yanından geçtikten sonra pes duyulur. Sirenin kendisi hiç değişmez; değişen şey dalgaların sana ulaşma sıklığı. Sesi aç ve dinle.</p>
+  </header>
+  <main>
+    <div class="stage"><canvas id="cv" role="img" aria-label="Yaklaşan ve uzaklaşan ambulans ile ses dalgaları"></canvas></div>
+    <button class="btn" id="go" type="button">Sesi aç ve ambulansı gönder</button>
+    <button class="btn sec" id="stop" type="button">Durdur</button>
+    <div class="ctl">
+      <div class="t"><span>Ambulansın hızı</span><b id="vv">90 km/s</b></div>
+      <input type="range" id="v" min="20" max="300" step="5" value="90">
+      <div class="t" style="margin-top:10px"><span>Sirenin gerçek frekansı</span><b id="fv">700 Hz</b></div>
+      <input type="range" id="f" min="300" max="1200" step="10" value="700">
+    </div>
+    <div class="grid">
+      <div class="card"><b id="now">—</b><span>şu an duyduğun frekans</span></div>
+      <div class="card"><b id="appr">—</b><span>yaklaşırken</span></div>
+      <div class="card"><b id="rec">—</b><span>uzaklaşırken</span></div>
+    </div>
+    <p class="note" id="note">Ses açıldığında cihazın sesini orta seviyede tut. Kulaklıkla dinlemek etkiyi daha net duyurur.</p>
+    <section class="facts">
+      <h2>Dalgalar sıkışıyor</h2>
+      <p>Kaynak sana doğru hareket ederken her yeni ses dalgası bir öncekinden biraz daha yakından yola çıkar; dalgalar sıkışır, saniyede kulağına daha çok tepe ulaşır ve sesi tiz duyarsın. Kaynak uzaklaşırken tam tersi olur. Sirenin ürettiği ses hiç değişmez; değişen tek şey senin aldığın frekanstır.</p>
+      <h2>Formülü basit</h2>
+      <p>Duyduğun frekans, gerçek frekansın ses hızına bölünmesiyle bulunur: ses hızı (yaklaşık saniyede 343 metre) bölü ses hızı eksi kaynağın sana doğru olan hızı. 90 km/saat giden bir ambulansın 700 hertzlik sireni, yaklaşırken yaklaşık 755, uzaklaşırken yaklaşık 653 hertz duyulur. Aradaki fark neredeyse bir buçuk tam ses perdesidir.</p>
+      <h2>Aynı etki evreni ölçüyor</h2>
+      <p>Uzak galaksilerden gelen ışık da aynı nedenle kayar. Bizden uzaklaşan galaksilerin ışığı kırmızıya kayar; bu kayma ne kadar büyükse galaksi o kadar hızlı uzaklaşıyordur. Evrenin genişlediği bu yolla anlaşıldı. Hava durumu radarları, hız radarları ve kalpteki kan akımını ölçen Doppler ultrasonu da aynı ilkeyle çalışır.</p>
+      <h2>Ses bariyeri</h2>
+      <p>Kaynak ses hızına yaklaştıkça önündeki dalgalar üst üste binmeye başlar. Ses hızını aştığında bu dalgalar tek bir şok cephesinde toplanır ve yerde patlama gibi duyulan sonik patlama ortaya çıkar. Kaydırıcıyı 300 km/saate getirsen bile bunun çok uzağındasın; ses hızı yaklaşık 1.235 km/saattir.</p>
+    </section>
+    <p class="fine">Ses tarayıcıda üretilir; gerçek siren kaydı kullanılmaz. Model, kaynağın doğrudan yanından geçtiği ve havanın durgun olduğu basit bir durumu varsayar. Ses seviyesini rahatsız etmeyecek düzeyde tutun. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 600, H = 300, ac = null, osc = null, gain = null, running = false, raf = 0, last = 0;
+  let x = 0, waves = [], t = 0;
+  const C = 343;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 300; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  const V = () => +$('v').value / 3.6, F0 = () => +$('f').value;
+  function readout(){
+    $('vv').textContent = $('v').value + ' km/s'; $('fv').textContent = $('f').value + ' Hz';
+    const v = V(), f0 = F0();
+    $('appr').textContent = Math.round(f0 * C / (C - v)) + ' Hz';
+    $('rec').textContent = Math.round(f0 * C / (C + v)) + ' Hz';
+  }
+  ['v', 'f'].forEach(id => $(id).addEventListener('input', readout));
+  // gözlemci ekranın altında ortada
+  const OBS = () => ({ x: W / 2, y: H * .86 });
+  function heard(){
+    const o = OBS(), v = V(), f0 = F0();
+    const dx = o.x - x, dy = o.y - H * .42, dist = Math.hypot(dx, dy) / 6;   // 6 piksel ≈ 1 m
+    const cos = dx / Math.max(1, Math.hypot(dx, dy));                        // kaynağın gözlemciye doğru bileşeni
+    const vr = v * cos;                                                      // yaklaşma hızı
+    const f = f0 * C / Math.max(50, C - vr);
+    const amp = Math.min(1, 40 / Math.max(8, dist));
+    return { f, amp, dist };
+  }
+  function draw(dt){
+    ctx.fillStyle = '#06090F'; ctx.fillRect(0, 0, W, H);
+    // yol
+    ctx.fillStyle = '#131A24'; ctx.fillRect(0, H * .34, W, H * .18);
+    ctx.fillStyle = '#2A3545';
+    for (let i = 0; i < 16; i++) ctx.fillRect(i * (W / 8) - 20, H * .43, 36, 4);
+    // dalgalar
+    waves.forEach(w => {
+      w.r += C * dt * 0.8 * 6 / 10;      // görsel ölçek
+      const a = Math.max(0, 1 - w.r / (W * .9));
+      if (a <= 0) return;
+      ctx.strokeStyle = `rgba(95,176,224,${a * .55})`; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(w.x, H * .42, w.r, 0, 7); ctx.stroke();
+    });
+    waves = waves.filter(w => w.r < W);
+    // ambulans
+    ctx.save(); ctx.translate(x, H * .42);
+    ctx.fillStyle = '#E9ECF4'; ctx.fillRect(-26, -16, 52, 22);
+    ctx.fillStyle = '#C9D2DE'; ctx.fillRect(-26, -16, 20, 14);
+    ctx.fillStyle = '#E05A5A'; ctx.fillRect(-6, -8, 16, 5); ctx.fillRect(-0.5, -13, 5, 15);
+    const blink = Math.sin(t * 12) > 0;
+    ctx.fillStyle = blink ? '#E05A5A' : '#5FB0E0';
+    ctx.fillRect(-10, -21, 8, 5); ctx.fillStyle = blink ? '#5FB0E0' : '#E05A5A'; ctx.fillRect(2, -21, 8, 5);
+    ctx.fillStyle = '#10151D';
+    ctx.beginPath(); ctx.arc(-14, 7, 6, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(14, 7, 6, 0, 7); ctx.fill();
+    ctx.restore();
+    // gözlemci
+    const o = OBS();
+    ctx.fillStyle = '#E8ECF4'; ctx.beginPath(); ctx.arc(o.x, o.y - 26, 9, 0, 7); ctx.fill();
+    ctx.fillRect(o.x - 7, o.y - 16, 14, 22);
+    ctx.fillStyle = css('--muted'); ctx.font = '600 12px "Space Grotesk", system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('sen', o.x, o.y + 22);
+    // duyulan frekans göstergesi
+    if (running){
+      const h = heard();
+      $('now').textContent = Math.round(h.f) + ' Hz';
+      const f0 = F0();
+      const up = h.f > f0 * 1.01, dn = h.f < f0 * .99;
+      ctx.fillStyle = up ? css('--bad') : dn ? css('--acc') : css('--muted');
+      ctx.font = '700 15px "Space Mono", monospace';
+      ctx.fillText(Math.round(h.f) + ' Hz · ' + (up ? 'tizleşiyor' : dn ? 'pesleşiyor' : 'gerçek frekans'), W / 2, H * .12);
+    }
+    ctx.textAlign = 'left';
+  }
+  function loop(now){
+    const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+    if (running){
+      x += V() * dt * 6;
+      if ((t * 1000) % 1 < 2) {}
+      if (!waves.length || x - waves[waves.length - 1].x > 26) waves.push({ x, r: 2 });
+      const h = heard();
+      if (osc){ osc.frequency.setTargetAtTime(h.f, ac.currentTime, .02);
+        gain.gain.setTargetAtTime(h.amp * .12, ac.currentTime, .05); }
+      if (x > W + 80){ x = -80; waves = []; }
+    }
+    draw(dt); raf = requestAnimationFrame(loop);
+  }
+  $('go').addEventListener('click', async () => {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      await ac.resume();
+      if (!osc){
+        osc = ac.createOscillator(); gain = ac.createGain();
+        osc.type = 'sawtooth'; gain.gain.value = 0;
+        const filt = ac.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 2200;
+        osc.connect(filt); filt.connect(gain); gain.connect(ac.destination); osc.start();
+      }
+      x = -70; waves = []; running = true;
+      $('note').textContent = 'Ambulans soldan geliyor. Tam yanından geçtiği anı dinle: ses tizden pese düşüyor.';
+    } catch (e){ $('note').textContent = 'Tarayıcı ses üretimine izin vermedi. Sayfaya bir kez dokunup tekrar dene.'; }
+  });
+  $('stop').addEventListener('click', () => { running = false; if (gain) gain.gain.setTargetAtTime(0, ac.currentTime, .05); $('now').textContent = '—'; });
+  window.addEventListener('resize', () => { size(); });
+  size(); readout(); x = -70; last = performance.now(); raf = requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

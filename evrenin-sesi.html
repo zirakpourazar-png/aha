@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evrenin Sesi</title>
+<meta name="description" content="Kara delik çarpışması, güneş titreşimi, Mars rüzgârı. Ölçülen sinyalleri kulağının duyabileceği hâle getirdik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06070C;--ink:#E6EAF4;--muted:#8A92A8;--card:#101522;--line:#1D2433;--acc:#8A7BFF;--warm:#FFB454;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-family:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:clamp(40px,9vw,98px);line-height:.95;letter-spacing:-.02em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:34em;color:var(--muted)}
+.viz{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#04050A;margin:1em 0 12px}
+.viz canvas{display:block;width:100%;height:clamp(180px,26vh,240px)}
+.list{display:grid;gap:10px;margin:0 0 1.4em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.item.on{border-color:var(--acc)}
+.item .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.item h2{margin:0;font-family:"Chakra Petch",sans-serif;font-size:19px}
+.item .meta{color:var(--muted);font-size:13px;margin-top:2px}
+.item p{margin:.6em 0 0;color:var(--muted);font-size:15.5px}
+.item button{font:inherit;font-weight:700;font-size:15px;padding:11px 16px;min-height:48px;border-radius:999px;border:0;background:var(--acc);color:#0B0718;cursor:pointer;white-space:nowrap}
+.item button.stop{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.warn{background:var(--card);border-left:4px solid var(--warm);border-radius:0 12px 12px 0;padding:12px 15px;margin:0 0 14px;font-size:15px;color:var(--muted)}
+.facts h2{font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}.item .top{flex-direction:column;align-items:stretch}.item button{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Evrenin Sesi</h1>
+    <p class="lede">Uzayda ses yayılmaz, ama ölçülen titreşimler var: yerin sarsıntısı, Güneş'in nabzı, plazma dalgaları, çarpışan kara delikler. Bunlar kulağın duyabileceği aralığa taşındığında şöyle duyuluyor.</p>
+  </header>
+  <main>
+    <div class="viz"><canvas id="cv" role="img" aria-label="Çalan sesin dalga ve spektrum görüntüsü"></canvas></div>
+    <p class="warn">Sesi orta seviyede tut; bazı sinyaller tiz ve ani. Kulaklıkla dinlemek daha etkili.</p>
+    <div class="list" id="list"></div>
+    <section class="facts">
+      <h2>Uzayda gerçekten ses var mı?</h2>
+      <p>Ses, bir ortamın titreşmesidir. Yıldızlar arası boşlukta madde o kadar seyrektir ki tanıdığımız anlamda ses yayılmaz. Ama gezegenlerin atmosferinde, yıldızların içinde ve plazma bulutlarında basınç dalgaları vardır. Bunların çoğu kulağımızın duyamayacağı kadar yavaştır; hızlandırıldıklarında duyulabilir hâle gelirler.</p>
+      <h2>Kara delik çarpışması neden cıvıltı gibi?</h2>
+      <p>Birbirinin etrafında dönen iki kara delik yaklaştıkça daha hızlı döner. Yaydıkları yerçekimi dalgasının frekansı da aynı oranda yükselir; son saniyede frekans hızla artar, birleşme anında keser ve kısa bir titreşimle söner. 2015'te ilk kez ölçülen bu sinyal ses hâline getirildiğinde yükselen kısa bir cıvıltı gibi duyulur.</p>
+      <h2>Güneş bir çan gibi çınlıyor</h2>
+      <p>Güneş'in içindeki sıcak gaz sürekli yükselip alçalır ve bütün yıldızı titreştirir. Bu titreşimlerin periyodu yaklaşık beş dakikadır; yani duyulabilir sesin milyonlarca kat yavaşı. Bilim insanları bu titreşimleri inceleyerek Güneş'in iç yapısını haritalıyor; buna yıldız sismolojisi deniyor.</p>
+      <h2>Mars'ta rüzgâr neden boğuk?</h2>
+      <p>Mars atmosferi Dünya'nınkinin yüzde biri kadar yoğun ve çoğunlukla karbondiokstir. Seyrek havada yüksek frekanslar daha çabuk sönümlenir; bu yüzden InSight aracının kaydettiği rüzgâr sesi boğuk ve derin duyulur. Üstelik Mars'ta sesin hızı Dünya'dakinden düşüktür ve frekansa göre değişir.</p>
+    </section>
+    <p class="fine">Buradaki sesler gerçek kayıtlar değildir: ölçülen sinyallerin bilinen özelliklerine (frekans aralığı, yükselme biçimi, gürültü yapısı) dayanarak tarayıcıda yeniden üretilmiş benzetimlerdir. Gerçek veriyle yapılmış seslendirmeler için NASA ve LIGO arşivlerine bakabilirsin. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 600, H = 220, ac = null, an = null, buf = null, freqBuf = null, playing = null, nodes = [];
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 220; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  const S = [
+    { k: 'bh', n: 'Çarpışan kara delikler', meta: 'yerçekimi dalgası · 0,2 saniyelik olay yavaşlatıldı', 
+      p: 'İki kara delik son turlarında saniyede onlarca kez dönüyordu. Sinyalin frekansı 35 hertzden 250 hertze fırlıyor, sonra birleşme anında kesiliyor ve kısa bir çınlamayla sönüyor.' },
+    { k: 'sun', n: 'Güneş\'in titreşimi', meta: 'beş dakikalık salınımlar · milyonlarca kat hızlandırıldı',
+      p: 'Güneş bir çan gibi sürekli çınlıyor. Gerçek periyot beş dakika; duyabilmen için hızlandırıldı. Yıldızın iç yapısı bu titreşimlerden çıkarılıyor.' },
+    { k: 'chorus', n: 'Dünya\'nın korosu', meta: 'manyetosferdeki plazma dalgaları · kuş sesine benzer',
+      p: 'Dünya\'nın manyetik alanında yüklü parçacıklar dalgalar üretir. Radyo alıcısıyla dinlendiğinde sabah kuş cıvıltısına benzediği için "koro" adı verilmiştir.' },
+    { k: 'voyager', n: 'Yıldızlararası plazma', meta: 'Voyager 1 · Güneş sisteminin dışı',
+      p: 'Voyager 1 Güneş\'in etki alanından çıktıktan sonra çevresindeki plazmanın titreşimini ölçtü. Bu ölçüm, aracın gerçekten yıldızlararası uzaya geçtiğinin kanıtı oldu.' },
+    { k: 'mars', n: 'Mars rüzgârı', meta: 'seyrek atmosfer · boğuk ve derin',
+      p: 'Mars\'ta hava Dünya\'nın yüzde biri kadar yoğun. Yüksek frekanslar hızla sönümlendiği için rüzgâr boğuk duyulur.' },
+    { k: 'quake', n: 'Depremin sesi', meta: 'sismik dalgalar · yüzlerce kat hızlandırıldı',
+      p: 'Deprem dalgalarının çoğu saniyede birkaç titreşim yapar; duyma sınırının altındadır. Hızlandırıldığında önce hızlı P dalgası, ardından daha güçlü S dalgası duyulur.' },
+    { k: 'jupiter', n: 'Jüpiter radyo sesi', meta: 'manyetosfer yayınları · radyo dalgaları sese çevrildi',
+      p: 'Jüpiter çok güçlü bir manyetik alana sahip ve sürekli radyo dalgası yayıyor. Bu dalgalar sese çevrildiğinde dalgalı, uğultulu bir yapı ortaya çıkıyor.' }
+  ];
+  function stop(){
+    nodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch(e){} });
+    nodes = []; playing = null; render();
+  }
+  function noiseBuffer(dur){
+    const len = ac.sampleRate * dur, b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  async function play(k){
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    await ac.resume();
+    if (!an){ an = ac.createAnalyser(); an.fftSize = 2048; an.connect(ac.destination);
+      buf = new Float32Array(an.fftSize); freqBuf = new Uint8Array(an.frequencyBinCount); }
+    stop();
+    playing = k;
+    const t0 = ac.currentTime, out = ac.createGain(); out.gain.value = .22; out.connect(an); nodes.push(out);
+    if (k === 'bh'){
+      const o = ac.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(35, t0);
+      o.frequency.exponentialRampToValueAtTime(250, t0 + 2.4);
+      const g = ac.createGain(); g.gain.setValueAtTime(.0001, t0);
+      g.gain.exponentialRampToValueAtTime(.5, t0 + 2.3);
+      g.gain.exponentialRampToValueAtTime(.0001, t0 + 3.1);
+      o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 3.3); nodes.push(o, g);
+      const r = ac.createOscillator(); r.type = 'sine'; r.frequency.setValueAtTime(250, t0 + 2.4);
+      r.frequency.exponentialRampToValueAtTime(120, t0 + 3.0);
+      const rg = ac.createGain(); rg.gain.setValueAtTime(.0001, t0 + 2.4);
+      rg.gain.exponentialRampToValueAtTime(.3, t0 + 2.45); rg.gain.exponentialRampToValueAtTime(.0001, t0 + 3.2);
+      r.connect(rg); rg.connect(out); r.start(t0 + 2.4); r.stop(t0 + 3.3); nodes.push(r, rg);
+    } else if (k === 'sun'){
+      [110, 147, 165, 220, 294].forEach((f, i) => {
+        const o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ac.createGain(); g.gain.value = .12 / (i + 1);
+        const lfo = ac.createOscillator(); lfo.frequency.value = .2 + i * .07;
+        const lg = ac.createGain(); lg.gain.value = .07;
+        lfo.connect(lg); lg.connect(g.gain);
+        o.connect(g); g.connect(out); o.start(); lfo.start(); nodes.push(o, g, lfo, lg);
+      });
+    } else if (k === 'chorus'){
+      for (let i = 0; i < 14; i++){
+        const o = ac.createOscillator(); o.type = 'sine';
+        const st = t0 + i * .45 + Math.random() * .3;
+        o.frequency.setValueAtTime(400 + Math.random() * 600, st);
+        o.frequency.exponentialRampToValueAtTime(1800 + Math.random() * 1400, st + .35);
+        const g = ac.createGain(); g.gain.setValueAtTime(.0001, st);
+        g.gain.exponentialRampToValueAtTime(.18, st + .08);
+        g.gain.exponentialRampToValueAtTime(.0001, st + .4);
+        o.connect(g); g.connect(out); o.start(st); o.stop(st + .45); nodes.push(o, g);
+      }
+    } else if (k === 'voyager' || k === 'mars' || k === 'jupiter' || k === 'quake'){
+      const src = ac.createBufferSource(); src.buffer = noiseBuffer(6); src.loop = true;
+      const f1 = ac.createBiquadFilter();
+      if (k === 'voyager'){ f1.type = 'bandpass'; f1.frequency.value = 2400; f1.Q.value = 6; }
+      if (k === 'mars'){ f1.type = 'lowpass'; f1.frequency.value = 320; f1.Q.value = .8; }
+      if (k === 'jupiter'){ f1.type = 'bandpass'; f1.frequency.value = 700; f1.Q.value = 2; }
+      if (k === 'quake'){ f1.type = 'lowpass'; f1.frequency.value = 180; }
+      src.connect(f1); f1.connect(out); src.start(); nodes.push(src, f1);
+      if (k === 'mars' || k === 'jupiter'){
+        const lfo = ac.createOscillator(); lfo.frequency.value = k === 'mars' ? .25 : .8;
+        const lg = ac.createGain(); lg.gain.value = k === 'mars' ? 120 : 260;
+        lfo.connect(lg); lg.connect(f1.frequency); lfo.start(); nodes.push(lfo, lg);
+      }
+      if (k === 'quake'){
+        // P dalgası: kısa ve hızlı; S dalgası: güçlü ve geç
+        const g2 = ac.createGain(); g2.gain.setValueAtTime(.0001, t0);
+        g2.gain.exponentialRampToValueAtTime(.25, t0 + .15);
+        g2.gain.exponentialRampToValueAtTime(.05, t0 + .9);
+        g2.gain.exponentialRampToValueAtTime(.9, t0 + 1.6);
+        g2.gain.exponentialRampToValueAtTime(.02, t0 + 6);
+        f1.disconnect(); f1.connect(g2); g2.connect(out); nodes.push(g2);
+      }
+      if (k === 'voyager'){
+        const lfo = ac.createOscillator(); lfo.frequency.value = .12;
+        const lg = ac.createGain(); lg.gain.value = 900;
+        lfo.connect(lg); lg.connect(f1.frequency); lfo.start(); nodes.push(lfo, lg);
+      }
+    }
+    render();
+  }
+  function render(){
+    const box = $('list'); box.textContent = '';
+    S.forEach(s => {
+      const d = document.createElement('div'); d.className = 'item' + (playing === s.k ? ' on' : '');
+      d.innerHTML = `<div class="top"><div><h2></h2><p class="meta"></p></div><button type="button"></button></div><p></p>`;
+      d.querySelector('h2').textContent = s.n;
+      d.querySelector('.meta').textContent = s.meta;
+      d.querySelector('p:last-child').textContent = s.p;
+      const b = d.querySelector('button');
+      b.textContent = playing === s.k ? 'Durdur' : 'Çal';
+      if (playing === s.k) b.classList.add('stop');
+      b.addEventListener('click', () => playing === s.k ? stop() : play(s.k));
+      box.appendChild(d);
+    });
+  }
+  function draw(){
+    ctx.fillStyle = '#04050A'; ctx.fillRect(0, 0, W, H);
+    if (an && playing){
+      an.getFloatTimeDomainData(buf); an.getByteFrequencyData(freqBuf);
+      // spektrum
+      const n = 72, bw = W / n;
+      for (let i = 0; i < n; i++){
+        const v = freqBuf[i * 2] / 255, h2 = v * H * .55;
+        ctx.fillStyle = `hsl(${250 - v * 90} 80% ${30 + v * 40}%)`;
+        ctx.fillRect(i * bw + 1, H - h2, bw - 2, h2);
+      }
+      // dalga
+      ctx.strokeStyle = css('--acc'); ctx.lineWidth = 2; ctx.beginPath();
+      for (let i = 0; i < buf.length; i += 4){ const x = i / buf.length * W, y = H * .32 + buf[i] * H * .26;
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = 'rgba(255,255,255,.5)';
+      let seed = 5; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 90; i++) ctx.fillRect(r() * W, r() * H, 1.4, 1.4);
+      ctx.fillStyle = css('--muted'); ctx.font = '600 14px "Inter Tight", system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('bir ses seç ve çal', W / 2, H / 2); ctx.textAlign = 'left';
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', size);
+  size(); render(); draw();
+})();
+</script>
+</body>
+</html>

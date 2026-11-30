@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hıçkırık</title>
+<meta name="description" content="68 yıl boyunca hıçkıran adam, diyaframın kaçak kasılması ve hangi çarenin gerçekten işe yaradığı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F0EC;--ink:#181714;--muted:#5E5A53;--card:#FFFFFF;--line:#E0DBD2;--acc:#3E6B8A;--ok:#2E7D5B;--no:#B4452E;color-scheme:light;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101211;--ink:#EEEDE8;--muted:#9FA09A;--card:#191B19;--line:#2C2E2B;--acc:#7FB0D8;--ok:#5FC79B;--no:#EE7A5F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101211;--ink:#EEEDE8;--muted:#9FA09A;--card:#191B19;--line:#2C2E2B;--acc:#7FB0D8;--ok:#5FC79B;--no:#EE7A5F;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(40px,8.5vw,96px);line-height:.95;letter-spacing:-.03em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:33em;color:var(--muted)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);margin:1em 0 10px}
+.stage canvas{display:block;width:100%;height:clamp(260px,40vh,350px)}
+.modes{display:flex;gap:7px;margin:0 0 12px}
+.modes button{flex:1;font:inherit;font-weight:700;font-size:15.5px;padding:12px;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.remedies{display:grid;gap:9px;margin:0 0 1.4em}
+.rem{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:0 14px 14px 0;padding:13px 15px;cursor:pointer}
+.rem h3{margin:0;font-size:17px}
+.rem .v{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+.rem p{margin:.4em 0 0;color:var(--muted);font-size:15.5px;display:none}
+.rem.open p{display:block}
+.rem.good{border-left-color:var(--ok)} .rem.good .v{color:var(--ok)}
+.rem.meh{border-left-color:#C89A3C} .rem.meh .v{color:#C89A3C}
+.rem.bad{border-left-color:var(--no)} .rem.bad .v{color:var(--no)}
+.story{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.story b{font-family:"Fraunces",Georgia,serif;font-size:19px}
+.facts h2{font-family:"Fraunces",Georgia,serif;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Hıçkırık</h1>
+    <p class="lede">Diyaframın bir anlığına kaçak kasılması, ses tellerinin hemen ardından kapanması ve o ses. Peki neden oluyor ve hangi çare gerçekten işe yarıyor?</p>
+  </header>
+  <main>
+    <div class="modes">
+      <button id="mNormal" type="button" aria-pressed="true">Normal nefes</button>
+      <button id="mHic" type="button" aria-pressed="false">Hıçkırık</button>
+      <button id="mNerve" type="button" aria-pressed="false">Sinir yolu</button>
+    </div>
+    <div class="stage"><canvas id="cv" role="img" aria-label="Diyafram hareketi ve hıçkırık refleksi"></canvas></div>
+    <div class="story">
+      <b>68 yıl, aralıksız.</b>
+      <p style="margin:.4em 0 0;color:var(--muted)">Amerikalı çiftçi Charles Osborne, 1922'de bir domuzu kaldırırken düştü ve o gün başlayan hıçkırığı 1990'a kadar sürdü. Başlangıçta dakikada kırka yakın hıçkırıyordu, yıllar içinde bu sayı düştü. Evlendi, çocukları oldu, çalıştı; hiçbir tedavi işe yaramadı. Hıçkırığı ölümünden yaklaşık bir yıl önce kendiliğinden durdu.</p>
+    </div>
+    <h2 style="font-family:Fraunces,Georgia,serif;margin:1.2em 0 .5em">Hangi çare işe yarıyor?</h2>
+    <div class="remedies" id="rem"></div>
+    <section class="facts">
+      <h2>Balıklardan kalma bir devre</h2>
+      <p>Hıçkırığın en ilgi çekici açıklamalarından biri evrimsel: refleksi yöneten sinir yolu, solungaçla soluyan atalarımızda suyu solungaçlardan geçirirken kullanılan hareketin kalıntısı olabilir. Diyaframı uyaran sinirin boyundan çıkıp göğüs boşluğunu baştan aşağı kat etmesi de bu uzun geçmişin izi sayılıyor: yol gereğinden çok daha uzun.</p>
+      <h2>Bebeklerde neden bu kadar sık?</h2>
+      <p>Anne karnındaki bebekler sık sık hıçkırır ve bu, doğumdan önce solunum kaslarının çalıştırılması olabilir. Yeni doğanlarda da sık görülür ve zararsızdır; büyüdükçe azalır.</p>
+      <h2>Ne zaman sorun olur?</h2>
+      <p>Çoğu hıçkırık dakikalar içinde geçer. 48 saatten uzun sürenlere inatçı, bir aydan uzun sürenlere dirençli hıçkırık denir ve bunlar altta yatan bir nedene işaret edebilir: mide reflüsü, diyaframı uyaran bir tahriş, ilaç yan etkisi ya da daha seyrek olarak sinir sistemine ait durumlar. Uzun süren hıçkırık mutlaka değerlendirilmelidir.</p>
+      <h2>Neden çareler birbirine benziyor?</h2>
+      <p>İşe yarayan yöntemlerin ortak noktası var: ya nefesi tutarak kandaki karbondioksiti yükseltiyorlar, ya yutma hareketini zorlayarak refleks döngüsünü kesiyorlar, ya da boğaz ve geniz bölgesini güçlü biçimde uyarıyorlar. Hepsi aynı devreyi farklı noktadan bozmaya çalışıyor.</p>
+    </section>
+    <p class="fine">Buradaki değerlendirmeler genel klinik deneyim ve mevcut çalışmaların özetidir; çoğu ev yöntemi küçük gruplarda incelenmiştir, bu yüzden kanıt düzeyi sınırlıdır. İki günden uzun süren ya da uyku bölen hıçkırık için hekime başvur. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 600, H = 320, t = 0, last = 0, mode = 'normal', hicT = 0;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 320; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  const R = [
+    ['good', 'Nefesi tutmak', 'en çok işe yarayanlardan', 'Derin nefes alıp 10-20 saniye tutmak kandaki karbondioksidi yükseltir ve refleks döngüsünü baskılar. Basit, ücretsiz ve çoğu kişide işe yarar.'],
+    ['good', 'Bardaktan ters içmek', 'mantıklı ve yaygın', 'Öne eğilip bardağın karşı kenarından su içmek, yutma ve nefes tutmayı aynı anda zorlar. İki mekanizmayı birden kullandığı için etkili olabiliyor.'],
+    ['good', 'Bir kaşık toz şeker yutmak', 'küçük çalışmalarda destek', 'Kuru şekerin yutulması geniz ve yemek borusunu güçlü biçimde uyarır; bu uyarı refleks döngüsünü kesebilir. Küçük serilerde etkili bulunmuştur.'],
+    ['good', 'Dizleri karna çekip öne eğilmek', 'basınç yoluyla', 'Diyafram üzerindeki basıncı değiştirir ve kasılma düzenini bozar. Özellikle yemek sonrası hıçkırıkta işe yarar.'],
+    ['meh', 'Kâğıt torbaya solumak', 'işe yarayabilir ama dikkat', 'Karbondioksiti yükseltme mantığı doğrudur, ancak uzun süre uygulanırsa oksijen azalabilir. Nefes darlığı ya da kalp-akciğer hastalığı olanlarda önerilmez.'],
+    ['meh', 'Birinin korkutması', 'kanıt zayıf', 'Ani uyaranın refleksi kestiği anlatılır, ama bunu gösteren düzgün bir çalışma yok. Bazen işe yaraması, hıçkırığın zaten kendiliğinden geçiyor olmasıyla da açıklanabilir.'],
+    ['meh', 'Buz ya da soğuk su', 'kısmi', 'Boğazın soğukla uyarılması bazı kişilerde döngüyü keser. Zararsız olduğu için denenebilir.'],
+    ['bad', 'Baş aşağı durmak', 'önerilmez', 'Kanıtı yok ve düşme riski var. Reflüsü olanlarda şikâyeti artırabilir.'],
+    ['bad', 'Göz küresine bastırmak', 'kesinlikle yapma', 'İnternette dolaşan bu öneri göz için tehlikelidir ve kalp ritmini bozabilir. Hiçbir koşulda denenmemelidir.']
+  ];
+  R.forEach(([cls, n, v, p]) => {
+    const d = document.createElement('div'); d.className = 'rem ' + cls;
+    d.innerHTML = '<h3></h3><p class="v"></p><p></p>';
+    d.querySelector('h3').textContent = n;
+    d.querySelector('.v').textContent = v;
+    d.querySelector('p:last-child').textContent = p;
+    d.addEventListener('click', () => d.classList.toggle('open'));
+    $('rem').appendChild(d);
+  });
+  function setMode(m){
+    mode = m;
+    ['mNormal', 'mHic', 'mNerve'].forEach((id, i) => $(id).setAttribute('aria-pressed', ['normal', 'hic', 'nerve'][i] === m ? 'true' : 'false'));
+  }
+  $('mNormal').addEventListener('click', () => setMode('normal'));
+  $('mHic').addEventListener('click', () => setMode('hic'));
+  $('mNerve').addEventListener('click', () => setMode('nerve'));
+  function draw(dt){
+    ctx.fillStyle = css('--card'); ctx.fillRect(0, 0, W, H);
+    const cx = W * .42, top = H * .12;
+    if (mode === 'nerve'){
+      // sinir yolu şeması
+      ctx.fillStyle = 'rgba(150,160,170,.12)'; ctx.strokeStyle = css('--line'); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, top + 10, 34, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - 60, top + 60); ctx.lineTo(cx + 60, top + 60);
+      ctx.lineTo(cx + 78, H * .78); ctx.lineTo(cx - 78, H * .78); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // beyin sapı
+      ctx.fillStyle = css('--acc'); ctx.beginPath(); ctx.arc(cx, top + 34, 9, 0, 7); ctx.fill();
+      ctx.fillStyle = css('--ink'); ctx.font = '600 12.5px "Instrument Sans", system-ui, sans-serif';
+      ctx.fillText('beyin sapındaki merkez', cx + 46, top + 32);
+      // frenik sinir
+      const p = (t * .8) % 1;
+      ctx.strokeStyle = css('--acc'); ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx - 6, top + 42); ctx.quadraticCurveTo(cx - 40, H * .4, cx - 20, H * .62); ctx.stroke();
+      ctx.fillStyle = css('--acc');
+      const px = cx - 6 + (-14) * p * 2, py = top + 42 + (H * .62 - top - 42) * p;
+      ctx.beginPath(); ctx.arc(px, py, 5, 0, 7); ctx.fill();
+      ctx.fillStyle = css('--muted'); ctx.fillText('frenik sinir: boyundan çıkıp diyaframa iner', cx + 46, H * .5);
+      // vagus
+      ctx.strokeStyle = '#A86A3C'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.moveTo(cx + 6, top + 42); ctx.quadraticCurveTo(cx + 46, H * .45, cx + 24, H * .66); ctx.stroke();
+      ctx.fillStyle = '#A86A3C'; ctx.fillText('vagus siniri: boğaz ve mideyi bağlar', cx + 46, H * .62);
+      // diyafram
+      ctx.strokeStyle = css('--ink'); ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx - 78, H * .68); ctx.quadraticCurveTo(cx, H * .62, cx + 78, H * .68); ctx.stroke();
+      ctx.fillStyle = css('--ink'); ctx.fillText('diyafram', cx - 76, H * .74);
+      ctx.fillStyle = css('--muted'); ctx.font = '600 12px "Instrument Sans", system-ui, sans-serif';
+      ctx.fillText('Yol gereğinden uzun: bu nedenle boğazdan mideye kadar her tahriş refleksi tetikleyebilir.', 16, H - 16);
+      return;
+    }
+    // göğüs kafesi ve diyafram
+    const hic = mode === 'hic';
+    hicT += dt;
+    const period = hic ? 1.6 : 4;
+    const ph = (hicT % period) / period;
+    let dia;   // 0 = yukarıda (nefes verme), 1 = aşağıda (nefes alma)
+    let spasm = false;
+    if (!hic) dia = (Math.sin(ph * 6.283 - 1.57) + 1) / 2;
+    else { if (ph < .08){ dia = 1; spasm = true; } else dia = Math.max(0, .35 - (ph - .08) * .5); }
+    ctx.strokeStyle = css('--line'); ctx.lineWidth = 2;
+    ctx.fillStyle = 'rgba(150,160,170,.1)';
+    ctx.beginPath();
+    ctx.moveTo(cx - 90, top + 20); ctx.quadraticCurveTo(cx, top - 6, cx + 90, top + 20);
+    ctx.lineTo(cx + 96, H * .72); ctx.lineTo(cx - 96, H * .72); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // kaburgalar
+    ctx.strokeStyle = 'rgba(160,170,180,.6)'; ctx.lineWidth = 5;
+    for (let i = 0; i < 6; i++){
+      const y = top + 34 + i * (H * .07) - dia * 5;
+      ctx.beginPath(); ctx.moveTo(cx - 88 + i * 2, y); ctx.quadraticCurveTo(cx, y - 14, cx + 88 - i * 2, y); ctx.stroke();
+    }
+    // akciğerler
+    [-1, 1].forEach(sg => {
+      ctx.fillStyle = `rgba(120,160,200,${.16 + dia * .22})`;
+      ctx.beginPath(); ctx.ellipse(cx + sg * 44, H * .42, 36 + dia * 7, H * .17 + dia * 12, 0, 0, 7); ctx.fill();
+    });
+    // diyafram çizgisi
+    const dy = H * (.60 + (1 - dia) * .06);
+    ctx.strokeStyle = spasm ? css('--no') : css('--acc'); ctx.lineWidth = spasm ? 7 : 5;
+    ctx.beginPath(); ctx.moveTo(cx - 96, dy);
+    ctx.quadraticCurveTo(cx, dy - (dia * 26) - (spasm ? 18 : 0) + 18, cx + 96, dy); ctx.stroke();
+    ctx.fillStyle = css('--ink'); ctx.font = '600 12.5px "Instrument Sans", system-ui, sans-serif';
+    ctx.fillText('diyafram', cx + 104, dy);
+    // ses telleri
+    const closed = hic && ph > .05 && ph < .18;
+    ctx.fillStyle = closed ? css('--no') : 'rgba(150,160,170,.5)';
+    ctx.beginPath(); ctx.ellipse(cx, top + 6, 16, closed ? 3 : 9, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = css('--ink'); ctx.fillText('ses telleri', cx + 26, top + 10);
+    // hava oku
+    if (!hic || ph > .2){
+      ctx.strokeStyle = css('--acc'); ctx.lineWidth = 2.4;
+      const up = dia < .5;
+      ctx.beginPath(); ctx.moveTo(cx, top - 4); ctx.lineTo(cx, top + (up ? -26 : 26)); ctx.stroke();
+    }
+    if (spasm){
+      ctx.fillStyle = css('--no'); ctx.font = '800 22px "Instrument Sans", system-ui, sans-serif';
+      ctx.fillText('HIK!', cx + 110, H * .3);
+    }
+    ctx.fillStyle = css('--muted'); ctx.font = '600 12.5px "Instrument Sans", system-ui, sans-serif';
+    ctx.fillText(hic
+      ? 'Diyafram ani ve istemsiz kasılıyor; hava içeri çekilirken ses telleri aniden kapanıyor. O ses buradan çıkıyor.'
+      : 'Nefes alırken diyafram aşağı iner, göğüs boşluğu genişler. Nefes verirken yukarı kubbeleşir.', 16, H - 16);
+  }
+  function loop(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; draw(dt); requestAnimationFrame(loop); }
+  window.addEventListener('resize', size);
+  size(); last = performance.now(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

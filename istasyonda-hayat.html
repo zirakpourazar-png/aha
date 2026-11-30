@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İstasyonda Hayat</title>
+<meta name="description" content="Dört astronot, altı kilovat güç. Oksijeni, suyu ve seraı aynı bütçeden beslemek zorundasın.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060910;--ink:#E7ECF6;--muted:#8A95AC;--card:#101624;--line:#1D2534;--o2:#5FD3E0;--co2:#C9A227;--h2o:#4F9FE0;--pwr:#FFB454;--veg:#6FCF5F;--lab:#B985E0;--bad:#E0566A;--ok:#5FD39B;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{padding:3.5vh 0 1vh}
+h1{margin:0;font-family:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:clamp(34px,7.5vw,84px);line-height:.95;letter-spacing:-.02em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:36em;color:var(--muted)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#04060C;margin:1em 0 8px}
+.stage canvas{display:block;width:100%;height:clamp(360px,54vh,520px)}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+@media (min-width:760px){.gauges{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.g{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.g .t{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted);margin-bottom:5px}
+.g .t b{font-family:"Chakra Petch",monospace;font-size:15px;color:var(--ink)}
+.g .track{height:8px;border-radius:4px;background:#19202E;overflow:hidden}
+.g .track i{display:block;height:100%;transition:width .25s linear}
+.g.alarm{border-color:var(--bad)}
+.g.alarm .t b{color:var(--bad)}
+.power{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px}
+.power .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.power .hd h2{margin:0;font-family:"Chakra Petch",sans-serif;font-size:17px}
+.power .hd b{font-family:"Chakra Petch",monospace;font-size:19px}
+.power .hd b.over{color:var(--bad)}
+.sl{margin:0 0 11px}
+.sl .t{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:2px}
+.sl .t span:first-child{display:flex;align-items:center;gap:7px}
+.sl .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.sl .t b{font-family:"Chakra Petch",monospace;color:var(--muted)}
+.sl input{width:100%;margin:0}
+.sl .hint{margin:1px 0 0;font-size:12.5px;color:var(--muted)}
+input[type=range]{accent-color:var(--pwr)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pwr);outline-offset:3px}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0 0 8px}
+.btn{font:inherit;font-weight:700;font-size:17px;padding:13px 18px;min-height:54px;border-radius:12px;border:0;background:var(--o2);color:#04222A;cursor:pointer}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.speeds{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.speeds button{font:inherit;font-weight:700;font-size:14px;padding:9px 13px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.speeds button[aria-pressed="true"]{background:var(--pwr);color:#201600;border-color:var(--pwr)}
+.log{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--o2);border-radius:0 14px 14px 0;padding:13px 15px;margin:0 0 1.4em;min-height:4.6em;font-size:15.5px}
+.log b{color:var(--o2)}
+.log.warn{border-left-color:var(--bad)} .log.warn b{color:var(--bad)}
+.facts h2{font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>İstasyonda Hayat</h1>
+    <p class="lede">Dört astronot, altı kilovatlık yaşam destek bütçesi. Oksijen üretimi, karbondioksit temizliği, su geri kazanımı, sera ve deney aynı prizden besleniyor. Hepsine birden yetmiyor.</p>
+  </header>
+  <main>
+    <div class="stage"><canvas id="cv" role="img" aria-label="İstasyonun yaşam destek döngüsü şeması"></canvas></div>
+
+    <div class="gauges">
+      <div class="g" id="gO2"><div class="t"><span>Oksijen</span><b id="vO2">—</b></div><div class="track"><i id="bO2" style="background:var(--o2)"></i></div></div>
+      <div class="g" id="gCO2"><div class="t"><span>Karbondioksit</span><b id="vCO2">—</b></div><div class="track"><i id="bCO2" style="background:var(--co2)"></i></div></div>
+      <div class="g" id="gH2O"><div class="t"><span>Su deposu</span><b id="vH2O">—</b></div><div class="track"><i id="bH2O" style="background:var(--h2o)"></i></div></div>
+      <div class="g" id="gVeg"><div class="t"><span>Marul</span><b id="vVeg">—</b></div><div class="track"><i id="bVeg" style="background:var(--veg)"></i></div></div>
+      <div class="g" id="gLab"><div class="t"><span>Deney</span><b id="vLab">—</b></div><div class="track"><i id="bLab" style="background:var(--lab)"></i></div></div>
+    </div>
+
+    <div class="power">
+      <div class="hd"><h2>Güç dağıtımı <span style="font-weight:400;color:var(--muted);font-size:13px">· kalan 5,1 kW fan, ısıtma ve sensörlere sabit gidiyor</span></h2><b id="pwrSum">0,0 / 4,5 kW</b></div>
+      <div id="sliders"></div>
+    </div>
+
+    <div class="speeds" id="speeds"></div>
+    <div class="row">
+      <button class="btn" id="go" type="button">Görevi başlat</button>
+      <button class="btn sec" id="reset" type="button">Yeniden</button>
+    </div>
+    <p class="log" id="log">Kaydırıcılarla gücü paylaştır ve başlat. Hedef: 30 günü tamamlamak. Hepsini birden tam güçte çalıştıramazsın.</p>
+
+    <section class="facts">
+      <h2>Bu sayılar uydurma değil</h2>
+      <p>Bir astronot günde ortalama <b>0,84 kg oksijen</b> tüketip <b>1 kg karbondioksit</b> üretir. Dört kişilik mürettebat için bu, günde 3,4 kg oksijen ve 4 kg karbondioksit demek. Oksijen üretici tam güçte (yaklaşık 4 kW) günde 5,4 kg oksijen üretir; altı kişiyi besleyecek kapasite budur. Karbondioksit temizleyici yaklaşık 1 kW, su işleme ise 0,3 kW çeker. Yaşam destek sistemi toplamda ortalama 9,6 kW harcar; bu, istasyonun güneş panellerinden gelen gücün yüzde on ile on ikisi kadardır.</p>
+      <h2>Oksijen aslında sudan geliyor</h2>
+      <p>İstasyonda oksijen tanktan değil, elektrolizle üretilir: su elektrikle oksijen ve hidrojene ayrılır. Yani oksijen üretmek demek su harcamak demek. Bir kilogram oksijen için yaklaşık 1,1 kilogram su gerekir. Su biterse oksijen de biter; şemadaki döngünün bu kadar iç içe olmasının sebebi bu.</p>
+      <h2>Suyun yüzde 98'i geri kazanılıyor</h2>
+      <p>Ter, nefesteki nem ve idrar toplanıp yeniden içme suyuna dönüştürülür. Bu oran uzun süre yüzde 93-94 civarındaydı; 2023'te tuzlu atık işleyen bir ünite eklenince yüzde 98'e çıktı. Kalan yüzde 2 bile uzun görevlerde birikir, bu yüzden her yüzde puanı fırlatma kütlesi olarak hesaplanır.</p>
+      <h2>Nefesin yarısı geri dönüyor</h2>
+      <p>Temizleyicinin topladığı karbondioksit boşa atılmaz: Sabatier tepkimesiyle hidrojenle birleştirilip su ve metana dönüştürülür. Su tekrar elektrolize gider, metan uzaya salınır. Bu yolla metabolik karbondioksitten oksijenin yaklaşık <b>yüzde ellisi</b> geri kazanılır. Mars yolculuğu için bu oranın yüzde 75'in üstüne çıkması gerekiyor.</p>
+      <h2>Karbondioksit sessiz bir sorun</h2>
+      <p>Kabin havasında karbondioksit kısmi basıncı 0,7 kilopaskalı aştığında baş ağrısı, yorgunluk ve dikkat kaybı başlar. Yerdeki normal havada bu değer 0,04 kilopaskal civarındadır. Astronotların "uzay baş ağrısı" diye tarif ettiği şeyin bir kısmı bundan kaynaklanıyor; bu yüzden temizleyiciyi kapatmak oksijeni kesmek kadar hızlı hissedilmez ama aynı derecede ciddidir.</p>
+      <h2>Marul 33 günde yetişti</h2>
+      <p>2015'te istasyonda yetiştirilen "Outredgeous" kırmızı romaine marul, tohumdan hasada 33 günde ulaştı ve mürettebatın uzayda yetiştirip yediği ilk üründü. Ağırlıksız ortamda su köke yerçekimiyle inmediği için tohumlar özel yastıklara ekilir; kökler yönü ışıktan bulur. Bitki yetiştirmenin uzun görevlerde gıdadan çok ruh hâli için önemli olduğu düşünülüyor.</p>
+    </section>
+    <p class="fine">Tüketim, üretim ve güç değerleri NASA'nın yayımladığı yaşam destek referans değerlerine dayanır; kabin hacmi ve kısmi basınç hesapları istasyonun yaklaşık basınçlı hacmi üzerinden yapılmıştır. Oynanabilirlik için zaman hızlandırılmış, arıza sıklığı artırılmış ve sistem sayısı azaltılmıştır. Gerçek istasyonda bu sistemler yedeklidir ve yerden sürekli izlenir. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 800, H = 460, last = 0, t = 0, speed = 1, running = false;
+
+  // ---- gerçek referans değerler (kişi/gün)
+  const CREW = 4;
+  const O2_PER = 0.84;        // kg/kişi/gün
+  const CO2_PER = 1.00;       // kg/kişi/gün
+  const H2O_PER = 4.0;        // kg/kişi/gün kişisel akış
+  const RECOVERY = 0.98;      // su geri kazanım oranı
+  const OGA_FULL = 5.4;       // kg O2/gün, 4 kW'ta
+  const OGA_KW = 4.0, CDRA_KW = 1.0, WPA_KW = 0.3, VEG_KW = 0.3, LAB_KW = 0.6;
+  const BUDGET = 4.5;         // kW, 9,6 kW'lık ECLSS'in bu beş sisteme dağıtılabilen kısmı
+  const H2O_PER_O2 = 1.125;   // elektroliz: 1 kg O2 için kg su
+  const KPA_PER_KG_O2 = 0.0837, KPA_PER_KG_CO2 = 0.0608;   // ~916 m3 kabin, 22 C
+  const TANK = 500;           // kg su kapasitesi
+  const VEG_DAYS = 33;
+
+  const SYS = [
+    { k: 'oga', n: 'Oksijen üretici', hint: 'suyu elektrolizle oksijene çevirir · 4 kW altı kişilik kapasite', max: 4.5, val: 2.5, col: 'var(--o2)' },
+    { k: 'cdra', n: 'CO₂ temizleyici', hint: 'kabin havasından karbondioksiti alır', max: 1.5, val: 1.0, col: 'var(--co2)' },
+    { k: 'wpa', n: 'Su geri kazanım', hint: 'ter, nem ve idrarı içme suyuna çevirir', max: 0.6, val: 0.3, col: 'var(--h2o)' },
+    { k: 'veg', n: 'Sera', hint: 'marul 33 günde hasada gelir', max: 0.5, val: 0.3, col: 'var(--veg)' },
+    { k: 'lab', n: 'Deney', hint: 'görev hedefi, hayati değil', max: 1.0, val: 0.4, col: 'var(--lab)' }
+  ];
+  const P = {};
+  SYS.forEach(s => P[s.k] = s.val);
+  let budget = BUDGET;
+
+  const S = { day: 0, ppO2: 21, ppCO2: 0.3, water: 400, veg: 30, lab: 0, sabatier: true, alive: true, harvest: 0, bestDay: null };
+  let events = [], flow = {}, pulses = [];
+
+  // ---- arayüz
+  SYS.forEach(s => {
+    const d = document.createElement('div'); d.className = 'sl';
+    d.innerHTML = `<div class="t"><span><i class="dot"></i><em style="font-style:normal"></em></span><b></b></div>
+      <input type="range" min="0" max="${s.max}" step="0.1" value="${s.val}">
+      <p class="hint"></p>`;
+    d.querySelector('.dot').style.background = s.col;
+    d.querySelector('em').textContent = s.n;
+    d.querySelector('.hint').textContent = s.hint;
+    const inp = d.querySelector('input'), lab = d.querySelector('b');
+    const upd = () => { P[s.k] = +inp.value; lab.textContent = (+inp.value).toFixed(1).replace('.', ',') + ' kW'; sumPower(); };
+    inp.addEventListener('input', upd); s.el = inp; s.lab = lab; upd();
+    $('sliders').appendChild(d);
+  });
+  function sumPower(){
+    const sum = SYS.reduce((a, s) => a + P[s.k], 0);
+    $('pwrSum').textContent = sum.toFixed(1).replace('.', ',') + ' / ' + budget.toFixed(1).replace('.', ',') + ' kW';
+    $('pwrSum').className = sum > budget + .001 ? 'over' : '';
+    return sum;
+  }
+  [1, 6, 20].forEach(sp => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = sp + '×';
+    b.addEventListener('click', () => { speed = sp; [...$('speeds').children].forEach((x, i) => x.setAttribute('aria-pressed', [1,6,20][i] === sp ? 'true' : 'false')); });
+    $('speeds').appendChild(b);
+  });
+
+  function log(txt, warn){ $('log').innerHTML = txt; $('log').className = 'log' + (warn ? ' warn' : ''); }
+  function reset(){
+    size();
+    S.day = 0; S.ppO2 = 21; S.ppCO2 = 0.3; S.water = 400; S.veg = 30; S.lab = 0;
+    S.sabatier = true; S.alive = true; S.harvest = 0;
+    events = []; pulses = []; running = false;
+    $('go').textContent = 'Görevi başlat';
+    log('Kaydırıcılarla gücü paylaştır ve başlat. Hedef: 30 günü tamamlamak. Bütçeyi aşarsan bütün sistemler orantılı olarak kısılır; oksijen üretici dört kişi için fazla güçlü, orayı kısmak sana yer açar.');
+    gauges(); draw();
+  }
+  function gauges(){
+    const set = (id, bid, gid, txt, frac, alarm) => {
+      $(id).textContent = txt; $(bid).style.width = Math.max(0, Math.min(100, frac * 100)) + '%';
+      $(gid).className = 'g' + (alarm ? ' alarm' : '');
+    };
+    set('vO2', 'bO2', 'gO2', S.ppO2.toFixed(1).replace('.', ',') + ' kPa', S.ppO2 / 26, S.ppO2 < 17.5 || S.ppO2 > 23.5);
+    set('vCO2', 'bCO2', 'gCO2', S.ppCO2.toFixed(2).replace('.', ',') + ' kPa', S.ppCO2 / 1.5, S.ppCO2 > 0.7);
+    set('vH2O', 'bH2O', 'gH2O', Math.round(S.water) + ' kg', S.water / TANK, S.water < 80);
+    set('vVeg', 'bVeg', 'gVeg', Math.round(S.veg) + '%' + (S.harvest ? ' · ' + S.harvest + ' hasat' : ''), S.veg / 100, false);
+    set('vLab', 'bLab', 'gLab', Math.round(S.lab) + '%', S.lab / 100, false);
+  }
+
+  // ---- olaylar (gerçek vakalara dayalı)
+  const EVENTS = [
+    { n: 'Sabatier arızası', d: 'Sabatier ünitesi bozuldu: karbondioksitten oksijen geri kazanımı durdu. 2018\'de gerçekte de oldu.', days: 6, apply: () => S.sabatier = false, undo: () => S.sabatier = true },
+    { n: 'CDRA yatak rejenerasyonu', d: 'Temizleyicinin yatağı rejenerasyona girdi: verimi bir süre yarıya düşüyor.', days: 3, mul: { cdra: .5 } },
+    { n: 'Filtre tıkandı', d: 'Su işleme ünitesinin filtresi değişim zamanı geldi: geri kazanım verimi düştü.', days: 4, mul: { wpa: .45 } },
+    { n: 'Kargo aracı yanaştı', d: 'Kargo aracı geldi: 120 kg su yüklendi.', days: 0, apply: () => S.water = Math.min(TANK, S.water + 120) },
+    { n: 'Panel açısı bozuldu', d: 'Güneş panellerinden biri hizadan çıktı: dağıtılabilir bütçe geçici olarak 3,4 kW.', days: 5, budget: 3.4 }
+  ];
+  // bütçe aşılırsa gerçek istasyonlardaki gibi yük atılır: öncelik sırasıyla beslenir
+  const PRIORITY = ['oga', 'cdra', 'wpa', 'veg', 'lab'];
+  function allocate(){
+    const mul = { oga: 1, cdra: 1, wpa: 1, veg: 1, lab: 1 };
+    events.forEach(e => { if (e.mul) Object.entries(e.mul).forEach(([k, v]) => mul[k] *= v); });
+    const out = {}, shed = [];
+    let left = budget;
+    PRIORITY.forEach(k => {
+      const want = P[k];
+      const got = Math.min(want, Math.max(0, left));
+      left -= got;
+      out[k] = got * mul[k];
+      if (want > 0.02 && got < want - 0.02) shed.push(k);
+    });
+    out.shed = shed;
+    return out;
+  }
+  function fire(){
+    const e = EVENTS[Math.floor(Math.random() * EVENTS.length)];
+    const inst = { ...e, left: e.days };
+    if (e.apply) e.apply();
+    if (e.budget) budget = e.budget;
+    if (e.days > 0) events.push(inst);
+    log(`<b>${e.n}.</b> ${e.d}`, e.days > 0);
+  }
+
+  // ---- bir günü işle
+  function stepDay(){
+    const A2 = allocate();
+    const pOga = A2.oga, pCdra = A2.cdra, pWpa = A2.wpa, pVeg = A2.veg, pLab = A2.lab;
+    if (A2.shed.length && S.day % 4 === 0){
+      const names = { oga: 'oksijen üretici', cdra: 'CO₂ temizleyici', wpa: 'su geri kazanım', veg: 'sera', lab: 'deney' };
+      log('<b>Yük atıldı.</b> Bütçe yetmediği için öncelik sırasının sonundaki sistemler kısıldı ya da kapandı: ' +
+        A2.shed.map(k => names[k]).join(', ') + '. Gerçek istasyonlarda da güç yetmediğinde sistemler sırayla düşürülür.', true);
+    }
+
+    // oksijen üretimi: güce orantılı, suya bağlı
+    let o2made = OGA_FULL * Math.min(1, pOga / OGA_KW);
+    const waterNeeded = o2made * H2O_PER_O2;
+    if (S.water < waterNeeded) { o2made *= Math.max(0, S.water / waterNeeded); }
+    S.water -= o2made * H2O_PER_O2;
+
+    // mürettebat
+    const o2used = CREW * O2_PER, co2made = CREW * CO2_PER;
+    // CO2 temizliği
+    const co2removed = Math.min(co2made + (S.ppCO2 - .3) / KPA_PER_KG_CO2, 4.4 * Math.min(1, pCdra / CDRA_KW));
+    // Sabatier: hidrojen elektrolizden gelir, bu yüzden geri kazanım OGA'ya bağlıdır
+    // CO2 + 4H2 -> CH4 + 2H2O : 1 kg CO2 icin ~0,18 kg H2 gerekir
+    let o2recovered = 0;
+    if (S.sabatier && co2removed > 0){
+      const h2 = o2made * 0.125;                       // elektroliz yan ürünü
+      const co2proc = Math.min(co2removed, h2 / 0.18); // hidrojen ne kadarına yeterse
+      o2recovered = co2proc * 0.5 * (32 / 44);
+      S.water += o2recovered * 0.9;
+    }
+
+    S.ppO2 += (o2made + o2recovered - o2used) * KPA_PER_KG_O2;
+    S.ppCO2 += (co2made - Math.max(0, co2removed)) * KPA_PER_KG_CO2;
+    S.ppO2 = Math.max(0, Math.min(26, S.ppO2));
+    S.ppCO2 = Math.max(0.03, S.ppCO2);
+
+    // su: kişisel kullanımın geri kazanılmayan kısmı kaybolur
+    const recov = RECOVERY * Math.min(1, pWpa / WPA_KW);
+    S.water -= CREW * H2O_PER * (1 - recov);
+
+    // sera
+    if (pVeg > 0.05 && S.water > 20){
+      S.veg += (100 / VEG_DAYS) * Math.min(1, pVeg / VEG_KW);
+      S.water -= 0.4;
+      if (S.veg >= 100){ S.veg = 0; S.harvest++; log('<b>Hasat.</b> Marul 33 günlük döngüsünü tamamladı. 2015\'te uzayda yenen ilk ürün tam olarak buydu: Outredgeous kırmızı romaine.'); }
+    }
+    // deney
+    S.lab = Math.min(100, S.lab + 3.4 * Math.min(1, pLab / LAB_KW));
+
+    S.water = Math.max(0, Math.min(TANK, S.water));
+    S.day++;
+
+    // olay süreleri
+    events.forEach(e => { e.left--; if (e.left <= 0 && e.undo) e.undo(); });
+    const before = events.length;
+    events = events.filter(e => e.left > 0);
+    if (events.length < before) { budget = BUDGET; }
+
+    if (S.day > 2 && Math.random() < .14) fire();
+
+    // bitiş koşulları
+    if (S.ppO2 > 25){ end('Oksijen kısmi basıncı 25 kilopaskalı aştı.', 'Fazla oksijen de tehlikelidir: zenginleşmiş atmosferde her şey çok daha kolay ve hızlı yanar. Apollo 1 kapsülündeki yangın bu yüzden saniyeler içinde yayıldı. Üretici dört kişilik mürettebat için fazla güçlüydü; kısmak gerekiyordu.'); return; }
+    if (S.ppO2 < 16){ end('Oksijen kısmi basıncı 16 kilopaskalın altına indi.', 'Bu seviyede bilinç bulanıklığı başlar. Oksijen üreticiye yeterli güç ve yeterli su gerekiyordu: oksijen sudan geliyor.'); return; }
+    if (S.ppCO2 > 1.5){ end('Karbondioksit 1,5 kilopaskalı aştı.', 'Bu seviye baş ağrısı, bulanık görme ve karar verme bozukluğu yapar. Temizleyiciyi kısmak oksijeni kesmekten daha sinsi, aynı derecede ciddi.'); return; }
+    if (S.water <= 0){ end('Su deposu boşaldı.', 'Su yalnızca içmek için değil: oksijen de sudan üretiliyor. Geri kazanım ünitesi kısılınca kayıp her gün birikti.'); return; }
+    if (S.day >= 30){ end(null, null, true); return; }
+  }
+  function end(title, why, win){
+    running = false; $('go').textContent = 'Yeniden dene';
+    if (S.bestDay === null || S.day > S.bestDay) S.bestDay = S.day;
+    if (win){
+      log(`<b>30 gün tamamlandı.</b> ${S.harvest} marul hasadı, deney %${Math.round(S.lab)} tamam, depoda ${Math.round(S.water)} kg su kaldı. ` +
+        (S.harvest >= 1 && S.lab > 80 ? 'Hem hayatta kaldın hem görev hedeflerini tutturdun: gerçek bir ECLSS operatörü dengesi.' : 'Hayatta kaldın. Deneye ve seraya daha çok güç ayırıp tekrar dene; dengeyi bulmak asıl iş.'));
+    } else {
+      log(`<b>${S.day}. günde görev bitti: ${title}</b> ${why}`, true);
+    }
+  }
+
+  // ---- çizim
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 800; H = r.height || 460; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  const N = () => ({
+    pwr:  { x: W * .5,  y: H * .10, w: 150, h: 40, n: 'Güneş panelleri', c: css('--pwr') },
+    oga:  { x: W * .18, y: H * .34, w: 128, h: 52, n: 'Oksijen üretici', c: css('--o2') },
+    cdra: { x: W * .82, y: H * .34, w: 128, h: 52, n: 'CO₂ temizleyici', c: css('--co2') },
+    crew: { x: W * .5,  y: H * .46, w: 120, h: 48, n: '4 astronot', c: '#D8DEEA' },
+    wpa:  { x: W * .18, y: H * .74, w: 128, h: 52, n: 'Su geri kazanım', c: css('--h2o') },
+    sab:  { x: W * .5,  y: H * .80, w: 118, h: 44, n: 'Sabatier', c: '#8FA8C8' },
+    veg:  { x: W * .82, y: H * .74, w: 128, h: 52, n: 'Sera', c: css('--veg') }
+  });
+  function box(b, active, alarm){
+    ctx.fillStyle = alarm ? 'rgba(224,86,106,.16)' : active ? 'rgba(255,255,255,.045)' : 'rgba(255,255,255,.02)';
+    ctx.strokeStyle = alarm ? css('--bad') : active ? b.c : '#242D3E';
+    ctx.lineWidth = alarm ? 2.4 : active ? 2 : 1.2;
+    ctx.beginPath();
+    (ctx.roundRect ? ctx.roundRect(b.x - b.w / 2, b.y - b.h / 2, b.w, b.h, 11) : ctx.rect(b.x - b.w / 2, b.y - b.h / 2, b.w, b.h));
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = active ? b.c : '#5A6476';
+    ctx.font = '700 12.5px "Inter Tight", system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(b.n, b.x, b.y - 2);
+    ctx.textAlign = 'left';
+  }
+  function pipe(a, b, col, rate, label, bend){
+    const mx = (a.x + b.x) / 2 + (bend || 0), my = (a.y + b.y) / 2;
+    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mx, my, b.x, b.y); ctx.stroke();
+    if (rate > .02){
+      ctx.strokeStyle = col; ctx.globalAlpha = .28; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mx, my, b.x, b.y); ctx.stroke(); ctx.globalAlpha = 1;
+      const n = 4;
+      for (let i = 0; i < n; i++){
+        const u = ((t * rate * .45) + i / n) % 1;
+        const x = (1 - u) * (1 - u) * a.x + 2 * (1 - u) * u * mx + u * u * b.x;
+        const y = (1 - u) * (1 - u) * a.y + 2 * (1 - u) * u * my + u * u * b.y;
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 3.4, 0, 7); ctx.fill();
+      }
+    }
+    if (label){
+      ctx.fillStyle = rate > .02 ? col : '#445063';
+      ctx.font = '600 10.5px "Inter Tight", system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(label, mx, my - 6); ctx.textAlign = 'left';
+    }
+  }
+  function powerLine(from, to, kw){
+    if (kw < .03) return;
+    ctx.strokeStyle = 'rgba(255,180,84,.18)'; ctx.lineWidth = 1.4; ctx.setLineDash([3, 5]);
+    ctx.beginPath(); ctx.moveTo(from.x, from.y + from.h / 2); ctx.lineTo(to.x, to.y - to.h / 2); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  function draw(){
+    ctx.fillStyle = '#04060C'; ctx.fillRect(0, 0, W, H);
+    // yıldızlar
+    let sd = 11; const rr = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    ctx.fillStyle = 'rgba(255,255,255,.35)';
+    for (let i = 0; i < 70; i++) ctx.fillRect(rr() * W, rr() * H, 1.3, 1.3);
+    const n = N();
+    const sum = SYS.reduce((a, s) => a + P[s.k], 0);
+    const on = allocate();
+
+    // güç hatları
+    ['oga','cdra','wpa','veg'].forEach(k => powerLine(n.pwr, n[k === 'veg' ? 'veg' : k], on[k]));
+    powerLine(n.pwr, n.crew, 1);
+
+    // madde akışları
+    pipe(n.crew, n.cdra, css('--co2'), 1, 'CO₂');                                   // nefes
+    pipe(n.cdra, n.sab, css('--co2'), S.sabatier ? on.cdra : 0, 'CO₂', 40);          // temizleyici → sabatier
+    pipe(n.oga, n.sab, '#8FA8C8', on.oga, 'H₂', -40);                                // elektroliz hidrojeni
+    pipe(n.sab, n.wpa, css('--h2o'), S.sabatier ? on.cdra : 0, 'su');                // sabatier suyu
+    pipe(n.crew, n.wpa, css('--h2o'), 1, 'atık su', -20);                            // ter, nem, idrar
+    pipe(n.wpa, n.oga, css('--h2o'), on.oga, 'temiz su');                            // su → elektroliz
+    pipe(n.oga, n.crew, css('--o2'), on.oga, 'O₂');                                  // oksijen
+    pipe(n.wpa, n.veg, css('--h2o'), on.veg, 'su', 0);                               // seraya su
+
+    // kutular
+    box(n.pwr, true);
+    box(n.oga, on.oga > .1, S.ppO2 < 17.5 || S.ppO2 > 23.5);
+    box(n.cdra, on.cdra > .05, S.ppCO2 > 0.7);
+    box(n.crew, true);
+    box(n.wpa, on.wpa > .02, S.water < 80);
+    box(n.sab, S.sabatier, !S.sabatier);
+    box(n.veg, on.veg > .02);
+
+    // detaylar
+    // panel kanatları
+    ctx.strokeStyle = 'rgba(255,180,84,.55)'; ctx.lineWidth = 2;
+    [-1, 1].forEach(s2 => {
+      const x0 = n.pwr.x + s2 * (n.pwr.w / 2), x1 = x0 + s2 * 52;
+      ctx.beginPath(); ctx.moveTo(x0, n.pwr.y); ctx.lineTo(x1, n.pwr.y); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,180,84,.14)'; ctx.fillRect(Math.min(x0, x1), n.pwr.y - 15, 52, 30);
+      ctx.strokeStyle = 'rgba(255,180,84,.4)'; ctx.strokeRect(Math.min(x0, x1), n.pwr.y - 15, 52, 30);
+      for (let i = 1; i < 4; i++){ ctx.beginPath(); ctx.moveTo(Math.min(x0, x1) + i * 13, n.pwr.y - 15); ctx.lineTo(Math.min(x0, x1) + i * 13, n.pwr.y + 15); ctx.stroke(); }
+      ctx.strokeStyle = 'rgba(255,180,84,.55)';
+    });
+    ctx.fillStyle = css('--pwr'); ctx.font = '700 11px "Chakra Petch", monospace'; ctx.textAlign = 'center';
+    ctx.fillText(budget.toFixed(1).replace('.', ',') + ' kW bütçe', n.pwr.x, n.pwr.y + 15);
+    // astronotlar
+    for (let i = 0; i < CREW; i++){
+      const x = n.crew.x - 33 + i * 22, y = n.crew.y + 13 + Math.sin(t * 1.4 + i) * 2;
+      ctx.fillStyle = '#D8DEEA'; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
+      ctx.fillStyle = '#0D1420'; ctx.beginPath(); ctx.arc(x + 1, y - 1, 2.6, 0, 7); ctx.fill();
+    }
+    // sera fideleri
+    const gx = n.veg.x, gy = n.veg.y + 16, g = S.veg / 100;
+    for (let i = 0; i < 4; i++){
+      const px = gx - 24 + i * 16, h2 = 3 + g * 16;
+      ctx.strokeStyle = css('--veg'); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(px, gy); ctx.lineTo(px, gy - h2); ctx.stroke();
+      const leaves = Math.floor(g * 3) + 1;
+      for (let l = 0; l < leaves; l++){
+        const ly = gy - (h2 * (l + 1) / (leaves + 1));
+        ctx.fillStyle = css('--veg');
+        ctx.beginPath(); ctx.ellipse(px - 4, ly, 4, 2.1, -.5, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(px + 4, ly, 4, 2.1, .5, 0, 7); ctx.fill();
+      }
+    }
+    // su tankı
+    const tx = n.wpa.x, ty = n.wpa.y + 20;
+    ctx.strokeStyle = '#2A3447'; ctx.lineWidth = 1.5;
+    ctx.strokeRect(tx - 30, ty, 60, 14);
+    ctx.fillStyle = 'rgba(79,159,224,.6)'; ctx.fillRect(tx - 29, ty + 1, 58 * (S.water / TANK), 12);
+    // üst bilgi
+    ctx.fillStyle = css('--ink'); ctx.font = '700 15px "Chakra Petch", monospace'; ctx.textAlign = 'left';
+    ctx.fillText(`${S.day}. gün / 30`, 16, 26);
+    ctx.fillStyle = '#8A95AC'; ctx.font = '600 12px "Inter Tight", system-ui, sans-serif';
+    ctx.fillText(running ? `${speed}× hız` : 'duruyor', 16, 44);
+    if (sum > budget + .001){
+      ctx.fillStyle = css('--bad'); ctx.font = '700 12.5px "Inter Tight", system-ui, sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('bütçe aşıldı: sondaki sistemler kapanıyor', W - 16, 26); ctx.textAlign = 'left';
+    }
+    if (events.length){
+      ctx.fillStyle = css('--bad'); ctx.font = '600 12px "Inter Tight", system-ui, sans-serif'; ctx.textAlign = 'right';
+      events.forEach((e, i) => ctx.fillText(e.n + ' · ' + e.left + ' gün', W - 16, 46 + i * 16));
+      ctx.textAlign = 'left';
+    }
+  }
+
+  let acc = 0;
+  function loop(now){
+    const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+    if (running){
+      acc += dt * speed;
+      const perDay = 2.2;          // 1x hızda bir gün ~2,2 saniye
+      while (acc >= perDay && running){ acc -= perDay; stepDay(); gauges(); }
+    }
+    draw(); requestAnimationFrame(loop);
+  }
+  $('go').addEventListener('click', () => {
+    if (!running){
+      if (S.day >= 30 || !S.alive || S.day > 0 && $('go').textContent === 'Yeniden dene') reset();
+      running = true; $('go').textContent = 'Duraklat';
+      log('<b>Görev başladı.</b> Göstergeleri izle: oksijen düşerse üreticiye güç ver, karbondioksit yükselirse temizleyiciye. İkisine birden yetmezse hangisinin daha acil olduğuna karar vermen gerekecek.');
+    } else { running = false; $('go').textContent = 'Devam et'; }
+  });
+  $('reset').addEventListener('click', reset);
+  window.addEventListener('resize', () => { size(); draw(); });
+  [...$('speeds').children][0].setAttribute('aria-pressed', 'true');
+  reset(); last = performance.now(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -69,6 +69,43 @@ Vücut, zaman ve acil servis üzerine küçük, bağımsız, etkileşimli web sa
 | Bekleyebilir misin? | `bekleyebilir-misin.html` | Marshmallow denemesi ve sözü tutulan/tutulmayan koşul; 2013 ve 2018 çalışmalarıyla düzeltme. |
 | Sana Özel | `sana-ozel.html` | Barnum etkisi: herkese aynı kişilik analizi, puanlama ve Forer 1948 deneyinin anlatımı. |
 | Değişim Körlüğü | `degisim-korlugu.html` | Yanıp sönme yöntemiyle değişen nesneyi bulma; Rensink 1997 ve kapı deneyi. |
+| Milyon mu, Milyar mı? | `milyon-mu-milyar-mi.html` | Milyon, milyar ve trilyonun zaman karşılığı; sayma süresi hesaplayıcısı. |
+| Gökyüzündeki Geçmiş | `gokyuzundeki-gecmis.html` | Yıldızlara dokunarak ışığın yola çıktığı yıl ve o dönemde Dünya'da olanlar. |
+| Kağıdı Katla | `kagidi-katla.html` | Üstel büyüme: katlama sayısına göre kalınlık ve ulaşılan mesafe karşılaştırmaları. |
+| Beynin Arızaları | `beynin-arizalari.html` | Beş hastada muayene oyunu; hastanın yaşadığının canlandırması, sağlıklı karşılaştırma ve tanı sonrası kopan hattın şeması. |
+| Sekiz Sahte Hasta | `sekiz-sahte-hasta.html` | Rosenhan deneyinin adım adım anlatımı ve 2019'daki güvenilirlik tartışması. |
+| Şeker Hapı | `seker-hapi.html` | Plasebo denemesi simülatörü: veriliş biçimi, görünüm, hekim tavrı ve yan etki uyarısına göre 100 hastada sonuç. |
+| Salgın | `salgin.html` | Etmen tabanlı salgın oyunu: R₀, aşı, maske ve izolasyon ayarlanır, eğri ve hastane kapasitesi izlenir. |
+| Doğduğun Gün Dünya | `dogdugun-gun-dunya.html` | Doğum tarihine göre nüfus, yaşam süresi ve karbondioksitin o gün ve bugün karşılaştırması. |
+| Direnç | `direnc.html` | Antibiyotik direnci oyunu: günlük doz seçimi, mutasyon ve seçilimle dirençli soyun ortaya çıkışı. |
+| Ne Kadar Eminsin? | `ne-kadar-eminsin.html` | Sürüklenen bantla güven aralığı nişan oyunu; dar bant çok puan, ıskalamak ceza. |
+| Anlamlı Çıkana Kadar | `anlamli-cikana-kadar.html` | p-hacking oyunu: etkisiz veride analiz seçerek anlamlı sonuç üretme ve önceden kayıt açıklaması. |
+| Şimdi mi, Sonra mı? | `simdi-mi-sonra-mi.html` | Yakın ve uzak zamanda aynı beklemeyi karşılaştıran seçimler; şimdiki zaman yanlılığı. |
+| Kaç Dakika Dayanırsın? | `kac-dakika-dayanirsin.html` | Dört hayatta kalma senaryosu; kararlara göre kalan süre değişen hızlandırılmış sayaç. |
+| Sen Bir Hayvan Olsan | `sen-bir-hayvan-olsan.html` | Boy ve kiloya göre ölçeklenmiş hayvan yetenekleri: zıplama, taşıma, nabız, nefes tutma. |
+| Yuttuğun Şey | `yuttugun-sey.html` | Pizza, su, bozuk para ve sakızın sindirim kanalındaki yolculuğu, durak süreleriyle. |
+| Kendi Canlını Tasarla | `kendi-canlini-tasarla.html` | 100 enerjilik bütçeyle özellik seçimi ve dört ortamda hayatta kalma testi. |
+| Göktaşı | `goktasi.html` | Türkiye haritası üzerinde çarpma simülatörü: enerji, krater, ateş topu ve basınç halkaları, çarpma sıklığı. |
+| Nöbet | `nobet.html` | Gece vardiyasında sekiz hastayı sıralama oyunu; bekleyen hastaların durumu zamanla değişir. |
+| Fren Mesafesi | `fren-mesafesi.html` | Tek ekran sürüş simülatörü: yedi ayar, fren ya da kaçınma, kuş bakışı mesafe şeridi, koltuk koltuk yolcu sonuçları ve sınırsız sürüş modu. |
+| Sesini Gör | `sesini-gor.html` | Mikrofondan canlı dalga, frekans sütunları ve boyalı iz; frekans, nota, şiddet ve tek nefes rekoru. |
+| Zıpla | `zipla.html` | Sekiz gökcisminde şarj edilerek yapılan zıplama; yükseklik, havada kalma süresi ve rekor. |
+| Uzay İstasyonu | `uzay-istasyonu.html` | Tek mekanikli ağırlıksızlık oyunu: itme-momentum, merkezden kaçık itişte açısal momentum, en az itişle üç hedef. |
+| Deprem | `deprem.html` | Periyoda göre rezonans eğrisi, üç binanın doğal periyodu ve dayanım sınırları, hasar ve yıkılma animasyonu. |
+| Gözünle Oyna | `gozunle-oyna.html` | Sekiz göz durumunun aynı sokak sahnesinde benzetimi; gözlük yalnızca kırma kusurlarını düzeltir. |
+| Siren Geçiyor | `siren-geciyor.html` | Gerçek sesle Doppler etkisi: hız ve frekans seçilir, yaklaşırken ve uzaklaşırken duyulan frekans gösterilir. |
+| Şifreni Kır | `sifreni-kir.html` | Parola gücü ve kırılma süresi hesabı; sözlük, yıl ve klavye sırası uyarıları, canlı deneme animasyonu. |
+| Evrenin Sesi | `evrenin-sesi.html` | Kara delik birleşmesi, Güneş titreşimi, koro dalgaları, Mars rüzgârı ve daha fazlasının sentezlenmiş sesleri. |
+| Hayalet Trafik | `hayalet-trafik.html` | Çembersel yolda takip modeli; tek fren darbesinden doğan tıkanıklık dalgası ve zaman-konum çizelgesi. |
+| Kuyruk | `kuyruk.html` | Ayrı sıralar ile tek ortak sıranın aynı müşteri akışıyla karşılaştırılması; ortalama, en uzun bekleme ve pişmanlık sayacı. |
+| Yağmurda Koşmak | `yagmurda-kosmak.html` | Hız, mesafe, yağış ve rüzgâra göre üstten ve önden ıslanma hesabı, ıslanma-hız eğrisi. |
+| Sigara | `sigara.html` | Organ organ etkiler, yıl ve günlük adede göre şiddet, bırakma sonrası 20 dakikadan 15 yıla iyileşme takvimi. |
+| Neden Hastalanıyoruz? | `neden-hastalaniyoruz.html` | Nezle, grip, ishal ve boğaz ağrısında bulaşmadan iyileşmeye adım adım anlatım; kuluçka, bulaştırıcılık ve kırmızı bayraklar. |
+| Neden Esniyoruz? | `neden-esniyoruz.html` | Bulaşıcı esneme deneyi (dayanma süresi ölçümü) ve kuramların kanıt düzeyiyle karşılaştırılması. |
+| İçindeki Gereksizler | `icindeki-gereksizler.html` | Körelmiş yapılar haritası; bilek tendonu, kulak kasları, Darwin çıkıntısı için kendi üzerinde test. |
+| Hıçkırık | `hickirik.html` | Diyafram animasyonu, sinir yolu şeması, Charles Osborne vakası ve çarelerin kanıt değerlendirmesi. |
+| Rüyada Beden | `ruyada-beden.html` | Gece boyunca uyku evreleri, nabız, kas tonusu ve rüya olasılığı; uyku felci ve hipnik sıçrama. |
+| İstasyonda Hayat | `istasyonda-hayat.html` | Gerçek ECLSS değerleriyle güç dağıtım oyunu: elektroliz, Sabatier, su geri kazanımı, sera; yük atma ve 30 günlük görev. |
 | On Saniye | `on-saniye.html` | Bilgisayarla üretilmiş 12 derivasyonlu EKG'lerle on saniyede "STEMI var mı?" oyunu. |
 
 ## Kategoriler

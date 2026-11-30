@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ne Kadar Eminsin?</title>
+<meta name="description" content="Bandı gerdir, kilitle, gerçek cevap saplansın. Dar bant çok puan, ıskalamak ağır ceza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F1EE;--ink:#15171A;--muted:#5C6066;--card:#FFFFFF;--line:#D9D9D3;--ok:#2E7D5B;--no:#B4452E;--acc:#2F6FD8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0F11;--ink:#EAECEF;--muted:#9A9DA4;--card:#171A1D;--line:#272B30;--ok:#5FC79B;--no:#EE7A5F;--acc:#7FB0FF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E0F11;--ink:#EAECEF;--muted:#9A9DA4;--card:#171A1D;--line:#272B30;--ok:#5FC79B;--no:#EE7A5F;--acc:#7FB0FF;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-weight:700;font-size:clamp(34px,7vw,74px);line-height:.95;letter-spacing:-.04em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);line-height:1.4;max-width:34em;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:1.2em 0 6px}
+.top .n{color:var(--muted);font-weight:600;font-size:15px}
+.top .sc{font-family:"Space Mono",monospace;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.q h2{margin:0 0 .2em;font-size:clamp(20px,2.9vw,27px);line-height:1.2}
+.q .unit{margin:0 0 6px;color:var(--muted);font-size:14.5px}
+.board{touch-action:none}
+.board canvas{display:block;width:100%;height:190px;cursor:grab}
+.board canvas:active{cursor:grabbing}
+.vals{display:flex;justify-content:space-between;font-family:"Space Mono",monospace;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;margin:2px 0 10px}
+.vals span{color:var(--muted);font-weight:400;font-size:13px;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:17px;padding:12px 20px;min-height:52px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer;flex:1}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink);flex:0 0 auto}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.fb{margin:12px 0 0}
+.fb[hidden]{display:none}
+.fb .hit{font-weight:700;font-size:19px;margin:0 0 .2em}
+.fb .hit.y{color:var(--ok)} .fb .hit.n{color:var(--no)}
+.fb p{margin:0 0 .8em}
+.dots{display:flex;gap:6px;margin:12px 0 1.6em;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.y{background:var(--ok)} .dots i.n{background:var(--no)}
+.end[hidden]{display:none}
+.end{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:0 0 1.6em}
+.end h2{margin:0 0 .2em;font-size:clamp(24px,4vw,36px);line-height:1.1;letter-spacing:-.02em}
+.end .big{font-family:"Space Mono",monospace;font-weight:700;font-size:clamp(40px,8vw,72px);line-height:1;margin:.1em 0 .3em}
+.facts h2{font-size:clamp(23px,3vw,30px);margin:1.4em 0 .4em;letter-spacing:-.02em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}.board canvas{height:170px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ne Kadar Eminsin?</h1>
+    <p class="lede">Cevabı bilmene gerek yok. Bandı sürükleyerek bir aralık ger, sonra kilitle: gerçek cevap ekrana saplanacak. Bant ne kadar darsa o kadar çok puan, ama ıskalarsan ağır kaybedersin.</p>
+  </header>
+  <main>
+    <div class="top"><span class="n" id="n"></span><span class="sc" id="sc">0 puan</span></div>
+    <section class="q">
+      <h2 id="title"></h2>
+      <p class="unit" id="unit"></p>
+      <div class="board"><canvas id="cv" role="img" aria-label="Sayı doğrusu ve sürüklenebilir tahmin bandı"></canvas></div>
+      <div class="vals"><b id="lo">—<span>en az</span></b><b id="hi" style="text-align:right">—<span>en çok</span></b></div>
+      <div class="row">
+        <button class="btn" id="lock" type="button">Kilitle</button>
+        <button class="btn sec" id="wide" type="button">Bandı genişlet</button>
+        <button class="btn sec" id="narrow" type="button">Daralt</button>
+      </div>
+      <div class="fb" id="fb" hidden>
+        <p class="hit" id="hit"></p>
+        <p id="note"></p>
+        <button class="btn" id="next" type="button" style="flex:0 0 auto">Sonraki</button>
+      </div>
+    </section>
+    <div class="dots" id="dots"></div>
+
+    <section class="end" id="end" hidden>
+      <h2>Sonuç</h2>
+      <p class="big" id="final"></p>
+      <p id="verdict"></p>
+      <button class="btn sec" id="again" type="button">Yeniden oyna</button>
+    </section>
+
+    <section class="facts">
+      <h2>Puanlama neden böyle?</h2>
+      <p>Dar bant çok puan getiriyor, ama ıskalamak ağır ceza. Bu, gerçek hayattaki tahminlerin karşılığı: kendine güvenip dar bir tahmin verirsen ve tutturursan kazanırsın, ıskalarsan pahalıya patlar. Dürüst oyun, ne kadar bilmediğini doğru ölçmektir.</p>
+      <h2>İnsanlar neden dar tutuyor?</h2>
+      <p>Bu test on soruyla yapıldığında insanların çoğu, %90 emin olduğunu söylediği aralıkların ancak yarısında haklı çıkıyor. Oysa aralığı istediğin kadar geniş tutabilirsin; asıl engel cahil görünme korkusu. Aşırı güvenin kaynağı bilgi değil, görünüş kaygısı.</p>
+      <h2>Uzmanlık korumuyor</h2>
+      <p>Aynı test hekimlerle, mühendislerle, yöneticilerle ve finansçılarla yapıldığında sonuç değişmiyor; kendi alanlarındaki sorularda bazen daha da kötü çıkıyorlar. Deneyim bir şeyi bilme olasılığını artırıyor, ama ne kadar bilmediğini tahmin etme becerisini artırmıyor. Proje süreleri, bütçeler ve tedavi yanıtları hep bu dar aralıklarla tahmin ediliyor.</p>
+    </section>
+    <p class="fine">Değerler genel kabul gören güncel kaynaklardan alınmış ve yuvarlanmıştır. Sayı doğrusu, büyük aralıkları gösterebilmek için logaritmik ölçektedir. Tek kişilik bir denemedir. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  const Q = [
+    { q: 'Nil Nehri kaç kilometre uzunluğunda?', v: 6650, u: 'kilometre', min: 100, max: 100000, note: 'Nil yaklaşık 6.650 km.' },
+    { q: 'Dünya ile Ay arası kaç kilometre?', v: 384400, u: 'kilometre', min: 1000, max: 50000000, note: 'Ortalama 384.400 km. Ay her yıl 3,8 cm uzaklaşıyor.' },
+    { q: 'Yetişkin iskeletinde kaç kemik var?', v: 206, u: 'kemik', min: 20, max: 2000, note: 'Yetişkinde 206; bebeklikte yaklaşık 270 kemikle doğulur.' },
+    { q: 'Okyanusun en derin noktası kaç metre?', v: 10935, u: 'metre', min: 100, max: 200000, note: 'Challenger Derinliği yaklaşık 10.935 metre.' },
+    { q: 'Güneş\'in yüzey sıcaklığı kaç °C?', v: 5500, u: 'santigrat derece', min: 100, max: 1000000, note: 'Yaklaşık 5.500 °C; çekirdeği 15 milyon °C.' },
+    { q: 'Bugün dünyada kaç insan yaşıyor?', v: 8200000000, u: 'kişi', min: 100000000, max: 500000000000, note: 'Yaklaşık 8,2 milyar.' },
+    { q: 'Bir insan kalbi günde kaç kez atar?', v: 100000, u: 'atış', min: 1000, max: 10000000, note: 'Dakikada 70 atıştan günde yaklaşık 100.000 eder.' },
+    { q: 'Işık saniyede kaç kilometre yol alır?', v: 299792, u: 'kilometre', min: 100, max: 100000000, note: 'Boşlukta saniyede 299.792 km.' },
+    { q: 'Bir mavi balina en fazla kaç ton gelir?', v: 150, u: 'ton', min: 1, max: 10000, note: 'Yaklaşık 150 ton; bilinen en ağır hayvan.' },
+    { q: 'İstanbul\'un nüfusu kaç kişi?', v: 15700000, u: 'kişi', min: 100000, max: 500000000, note: 'Yaklaşık 15,7 milyon.' }
+  ];
+  let i = 0, score = 0, res = [], lo = 0, hi = 0, locked = false, drag = null, W = 600, H = 190;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 190; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); }
+  const PAD = 26;
+  const toX = v => { const q = Q[i]; return PAD + (Math.log10(v) - Math.log10(q.min)) / (Math.log10(q.max) - Math.log10(q.min)) * (W - PAD * 2); };
+  const toV = x => { const q = Q[i]; const f = (x - PAD) / (W - PAD * 2); return Math.pow(10, Math.log10(q.min) + f * (Math.log10(q.max) - Math.log10(q.min))); };
+  const nf = x => Math.round(x).toLocaleString('tr-TR');
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    const y = H * .52, q = Q[i];
+    ctx.strokeStyle = css('--line'); ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(PAD, y); ctx.lineTo(W - PAD, y); ctx.stroke();
+    // ölçek etiketleri
+    ctx.fillStyle = css('--muted'); ctx.font = '600 11.5px "Space Mono", monospace'; ctx.textAlign = 'center';
+    for (let e = Math.ceil(Math.log10(q.min)); e <= Math.log10(q.max); e++){
+      const v = Math.pow(10, e), x = toX(v);
+      if (x < PAD - 2 || x > W - PAD + 2) continue;
+      ctx.fillStyle = css('--line'); ctx.fillRect(x - 1, y - 8, 2, 16);
+      ctx.fillStyle = css('--muted');
+      const lab = v >= 1e9 ? (v / 1e9) + ' mr' : v >= 1e6 ? (v / 1e6) + ' mn' : v >= 1000 ? (v / 1000) + ' b' : String(v);
+      ctx.fillText(lab, x, y + 26);
+    }
+    // bant
+    const x1 = toX(lo), x2 = toX(hi);
+    ctx.fillStyle = locked ? 'rgba(120,120,130,.25)' : 'rgba(47,111,216,.25)';
+    ctx.fillRect(x1, y - 22, x2 - x1, 44);
+    ctx.strokeStyle = locked ? css('--muted') : css('--acc'); ctx.lineWidth = 3;
+    ctx.strokeRect(x1, y - 22, x2 - x1, 44);
+    [x1, x2].forEach(x => { ctx.fillStyle = locked ? css('--muted') : css('--acc');
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - 6, y - 28, 12, 56, 6) : ctx.rect(x - 6, y - 28, 12, 56); ctx.fill(); });
+    if (locked){
+      const tx = toX(Q[i].v), hit = Q[i].v >= lo && Q[i].v <= hi;
+      ctx.strokeStyle = hit ? css('--ok') : css('--no'); ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(tx, y - 44); ctx.lineTo(tx, y + 8); ctx.stroke();
+      ctx.fillStyle = hit ? css('--ok') : css('--no');
+      ctx.beginPath(); ctx.arc(tx, y + 8, 7, 0, 7); ctx.fill();
+      ctx.font = '700 12.5px "Space Mono", monospace'; ctx.fillText(nf(Q[i].v), tx, y - 52);
+    }
+    ctx.textAlign = 'left';
+    $('lo').innerHTML = nf(lo) + '<span>en az</span>';
+    $('hi').innerHTML = nf(hi) + '<span>en çok</span>';
+  }
+  function pos(e){ const r = cv.getBoundingClientRect(); return (e.touches ? e.touches[0].clientX : e.clientX) - r.left; }
+  cv.addEventListener('pointerdown', e => {
+    if (locked) return;
+    const x = pos(e), d1 = Math.abs(x - toX(lo)), d2 = Math.abs(x - toX(hi));
+    drag = d1 < d2 ? 'lo' : 'hi';
+    if (Math.min(d1, d2) > 40) drag = x < (toX(lo) + toX(hi)) / 2 ? 'lo' : 'hi';
+    cv.setPointerCapture(e.pointerId); move(e);
+  });
+  cv.addEventListener('pointermove', e => { if (drag) move(e); });
+  cv.addEventListener('pointerup', () => drag = null);
+  function move(e){
+    const v = toV(Math.max(PAD, Math.min(W - PAD, pos(e))));
+    if (drag === 'lo') lo = Math.min(v, hi / 1.05); else hi = Math.max(v, lo * 1.05);
+    draw();
+  }
+  $('wide').addEventListener('click', () => { if (locked) return; const c = Math.sqrt(lo * hi); lo = Math.max(Q[i].min, lo / 1.6); hi = Math.min(Q[i].max, hi * 1.6); draw(); });
+  $('narrow').addEventListener('click', () => { if (locked) return; const c = Math.sqrt(lo * hi); lo = Math.min(c / 1.05, lo * 1.4); hi = Math.max(c * 1.05, hi / 1.4); draw(); });
+  function dots(){ const b = $('dots'); b.textContent = '';
+    Q.forEach((_, k) => { const d = document.createElement('i'); if (res[k] !== undefined) d.className = res[k] ? 'y' : 'n'; b.appendChild(d); }); }
+  function show(){
+    const q = Q[i]; locked = false;
+    $('n').textContent = `${i + 1} / ${Q.length}`;
+    $('title').textContent = q.q; $('unit').textContent = 'Birim: ' + q.u;
+    lo = Math.pow(10, Math.log10(q.min) + (Math.log10(q.max) - Math.log10(q.min)) * .3);
+    hi = Math.pow(10, Math.log10(q.min) + (Math.log10(q.max) - Math.log10(q.min)) * .7);
+    $('fb').hidden = true; ['lock', 'wide', 'narrow'].forEach(k => $(k).disabled = false);
+    dots(); size(); draw();
+  }
+  $('lock').addEventListener('click', () => {
+    if (locked) return;
+    locked = true; ['lock', 'wide', 'narrow'].forEach(k => $(k).disabled = true);
+    const q = Q[i], hit = q.v >= lo && q.v <= hi;
+    const width = (Math.log10(hi) - Math.log10(lo)) / (Math.log10(q.max) - Math.log10(q.min)); // 0..1
+    const pts = hit ? Math.round(100 * Math.pow(1 - width, 1.5)) : -40;
+    score += pts; res.push(hit);
+    $('hit').textContent = hit ? `Tutturdun. ${pts} puan.` : 'Iskaladın. 40 puan kaybettin.';
+    $('hit').className = 'hit ' + (hit ? 'y' : 'n');
+    $('note').textContent = `Gerçek değer ${nf(q.v)} ${q.u}. Senin bandın ${nf(lo)} – ${nf(hi)}. ${q.note}${hit && width > .5 ? ' Bant çok genişti: tutturmak kolaydı ama puanı düşük.' : ''}`;
+    $('sc').textContent = score + ' puan';
+    $('next').textContent = i + 1 < Q.length ? 'Sonraki' : 'Sonucu gör';
+    $('fb').hidden = false; dots(); draw();
+  });
+  $('next').addEventListener('click', () => { i++; if (i < Q.length) show(); else end(); });
+  function end(){
+    const hits = res.filter(Boolean).length;
+    $('final').textContent = `${score} puan · ${hits}/10 isabet`;
+    $('verdict').textContent = hits >= 9
+      ? 'Kalibrasyonun çok iyi: emin olduğunu söylediğin yerde gerçekten emin olmuşsun. Bu azınlıkta kalan bir sonuç.'
+      : hits >= 7 ? 'Beklenen 9 isabetti. Fena değil, ama sen de bantları olması gerekenden dar tutmuşsun.'
+      : hits >= 4 ? 'Çoğu insanın sonucu burada. Bantlarının yarısına yakınında yanıldın; oysa istediğin kadar geniş tutabilirdin.'
+      : 'Bantların gerçeğin çok uzağında kaldı. Bir dahaki sefere sınırları rahatsız edici derecede geniş tut; testin asıl öğrettiği şey o rahatsızlık.';
+    $('end').hidden = false; $('end').scrollIntoView({ block: 'nearest' });
+  }
+  $('again').addEventListener('click', () => { i = 0; score = 0; res = []; $('end').hidden = true; $('sc').textContent = '0 puan'; show(); });
+  window.addEventListener('resize', () => { size(); draw(); });
+  show();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sen Bir Hayvan Olsan</title>
+<meta name="description" content="Pire gibi zıplasan çatıları aşardın. Boyunu ve kilonu gir, hayvanların süper güçlerini kendi bedeninde gör.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF6E9;--ink:#221A10;--muted:#6E5F4C;--card:#FFFFFF;--line:#EFDDC4;--acc:#D2691E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110A;--ink:#F6ECDD;--muted:#B5A38B;--card:#20180F;--line:#38291A;--acc:#F0904A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17110A;--ink:#F6ECDD;--muted:#B5A38B;--card:#20180F;--line:#38291A;--acc:#F0904A;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Fredoka",ui-rounded,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding:5vh 0 1vh}
+h1{margin:0;font-weight:700;font-size:clamp(40px,9vw,102px);line-height:.95;letter-spacing:-.03em}
+.lede{margin:.4em 0 0;font-size:clamp(17px,2.2vw,22px);max-width:30em;color:var(--muted)}
+.inputs{display:flex;gap:10px;flex-wrap:wrap;margin:1.2em 0 0}
+.inputs label{display:grid;gap:4px;font-weight:600;font-size:15px;color:var(--muted)}
+.inputs input{font:inherit;font-size:20px;width:7em;padding:10px 12px;min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cards{display:grid;gap:12px;margin:1.6em 0 2em}
+@media (min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.c .em{font-size:34px;line-height:1}
+.c h2{margin:0;font-size:19px}
+.c .big{font-weight:700;font-size:clamp(24px,4.4vw,34px);line-height:1.1;color:var(--acc);margin:.1em 0}
+.c p{margin:.2em 0 0;color:var(--muted);font-size:15.5px}
+.fine{margin:1.5em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:17px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Sen Bir Hayvan Olsan</h1>
+    <p class="lede">Hayvanların süper güçlerini kendi bedenine ölçekleyeceğiz. Boyunu ve kilonu gir.</p>
+    <div class="inputs">
+      <label>Boy (cm)<input type="number" id="h" value="175" min="80" max="230"></label>
+      <label>Kilo (kg)<input type="number" id="w" value="75" min="20" max="250"></label>
+    </div>
+  </header>
+  <main>
+    <section class="cards" id="cards"></section>
+    <p class="fine">Hesaplar, hayvanların bilinen performanslarının vücut ölçüsüne oranlanmasıyla yapılır ve eğlence amaçlıdır. Gerçekte fizik buna izin vermez: kas gücü kesit alanıyla, ağırlık ise hacimle artar. Bu yüzden bir pire kendi boyunun yüz katı zıplayabilirken, aynı oranı insan boyunda gerçekleştirmek mümkün değildir. Sayılar yaklaşık değerlerdir.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const nf = (x, d = 0) => x.toLocaleString('tr-TR', { maximumFractionDigits: d });
+  function render(){
+    const h = Math.max(80, Math.min(230, +$('h').value || 175)) / 100;   // metre
+    const w = Math.max(20, Math.min(250, +$('w').value || 75));           // kg
+    const C = [
+      ['🦟', 'Pire gibi zıplasan', `${nf(h * 100)} metre`, `Pire kendi boyunun yaklaşık 100 katı zıplar. Senin boyunla bu, ${nf(h * 100 / 3, 0)} katlı bir binanın üstüne çıkmak demek.`],
+      ['🐜', 'Karınca gibi taşısan', `${nf(w * 50)} kilo`, `Karıncalar kendi ağırlıklarının onlarca katını taşıyabilir. Sen de bir otomobili sırtlayabilirdin.`],
+      ['🐘', 'Fil kalbiyle', '30 atış', `Nabzın dakikada 30'a inerdi. Şu anki nabzınla kıyasla: kalbin günde yaklaşık ${nf(70 * 1440 - 30 * 1440)} atış daha az yorulurdu.`],
+      ['🐋', 'Balina gibi nefes tutsan', '90 dakika', `İspermeçet balinaları tek nefesle 90 dakikaya yakın dalabiliyor. Eğitimli bir insanın rekoru dakikalarla ölçülür.`],
+      ['🐆', 'Çita hızıyla', `${nf(h / 1.2 * 120, 0)} km/sa`, `Çita vücut boyunun saniyede yaklaşık 20 katı hızla koşar. Aynı oranı sende uygularsak bu hıza çıkardın.`],
+      ['🦅', 'Kartal gözüyle', `${nf(4, 0)} kat keskin`, `Kartal, senin 100 metreden gördüğün ayrıntıyı yaklaşık 400 metreden seçer. Gazetedeki puntoları bir futbol sahasının öbür ucundan okurdun.`],
+      ['🐕', 'Köpek burnuyla', 'On binlerce kat', `Koku alma hücrelerinin sayısı seninkinin çok üstünde. Bir bardak suya damlatılmış bir damla kokuyu, olimpik havuz büyüklüğünde bir suda fark ederdin.`],
+      ['🐦', 'Sinekkuşu metabolizmasıyla', `${nf(w * 2000)} kcal`, `Sinekkuşunun kilo başına enerji tüketimi öyle yüksek ki, senin bedeninde günde bu kadar enerjiye ihtiyaç duyardın. Neredeyse hiç durmadan yemek zorunda kalırdın.`],
+      ['🦒', 'Zürafa tansiyonuyla', 'İki katı', `Zürafanın kalbi, kanı üç metre yukarıdaki beynine pompalamak için insandan yaklaşık iki kat yüksek basınç üretir.`],
+      ['🐻', 'Ayı gibi kış uykusunda', `${nf(w * 0.25, 0)} kilo`, `Ayılar kış uykusunda aylarca yemeden, içmeden ve neredeyse hiç hareketsiz kalır; bu sürede vücut ağırlıklarının önemli bir kısmını kaybeder. Sende bu kadar ederdi.`]
+    ];
+    const box = $('cards'); box.textContent = '';
+    C.forEach(([em, title, big, note]) => {
+      const d = document.createElement('div'); d.className = 'c';
+      d.innerHTML = '<span class="em"></span><div><h2></h2><p class="big"></p><p></p></div>';
+      d.querySelector('.em').textContent = em;
+      d.querySelector('h2').textContent = title;
+      d.querySelector('.big').textContent = big;
+      d.querySelector('div p:last-child').textContent = note;
+      box.appendChild(d);
+    });
+  }
+  ['h', 'w'].forEach(id => $(id).addEventListener('input', render));
+  render();
+})();
+</script>
+</body>
+</html>

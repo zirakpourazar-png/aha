@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nöbet</title>
+<meta name="description" content="Bir gece acil servis. Sekiz hasta, tek sensin. Kimi önce göreceğine sen karar ver.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1115;--ink:#E9ECEF;--muted:#929AA4;--card:#171A20;--line:#262B33;--red:#E0392E;--yellow:#D9A227;--green:#3F9D5B;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-stretch:70%;font-weight:900;font-size:clamp(40px,9vw,96px);line-height:.9}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:34em;color:var(--muted)}
+.hud{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin:1em 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hud .clock{font-family:"Space Mono",monospace;font-weight:700;font-size:clamp(22px,4.5vw,32px);font-variant-numeric:tabular-nums}
+.hud .st{color:var(--muted);font-size:15px}
+.hud .st b{color:var(--ink)}
+.list{display:grid;gap:10px;margin:0 0 14px}
+.pt{background:var(--card);border:1px solid var(--line);border-left-width:5px;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.pt:hover:not([disabled]){border-color:var(--muted)}
+.pt[disabled]{opacity:.45;cursor:default}
+.pt b{display:block;font-size:17px}
+.pt small{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+.pt .wait{font-family:"Space Mono",monospace;font-weight:700;font-size:15px;color:var(--muted);white-space:nowrap}
+.pt.r{border-left-color:var(--red)} .pt.y{border-left-color:var(--yellow)} .pt.g{border-left-color:var(--green)}
+.pt.done{border-left-color:var(--line)}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.btn{font:inherit;font-weight:800;font-size:17px;padding:13px 22px;min-height:54px;border-radius:999px;border:0;background:var(--yellow);color:#201600;cursor:pointer}
+.btn.sec{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px;min-height:4em}
+.msg p{margin:0 0 6px}
+.msg p:last-child{margin:0}
+.msg .bad{color:var(--red);font-weight:700}
+.msg .ok{color:var(--green);font-weight:700}
+.end[hidden]{display:none}
+.end{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 1.6em}
+.end h2{margin:0 0 .3em;font-stretch:80%;font-size:clamp(24px,4vw,34px);line-height:1.1}
+.end ul{margin:.6em 0 0;padding-left:1.1em;color:var(--muted)}
+.end li{margin:0 0 .4em}
+.facts h2{font-stretch:85%;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Nöbet</h1>
+    <p class="lede">Gece yarısı, tek hekimsin. Hastalar birikiyor, her biri bekledikçe durumu değişiyor. Kimi önce göreceğine sen karar ver.</p>
+  </header>
+  <main>
+    <div class="hud">
+      <span class="clock" id="clock">00:00</span>
+      <span class="st">Bakılan: <b id="seen">0</b> · Bekleyen: <b id="wait">0</b> · Kötüleşen: <b id="worse">0</b></span>
+    </div>
+    <div class="msg" id="msg"><p>Vardiya başlamadı. Hazır olduğunda başlat.</p></div>
+    <div class="list" id="list"></div>
+    <p><button class="btn" id="go" type="button">Vardiyayı başlat</button> <button class="btn sec" id="reset" type="button">Sıfırla</button></p>
+    <section class="end" id="end" hidden>
+      <h2 id="eh"></h2>
+      <p id="et"></p>
+      <ul id="el"></ul>
+    </section>
+    <section class="facts">
+      <h2>Triyaj sıraya değil, riske bakar</h2>
+      <p>Acil serviste "önce gelen önce görülür" kuralı geçerli değildir. Belirleyici olan, beklemenin kime neye mal olacağıdır. Göğüs ağrısıyla gelen 55 yaşındaki hasta, saatlerdir süren ağrısı olan bir başka hastanın önüne geçebilir; çünkü birinde gecikmenin bedeli dakikalarla, diğerinde saatlerle ölçülür.</p>
+      <h2>Sessiz hasta en tehlikelisi olabilir</h2>
+      <p>En yüksek sesle ağrısını anlatan hasta genellikle en acil olan değildir. Buna karşılık köşede sessizce oturan, soluk, terli ve az konuşan hasta çoğu zaman ilk görülmesi gerekendir. Çocuklarda ve yaşlılarda tablo daha da sinsi ilerler.</p>
+      <h2>Beklemek de bir karardır</h2>
+      <p>Bir hastayı beklettiğinde, onun durumunun değişmeyeceğini varsaymış olursun. Bu yüzden iyi triyaj tek seferlik değildir: bekleyen hastalar belirli aralıklarla yeniden değerlendirilir. Oyunda hastaların durumu zamanla değişiyor, çünkü gerçekte de öyle.</p>
+    </section>
+    <p class="fine">Hastalar ve süreler kurgusaldır; oyun gerçek bir triyaj protokolünün yerini tutmaz ve tıbbi tavsiye değildir. Türkiye'de acil servislerde kullanılan triyaj sistemleri kurumlara göre değişir. Gerçek bir acil durumda 112'yi ara.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const P = [
+    { n: '58 yaşında erkek', c: 'Yarım saattir süren göğüs ağrısı, terleme', lvl: 'r', cost: 6, deadline: 12,
+      good: 'EKG hemen çekildi: ST yükselmesi var. Erken tanı, kalp kasının büyük kısmını kurtardı.',
+      bad: 'Gecikme pahalıya mal oldu: hasta beklerken ritim bozukluğu gelişti.' },
+    { n: '3 yaşında çocuk', c: 'Ateş, hızlı nefes alıyor, dudakları soluk', lvl: 'r', cost: 5, deadline: 18,
+      good: 'Oksijen ve sıvı başlandı, çocuk hızla toparladı.',
+      bad: 'Çocuklar uzun süre iyi görünür, sonra birden kötüleşir. Bu hasta beklerken kötüleşti.' },
+    { n: '24 yaşında kadın', c: 'Ani başlayan nefes darlığı, bir bacağında şişlik', lvl: 'r', cost: 6, deadline: 25,
+      good: 'Pıhtı şüphesiyle tetkik istendi, tanı erken kondu.',
+      bad: 'Nefes darlığı ve tek taraflı bacak şişliği birlikteyse beklemek risklidir; hasta kötüleşti.' },
+    { n: '41 yaşında erkek', c: 'Böbrek taşı ağrısı, yüksek sesle inliyor', lvl: 'y', cost: 4, deadline: 70,
+      good: 'Ağrı kesici sonrası rahatladı.',
+      bad: 'Ağrısı uzun sürdü ama hayati tehlike gelişmedi.' },
+    { n: '67 yaşında kadın', c: 'İki gündür karın ağrısı, bulantı', lvl: 'y', cost: 5, deadline: 60,
+      good: 'Muayene ve tetkiklerle cerrahi gerektiren bir tablo dışlandı.',
+      bad: 'Yaşlılarda karın ağrısı sinsi ilerler; tablo ağırlaştı.' },
+    { n: '31 yaşında erkek', c: 'Elinde derin kesi, kanama kontrol altında', lvl: 'y', cost: 4, deadline: 90,
+      good: 'Yara temizlendi ve dikildi.',
+      bad: 'Yara geç kapatıldı, enfeksiyon riski arttı.' },
+    { n: '19 yaşında kadın', c: 'Üç gündür boğaz ağrısı, ateşi yok', lvl: 'g', cost: 3, deadline: 200,
+      good: 'Muayene edildi, basit tedaviyle taburcu.',
+      bad: 'Uzun bekledi ama tıbbi bir sorun gelişmedi.' },
+    { n: '46 yaşında erkek', c: 'Bir haftadır bel ağrısı, kırmızı bayrak yok', lvl: 'g', cost: 3, deadline: 220,
+      good: 'Değerlendirildi, ayaktan tedaviyle taburcu.',
+      bad: 'Uzun bekledi, memnuniyetsiz ayrıldı.' }
+  ];
+  let t = 0, running = false, timer = null, busyUntil = 0, seen = 0, worse = 0, log = [];
+  const state = new Map();
+  function init(){
+    stop(); t = 0; seen = 0; worse = 0; busyUntil = 0; log = [];
+    state.clear(); P.forEach((p, i) => state.set(i, { arrived: i < 4 ? 0 : 10 + i * 6, done: false, worsened: false }));
+    $('end').hidden = true; $('msg').innerHTML = '<p>Vardiya başlamadı. Hazır olduğunda başlat.</p>';
+    $('go').textContent = 'Vardiyayı başlat'; render();
+  }
+  function fmt(m){ return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
+  function render(){
+    $('clock').textContent = fmt(t);
+    const list = $('list'); list.textContent = '';
+    let waiting = 0;
+    P.forEach((p, i) => {
+      const st = state.get(i);
+      if (st.arrived > t) return;
+      if (!st.done) waiting++;
+      const b = document.createElement('button'); b.type = 'button';
+      b.className = 'pt ' + (st.done ? 'done' : p.lvl);
+      const wait = t - st.arrived;
+      b.innerHTML = `<span><b></b><small></small></span><span class="wait"></span>`;
+      b.querySelector('b').textContent = p.n;
+      b.querySelector('small').textContent = st.done ? 'görüldü' : p.c + (st.worsened ? ' — durumu kötüleşti' : '');
+      b.querySelector('.wait').textContent = st.done ? '✓' : wait + ' dk';
+      b.disabled = st.done || !running || t < busyUntil;
+      b.addEventListener('click', () => see(i));
+      list.appendChild(b);
+    });
+    $('seen').textContent = seen; $('wait').textContent = waiting; $('worse').textContent = worse;
+  }
+  function see(i){
+    const p = P[i], st = state.get(i);
+    if (st.done || t < busyUntil) return;
+    st.done = true; seen++;
+    busyUntil = t + p.cost;
+    const late = (t - st.arrived) > p.deadline;
+    const txt = late ? p.bad : p.good;
+    log.push({ n: p.n, lvl: p.lvl, wait: t - st.arrived, late });
+    $('msg').innerHTML = `<p><b>${p.n}</b> alındı (${p.cost} dakika).</p><p class="${late ? 'bad' : 'ok'}">${txt}</p>`;
+    render();
+  }
+  function tick(){
+    t++;
+    P.forEach((p, i) => {
+      const st = state.get(i);
+      if (st.done || st.arrived > t || st.worsened) return;
+      if (t - st.arrived > p.deadline){ st.worsened = true; worse++;
+        if (p.lvl === 'r') $('msg').innerHTML = `<p class="bad">${p.n} beklerken kötüleşti.</p><p>${p.bad}</p>`;
+      }
+    });
+    if (t >= 240 || P.every((_, i) => state.get(i).done)) return finish();
+    render();
+  }
+  function start(){ if (running) return; running = true; $('go').textContent = 'Vardiya sürüyor'; timer = setInterval(tick, 260); render(); }
+  function stop(){ running = false; if (timer) clearInterval(timer); timer = null; }
+  function finish(){
+    stop(); render();
+    const reds = log.filter(l => l.lvl === 'r');
+    const lateReds = reds.filter(l => l.late).length;
+    $('eh').textContent = worse === 0 ? 'Temiz bir nöbet.' : `${worse} hasta beklerken kötüleşti.`;
+    $('et').textContent = lateReds === 0
+      ? 'Acil olanları zamanında aldın. Triyajın asıl ölçütü bu: kimin beklemeye tahammülü yok?'
+      : `Kırmızı alandaki hastalardan ${lateReds} tanesi geç alındı. Bu hastalarda gecikmenin bedeli dakikalarla ölçülür.`;
+    const ul = $('el'); ul.textContent = '';
+    log.forEach(l => { const li = document.createElement('li');
+      li.textContent = `${l.n}: ${l.wait} dakika bekledi${l.late ? ' — geç kalındı' : ''}`; ul.appendChild(li); });
+    P.forEach((p, i) => { const st = state.get(i); if (!st.done){ const li = document.createElement('li'); li.textContent = `${p.n}: hiç görülmedi`; ul.appendChild(li); } });
+    $('end').hidden = false; $('go').textContent = 'Yeni nöbet';
+    $('go').onclick = init;
+  }
+  $('go').addEventListener('click', () => { if (!running && $('go').textContent === 'Vardiyayı başlat') start(); });
+  $('reset').addEventListener('click', init);
+  init();
+})();
+</script>
+</body>
+</html>

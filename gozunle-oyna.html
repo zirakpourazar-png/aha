@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gözünle Oyna</title>
+<meta name="description" content="Miyop, katarakt, glokom, sarı nokta. Aynı sahne, farklı gözlerle nasıl görünüyor?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F2EF;--ink:#191A1C;--muted:#5D6066;--card:#FFFFFF;--line:#DEDCD6;--acc:#2F6FD8;color-scheme:light;box-sizing:border-box}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101113;--ink:#ECEDF0;--muted:#9A9DA4;--card:#191B1F;--line:#282B31;--acc:#7FB0FF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101113;--ink:#ECEDF0;--muted:#9A9DA4;--card:#191B1F;--line:#282B31;--acc:#7FB0FF;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-weight:700;font-size:clamp(40px,9vw,98px);line-height:.95;letter-spacing:-.04em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:32em;color:var(--muted)}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:1em 0 10px;background:#000}
+.stage canvas{display:block;width:100%;height:clamp(260px,44vh,400px)}
+.conds{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.conds button{font:inherit;font-weight:600;font-size:14.5px;padding:9px 13px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.conds button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.ctl .t{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.glasses{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:16px;padding:12px 18px;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.note{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--acc);border-radius:0 14px 14px 0;padding:14px 16px;margin:0 0 1.4em;font-size:15.5px}
+.note b{display:block;margin-bottom:3px}
+.facts h2{font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em;letter-spacing:-.02em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Gözünle Oyna</h1>
+    <p class="lede">Aynı sokak, farklı gözlerle. Bir göz kusurunu seç, şiddetini ayarla ve sahnenin nasıl değiştiğini gör. Sonra gözlüğü dene: hangisi düzeliyor, hangisi düzelmiyor?</p>
+  </header>
+  <main>
+    <div class="conds" id="conds"></div>
+    <div class="stage"><canvas id="cv" role="img" aria-label="Seçilen göz kusuruyla görünen sokak sahnesi"></canvas></div>
+    <div class="ctl">
+      <div class="t"><span>Şiddet</span><b id="sv">%60</b></div>
+      <input type="range" id="s" min="0" max="100" step="1" value="60">
+      <div class="glasses">
+        <button class="btn" id="glass" type="button" aria-pressed="false">Gözlük tak</button>
+        <span style="color:var(--muted);font-size:14.5px">Gözlük yalnızca kırma kusurlarını düzeltir.</span>
+      </div>
+    </div>
+    <p class="note" id="note"></p>
+    <section class="facts">
+      <h2>Kırma kusuru ile hastalık aynı şey değil</h2>
+      <p>Miyop, hipermetrop ve astigmat <b>kırma kusurlarıdır</b>: ışık retinanın tam üzerine odaklanmaz. Gözlük, lens ya da lazer bunu düzeltir. Katarakt, glokom ve sarı nokta hastalığı ise <b>göz hastalıklarıdır</b>; gözlükle düzelmezler, kendi tedavilerini gerektirirler. Bu yüzden "gözlük kullanıyorum, görmem iyi" demek, göz muayenesinin gereksiz olduğu anlamına gelmez.</p>
+      <h2>Glokom sessiz ilerler</h2>
+      <p>Glokomda görme kaybı dıştan içe doğru ilerler ve beyin eksik alanları çevredeki görüntüyle doldurduğu için kişi uzun süre fark etmez. Fark edildiğinde kaybedilen görme alanı geri gelmez; bu yüzden erken tanı için düzenli göz basıncı ve görme alanı kontrolü önemlidir.</p>
+      <h2>Katarakt dünyanın en yaygın görme kaybı sebebi</h2>
+      <p>Göz merceği yaşla birlikte bulanıklaşır ve sararır; renkler soluklaşır, ışıklar etrafında halkalar görünür. Ameliyatla mercek değiştirildiğinde görme büyük ölçüde geri gelir. Dünyada en çok yapılan cerrahi işlemlerden biridir.</p>
+      <h2>Sarı nokta merkezi siler</h2>
+      <p>Maküla, keskin görmeyi sağlayan küçük merkezi bölgedir. Bozulduğunda kişi çevresini görmeye devam eder ama tam baktığı yeri göremez: yüzler tanınmaz, okumak zorlaşır. Charles Bonnet sendromunda olduğu gibi, beyin bu boşluğu bazen görüntü üreterek doldurur.</p>
+    </section>
+    <p class="fine">Bu bir benzetimdir, tanı aracı değildir. Gerçek görme kaybı kişiden kişiye değişir ve burada gösterilenden farklı yaşanabilir. Görmenizle ilgili bir değişiklik fark ederseniz göz hekimine başvurun. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 600, H = 360, dp = 1;
+  const scene = document.createElement('canvas'), sctx = scene.getContext('2d');
+  const COND = [
+    { k: 'normal', n: 'Normal görme', fix: false, note: 'Sağlıklı bir gözde ışık retinanın tam üzerine odaklanır; merkez keskin, kenarlar daha az ayrıntılıdır.' },
+    { k: 'myopia', n: 'Miyopi', fix: true, note: 'Uzak bulanık, yakın net. Göz küresi uzun ya da mercek fazla kırıcıdır; görüntü retinanın önünde odaklanır. Gözlük, lens veya lazerle düzeltilir.' },
+    { k: 'hyperopia', n: 'Hipermetrop', fix: true, note: 'Yakın bulanık, uzak daha net. Görüntü retinanın arkasında odaklanır. Genç yaşta göz kendini zorlayarak telafi edebilir, bu da baş ağrısı yapar.' },
+    { k: 'astig', n: 'Astigmat', fix: true, note: 'Kornea bir yönde daha kırıcıdır; görüntü tek yöne doğru çizgilenir ve ışıklar uzar. Gözlük camı silindirik olarak düzeltir.' },
+    { k: 'cataract', n: 'Katarakt', fix: false, note: 'Mercek bulanıklaşır ve sararır; kontrast düşer, ışıklar etrafında halka oluşur. Gözlükle düzelmez; tedavisi merceğin ameliyatla değiştirilmesidir.' },
+    { k: 'glaucoma', n: 'Glokom', fix: false, note: 'Görme alanı dıştan içe doğru daralır. Kişi uzun süre fark etmez, çünkü beyin eksik kısmı doldurur. Kaybedilen alan geri gelmez; erken tanı önemlidir.' },
+    { k: 'amd', n: 'Sarı nokta hastalığı', fix: false, note: 'Tam baktığın yer silinir, çevre görüşü kalır. Okumak ve yüz tanımak zorlaşır. Gözlük bu boşluğu dolduramaz.' },
+    { k: 'diabetic', n: 'Diyabetik retinopati', fix: false, note: 'Retinadaki damarlar zedelenir; görüntüde lekeler ve karartılar oluşur. Şeker hastalığında düzenli göz taraması bu yüzden önerilir.' }
+  ];
+  let ci = 0, glass = false;
+  const S = () => +$('s').value / 100 * (glass && COND[ci].fix ? .08 : 1);
+  function size(){ dp = Math.min(devicePixelRatio || 1, 2); const r = cv.getBoundingClientRect();
+    W = r.width || 600; H = r.height || 360;
+    cv.width = Math.round(W * dp); cv.height = Math.round(H * dp); ctx.setTransform(dp, 0, 0, dp, 0, 0);
+    scene.width = Math.round(W * dp); scene.height = Math.round(H * dp); sctx.setTransform(dp, 0, 0, dp, 0, 0);
+    drawScene(); render(); }
+  COND.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c.n;
+    b.addEventListener('click', () => { ci = i; paint(); render(); }); $('conds').appendChild(b); });
+  function paint(){
+    [...$('conds').children].forEach((b, i) => b.setAttribute('aria-pressed', i === ci ? 'true' : 'false'));
+    const c = COND[ci];
+    $('note').innerHTML = `<b>${c.n}</b>${c.note}${c.fix ? ' <i>Gözlük bu kusuru düzeltir.</i>' : ' <i>Gözlük bunu düzeltmez.</i>'}`;
+    $('glass').setAttribute('aria-pressed', glass ? 'true' : 'false');
+  }
+  function drawScene(){
+    const g = sctx;
+    g.fillStyle = '#B9D4E8'; g.fillRect(0, 0, W, H * .62);
+    g.fillStyle = '#6E7A86'; g.fillRect(0, H * .62, W, H * .38);
+    // binalar
+    const cols = ['#8A6E58', '#7C8795', '#A08B6A', '#6E7F74', '#9A7C7C'];
+    let seed = 3; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 9; i++){
+      const bw = 50 + r() * 60, bh = H * (.18 + r() * .3), bx = i * (W / 9) - 10;
+      g.fillStyle = cols[i % cols.length]; g.fillRect(bx, H * .62 - bh, bw, bh);
+      g.fillStyle = 'rgba(255,235,180,.85)';
+      for (let fy = 0; fy < bh - 14; fy += 18) for (let fx = 0; fx < bw - 14; fx += 18)
+        if (r() > .35) g.fillRect(bx + fx + 7, H * .62 - bh + fy + 7, 8, 10);
+    }
+    // yol ve şerit
+    g.fillStyle = '#4A5560'; g.fillRect(0, H * .74, W, H * .26);
+    g.fillStyle = '#E8E4D8';
+    for (let i = 0; i < 14; i++) g.fillRect(i * (W / 7) - 20, H * .86, 40, 6);
+    // trafik lambası
+    g.fillStyle = '#2E3338'; g.fillRect(W * .78, H * .32, 9, H * .3);
+    g.fillStyle = '#1E2227'; g.fillRect(W * .74, H * .26, 18, 44);
+    ['#E04B4B', '#E0C24B', '#4BE07A'].forEach((c, i) => { g.fillStyle = i === 2 ? c : 'rgba(255,255,255,.14)';
+      g.beginPath(); g.arc(W * .74 + 9, H * .26 + 10 + i * 13, 5, 0, 7); g.fill(); });
+    // tabela ve yazı (keskinlik testi)
+    g.fillStyle = '#F4F1E8'; g.fillRect(W * .08, H * .44, W * .26, H * .12);
+    g.fillStyle = '#1A1C20'; g.font = `700 ${Math.round(H * .055)}px "Instrument Sans", system-ui, sans-serif`;
+    g.fillText('ECZANE', W * .09, H * .53);
+    g.font = `600 ${Math.round(H * .028)}px "Instrument Sans", system-ui, sans-serif`;
+    g.fillText('nöbetçi · 24 saat', W * .09, H * .565);
+    // insanlar
+    [[W * .46, 1], [W * .56, .85], [W * .64, .9]].forEach(([px, sc]) => {
+      g.fillStyle = '#2C3440'; g.fillRect(px, H * .74 - 46 * sc, 13 * sc, 30 * sc);
+      g.fillStyle = '#E0C2A0'; g.beginPath(); g.arc(px + 6 * sc, H * .74 - 52 * sc, 7 * sc, 0, 7); g.fill();
+      g.fillStyle = '#2C3440'; g.fillRect(px + 2 * sc, H * .74 - 18 * sc, 4 * sc, 18 * sc); g.fillRect(px + 8 * sc, H * .74 - 18 * sc, 4 * sc, 18 * sc);
+    });
+    // araba (sağa bakıyor)
+    const cx0 = W * .2, cy0 = H * .78, cw = 118, chh = 26;
+    g.fillStyle = '#C0463C'; g.beginPath();
+    (g.roundRect ? g.roundRect(cx0, cy0, cw, chh, 6) : g.rect(cx0, cy0, cw, chh)); g.fill();
+    // kabin: ortadan arkaya doğru
+    g.fillStyle = '#9B3A32'; g.beginPath();
+    g.moveTo(cx0 + 26, cy0);
+    g.lineTo(cx0 + 40, cy0 - 20);
+    g.lineTo(cx0 + 82, cy0 - 20);
+    g.lineTo(cx0 + 92, cy0);
+    g.closePath(); g.fill();
+    // camlar
+    g.fillStyle = 'rgba(200,225,240,.75)';
+    g.beginPath(); g.moveTo(cx0 + 46, cy0 - 17); g.lineTo(cx0 + 62, cy0 - 17); g.lineTo(cx0 + 62, cy0 - 3); g.lineTo(cx0 + 36, cy0 - 3); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(cx0 + 66, cy0 - 17); g.lineTo(cx0 + 80, cy0 - 17); g.lineTo(cx0 + 86, cy0 - 3); g.lineTo(cx0 + 66, cy0 - 3); g.closePath(); g.fill();
+    // farlar ve stop
+    g.fillStyle = '#FFE9A8'; g.fillRect(cx0 + cw - 7, cy0 + 6, 7, 7);
+    g.fillStyle = '#7A2A24'; g.fillRect(cx0, cy0 + 6, 5, 7);
+    // tekerlekler
+    g.fillStyle = '#1A1C20';
+    g.beginPath(); g.arc(cx0 + 26, cy0 + chh, 11, 0, 7); g.fill();
+    g.beginPath(); g.arc(cx0 + cw - 26, cy0 + chh, 11, 0, 7); g.fill();
+    g.fillStyle = '#5A6069';
+    g.beginPath(); g.arc(cx0 + 26, cy0 + chh, 4.5, 0, 7); g.fill();
+    g.beginPath(); g.arc(cx0 + cw - 26, cy0 + chh, 4.5, 0, 7); g.fill();
+  }
+  function render(){
+    const c = COND[ci], s = S();
+    $('sv').textContent = '%' + $('s').value;
+    ctx.save();
+    ctx.setTransform(dp, 0, 0, dp, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.filter = 'none';
+    if (c.k === 'myopia') ctx.filter = `blur(${s * 9}px)`;
+    if (c.k === 'hyperopia') ctx.filter = `blur(${s * 4}px)`;
+    if (c.k === 'cataract') ctx.filter = `blur(${s * 4}px) sepia(${s * .7}) saturate(${1 - s * .5}) contrast(${1 - s * .45}) brightness(${1 + s * .18})`;
+    if (c.k === 'glaucoma' || c.k === 'amd') ctx.filter = `blur(${s * .6}px)`;
+    if (c.k === 'diabetic') ctx.filter = `blur(${s * 1.6}px) contrast(${1 - s * .2})`;
+    ctx.drawImage(scene, 0, 0, W, H);
+    if (c.k === 'astig'){            // yöne bağlı bulanıklık: kaydırarak üst üste bindirme
+      ctx.globalAlpha = .5;
+      for (let i = 1; i <= 6; i++){ ctx.drawImage(scene, i * s * 2.2, i * s * .5, W, H); }
+      ctx.globalAlpha = 1;
+    }
+    ctx.filter = 'none';
+    if (c.k === 'hyperopia'){        // yakın plan daha bulanık: alt bölge
+      ctx.save(); ctx.beginPath(); ctx.rect(0, H * .66, W, H * .34); ctx.clip();
+      ctx.filter = `blur(${s * 10}px)`; ctx.drawImage(scene, 0, 0, W, H); ctx.restore(); ctx.filter = 'none';
+    }
+    if (c.k === 'glaucoma'){
+      const r0 = Math.max(10, (1 - s) * Math.min(W, H) * .55), g2 = ctx.createRadialGradient(W / 2, H / 2, r0 * .55, W / 2, H / 2, r0 * 1.25);
+      g2.addColorStop(0, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(0,0,0,.97)');
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+    }
+    if (c.k === 'amd'){
+      const rr = s * Math.min(W, H) * .33;
+      const g3 = ctx.createRadialGradient(W / 2, H * .5, rr * .2, W / 2, H * .5, rr);
+      g3.addColorStop(0, 'rgba(40,38,36,.96)'); g3.addColorStop(.7, 'rgba(60,56,52,.75)'); g3.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g3; ctx.beginPath(); ctx.arc(W / 2, H * .5, rr, 0, 7); ctx.fill();
+    }
+    if (c.k === 'diabetic'){
+      let seed = 17; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 26 * s; i++){
+        ctx.fillStyle = `rgba(25,20,18,${.35 + r() * .5})`;
+        ctx.beginPath(); ctx.ellipse(r() * W, r() * H, 6 + r() * 26 * s, 4 + r() * 14 * s, r() * 3, 0, 7); ctx.fill();
+      }
+    }
+    if (c.k === 'cataract' && s > .2){   // ışık etrafında halka
+      ctx.globalCompositeOperation = 'lighter';
+      const hg = ctx.createRadialGradient(W * .745, H * .29, 2, W * .745, H * .29, 60 * s);
+      hg.addColorStop(0, `rgba(255,245,200,${.5 * s})`); hg.addColorStop(1, 'rgba(255,245,200,0)');
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(W * .745, H * .29, 60 * s, 0, 7); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    }
+    ctx.restore();
+  }
+  $('s').addEventListener('input', render);
+  $('glass').addEventListener('click', () => { glass = !glass; paint(); render(); });
+  window.addEventListener('resize', size);
+  paint(); size();
+})();
+</script>
+</body>
+</html>

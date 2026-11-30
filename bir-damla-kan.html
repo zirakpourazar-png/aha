@@ -242,7 +242,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans
     if (idx === capIdx) return;
     capIdx = idx;
     const c = CAPS[idx];
-    cap.innerHTML = `<span class="k"></span><p></p>${c[3] ? '<button type="button" id="top">Başa dön</button> <a href="../" style="color:inherit;font-weight:600;margin-left:12px">Aha’daki diğer sayfalar</a><p class="fine">Boyutlar gerçek oranlarında çizildi; hücre görünümleri boyanmış bir kan yaymasını temsil eder. Sayılar yetişkin için ortalama değerlerdir. Bilgilendirme amaçlıdır.</p>' : ''}`;
+    cap.innerHTML = `<span class="k"></span><p></p>${c[3] ? '<button type="button" id="top">Başa dön</button> <a href="index.html" style="color:inherit;font-weight:600;margin-left:12px">Aha’daki diğer sayfalar</a><p class="fine">Boyutlar gerçek oranlarında çizildi; hücre görünümleri boyanmış bir kan yaymasını temsil eder. Sayılar yetişkin için ortalama değerlerdir. Bilgilendirme amaçlıdır.</p>' : ''}`;
     cap.querySelector('.k').textContent = c[1];
     cap.querySelector('p').textContent = c[2];
     const top = cap.querySelector('#top');

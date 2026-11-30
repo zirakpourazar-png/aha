@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uzay İstasyonu</title>
+<meta name="description" content="Ağırlıksız ortamda hareket etmenin tek yolu itmek. Üç hedefe en az itişle ulaşabilir misin?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070A11;--ink:#E7ECF6;--muted:#8E99B0;--card:#111726;--line:#1E2738;--acc:#5FD3E0;--warn:#FFB454;--bad:#E0566A;--ok:#5FD39B;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header{padding:3.5vh 0 1vh}
+h1{margin:0;font-family:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:clamp(36px,8vw,88px);line-height:.95;letter-spacing:-.02em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:34em;color:var(--muted)}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#05070D;margin:1em 0 8px}
+.stage canvas{display:block;width:100%;height:clamp(320px,52vh,480px);touch-action:none;cursor:crosshair}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.hud div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hud b{display:block;font-family:"Chakra Petch",monospace;font-size:clamp(17px,3.6vw,23px);line-height:1.05}
+.hud span{color:var(--muted);font-size:12.5px}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0 0 8px}
+.btn{font:inherit;font-weight:700;font-size:17px;padding:13px 18px;min-height:54px;border-radius:12px;border:0;background:var(--acc);color:#04222A;cursor:pointer}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.speeds{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.speeds button{font:inherit;font-weight:700;font-size:14px;padding:9px 13px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.speeds button[aria-pressed="true"]{background:var(--acc);color:#04222A;border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.msg{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--acc);border-radius:0 14px 14px 0;padding:13px 15px;margin:0 0 1.4em;min-height:4.2em;font-size:15.5px}
+.msg b{color:var(--acc)}
+.facts h2{font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Uzay İstasyonu</h1>
+    <p class="lede">Ağırlıksız ortamda yürüyemezsin. Hareket etmenin tek yolu bir yere kuvvet uygulamak, durmanın tek yolu bir yere tutunmak. Üç hedefe kaç itişle ulaşabilirsin?</p>
+  </header>
+  <main>
+    <div class="stage"><canvas id="cv" role="img" aria-label="İstasyon modülünde süzülen astronot"></canvas></div>
+    <div class="hud">
+      <div><b id="hTarget">1 / 3</b><span>hedef</span></div>
+      <div><b id="hPush">0</b><span>itiş</span></div>
+      <div><b id="hTime">0,0 s</b><span>süre</span></div>
+      <div><b id="hBest">—</b><span>en iyi itiş sayın</span></div>
+    </div>
+    <div class="speeds" id="speeds"></div>
+    <div class="row">
+      <button class="btn" id="go" type="button">Başla</button>
+      <button class="btn sec" id="reset" type="button">Yeniden</button>
+    </div>
+    <p class="msg" id="msg">Bir tutamağa ya da duvara değerken ekrana basılı tut, gitmek istediğin yönün tersine sürükle ve bırak. Ne kadar uzun çekersen o kadar sert itersin.</p>
+    <section class="facts">
+      <h2>İtmenin karşılığı: üçüncü yasa</h2>
+      <p>Tutamağa uyguladığın kuvvet kadar, tutamak da seni ters yöne iter. Yerde bu kuvveti yerçekimi ve sürtünme sayesinde ayağınla üretirsin; istasyonda tutunacak bir yüzey yoksa kolunu sallaman seni hiçbir yere götürmez. Koridorun ortasında kalan astronot, biri uzanıp çekene kadar gerçekten mahsur kalabilir.</p>
+      <h2>Merkezden kaçık itiş seni döndürür</h2>
+      <p>Kuvveti gövdenin tam ortasından uygularsan düz gidersin. Elin merkezden ne kadar uzaktaysa o kadar <b>döndürme momenti</b> oluşur ve dönmeye başlarsın. Bu sayfada bu gerçekten hesaplanıyor: tutamağa nereden bastığın, ne kadar döneceğini belirliyor. Astronotların eğitiminin büyük kısmı bu kontrolü öğrenmek; dönmeye başlayınca durdurmanın tek yolu yine bir yere tutunmak.</p>
+      <h2>Durmak, gitmek kadar zor</h2>
+      <p>Hava direnci ihmal edilecek kadar az, sürtünme yok. Bir kez ittiğinde aynı hızla gitmeye devam edersin; yavaşlamak için ters yönde eşit kuvvet gerekir. Bu yüzden deneyimli astronotlar yumuşak ve kontrollü iter. Çok hızlı geldiğinde tutunamazsın, elin kayar ve sekersin.</p>
+      <h2>Bu yüzden havuzda çalışıyorlar</h2>
+      <p>Astronotlar uzay yürüyüşü hareketlerini, dev bir havuzun dibine yerleştirilmiş istasyon maketinde prova eder. Su, ağırlıksızlığı tam olarak taklit etmez (direnç vardır), ama "itmeden hareket edemezsin" mantığını öğretir. Burada da aynı mantık var: az sayıda, yumuşak ve doğru nişanlanmış itiş, çok sayıda sert itişten daha hızlı götürür.</p>
+    </section>
+    <p class="fine">Fizik tarafı basitleştirilmiş ama gerçeğe sadıktır: çizgisel momentum korunur, sürtünme yoktur, merkezden kaçık itiş açısal momentum üretir. Ölçekler ve çarpışma sönümü oynanabilirlik için seçilmiştir. İstasyonun yaşam destek sistemleri ayrı bir sayfada ele alınacaktır. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 600, H = 440, raf = 0, last = 0, t = 0, speed = 1;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 440; cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0); layout(); }
+  // astronot: kütle 1, yarıçap r, atalet momenti I = m r² / 2
+  const A = { x: 0, y: 0, vx: 0, vy: 0, r: 15, rot: 0, w: 0, squash: 0 };
+  let rails = [], rings = [], targets = [], ti = 0, aim = null, running = false,
+      pushes = 0, best = null, grabCd = 0, shake = 0, trail = [], puffs = [];
+  function layout(){
+    rails = [
+      { x: W * .05, y: H * .14, w: 10, h: H * .72 },
+      { x: W * .95 - 10, y: H * .14, w: 10, h: H * .72 },
+      { x: W * .26, y: H * .06, w: W * .48, h: 10 },
+      { x: W * .26, y: H * .94 - 10, w: W * .48, h: 10 },
+      { x: W * .5 - 5, y: H * .22, w: 10, h: H * .56 },
+      { x: W * .2, y: H * .5 - 5, w: W * .6, h: 10 }
+    ];
+    rings = [{ x: W * .28, y: H * .28 }, { x: W * .72, y: H * .28 }, { x: W * .28, y: H * .72 }, { x: W * .72, y: H * .72 }];
+  }
+  function newTargets(){
+    const spots = [[.16, .2], [.84, .2], [.16, .8], [.84, .8], [.5, .14], [.5, .86], [.34, .5], [.66, .5]];
+    const pick = spots.sort(() => Math.random() - .5).slice(0, 3);
+    targets = pick.map(([x, y]) => ({ x: x * W, y: y * H }));
+  }
+  function reset(){
+    size(); newTargets();
+    A.x = W * .5; A.y = H * .5; A.vx = 0; A.vy = 0; A.rot = 0; A.w = 0; A.squash = 0;
+    ti = 0; pushes = 0; t = 0; running = false; aim = null; grabCd = 0; shake = 0; trail = []; puffs = [];
+    $('hTarget').textContent = '1 / 3'; $('hPush').textContent = '0'; $('hTime').textContent = '0,0 s';
+    $('go').textContent = 'Başla';
+    $('msg').innerHTML = 'Bir tutamağa ya da duvara değerken ekrana basılı tut, gitmek istediğin yönün tersine sürükle ve bırak.';
+    draw();
+  }
+  [1, 2, 4].forEach(sp => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = sp + '×';
+    b.addEventListener('click', () => { speed = sp; [...$('speeds').children].forEach((x, i) => x.setAttribute('aria-pressed', [1,2,4][i] === sp ? 'true' : 'false')); });
+    $('speeds').appendChild(b);
+  });
+  function surface(m){
+    const r0 = A.r + m;
+    if (A.x < r0 + 8 || A.x > W - r0 - 8 || A.y < r0 + 8 || A.y > H - r0 - 8) return true;
+    if (rails.some(r => A.x > r.x - r0 && A.x < r.x + r.w + r0 && A.y > r.y - r0 && A.y < r.y + r.h + r0)) return true;
+    if (rings.some(g => Math.hypot(g.x - A.x, g.y - A.y) < 20 + m)) return true;
+    return false;
+  }
+  const near = () => surface(14), contact = () => surface(2);
+  function puff(x, y, n, col){ for (let i = 0; i < n; i++) puffs.push({ x, y, a: Math.random() * 6.28, s: .4 + Math.random() * 1.4, life: 1, col }); }
+  function tryGrab(){
+    const sp = Math.hypot(A.vx, A.vy);
+    if (sp < .02 || grabCd > 0 || !contact()) return;
+    if (sp < 1.3){
+      A.vx = 0; A.vy = 0; A.w *= .15; A.squash = 1;
+      puff(A.x, A.y, 6, 'rgba(95,211,224,.8)');
+      $('msg').innerHTML = '<b>Tutundun.</b> Durmanın tek yolu bu: sürtünme yok, kendiliğinden yavaşlamıyorsun.';
+    } else {
+      shake = 10; A.vx *= .5; A.vy *= .5; A.w += (Math.random() - .5) * 1.4;
+      puff(A.x, A.y, 10, 'rgba(224,86,106,.8)');
+      $('msg').innerHTML = '<b>Çok hızlı geldin, tutunamadın.</b> Elin kaydı, sektin ve dönmeye başladın. Daha yumuşak it.';
+    }
+  }
+  function step(dt0){
+    if (!running) return;
+    const dt = dt0 * speed;
+    t += dt;
+    A.x += A.vx * dt * 36; A.y += A.vy * dt * 36;
+    A.rot += A.w * dt;
+    A.squash *= Math.pow(.02, dt);
+    if (grabCd > 0) grabCd -= dt;
+    if (shake > 0) shake *= Math.pow(.02, dt);
+    // iz
+    if (Math.hypot(A.vx, A.vy) > .05 && (trail.length === 0 || Math.hypot(A.x - trail[trail.length - 1].x, A.y - trail[trail.length - 1].y) > 7))
+      trail.push({ x: A.x, y: A.y, life: 1 });
+    trail.forEach(p => p.life -= dt * .7); trail = trail.filter(p => p.life > 0);
+    puffs.forEach(p => { p.x += Math.cos(p.a) * p.s; p.y += Math.sin(p.a) * p.s; p.life -= dt * 2; });
+    puffs = puffs.filter(p => p.life > 0);
+    const pad = A.r, sp = Math.hypot(A.vx, A.vy);
+    if (A.x < pad || A.x > W - pad || A.y < pad || A.y > H - pad){
+      A.x = Math.max(pad, Math.min(W - pad, A.x)); A.y = Math.max(pad, Math.min(H - pad, A.y));
+      if (sp < 1.3){ A.vx = 0; A.vy = 0; A.w *= .15; A.squash = 1; }
+      else { if (A.x <= pad || A.x >= W - pad) A.vx *= -.45; else A.vy *= -.45; shake = 9; A.w += (Math.random() - .5) * 1.2; puff(A.x, A.y, 8, 'rgba(224,86,106,.7)'); }
+    }
+    tryGrab();
+    const tg = targets[ti];
+    if (tg && Math.hypot(A.x - tg.x, A.y - tg.y) < 26){
+      ti++; puff(tg.x, tg.y, 14, 'rgba(255,180,84,.9)');
+      if (ti >= targets.length){
+        running = false;
+        if (best === null || pushes < best) best = pushes;
+        $('hBest').textContent = best + ' itiş';
+        $('msg').innerHTML = `<b>Üç hedef tamam.</b> ${pushes} itiş, ${t.toFixed(1).replace('.', ',')} saniye. ${pushes <= 4 ? 'Bu, deneyimli bir astronot ölçüsü: az ve doğru nişanlanmış itiş.' : 'Daha az itişle deneyebilirsin: doğru açıyla ve gövdenin ortasından it.'}`;
+        $('go').textContent = 'Yeni tur';
+      } else $('msg').innerHTML = `<b>Hedef ${ti} tamam.</b> Sıradakine geç. Unutma: duramazsın, ancak tutunursan durursun.`;
+      $('hTarget').textContent = Math.min(ti + 1, targets.length) + ' / ' + targets.length;
+    }
+    $('hTime').textContent = t.toFixed(1).replace('.', ',') + ' s';
+  }
+  function draw(){
+    ctx.save();
+    if (shake > .4) ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
+    ctx.fillStyle = '#05070D'; ctx.fillRect(-20, -20, W + 40, H + 40);
+    ctx.strokeStyle = '#1B2436'; ctx.lineWidth = 3; ctx.strokeRect(6, 6, W - 12, H - 12);
+    // pencere
+    const g = ctx.createRadialGradient(W * .5, H * .5, 4, W * .5, H * .5, Math.min(W, H) * .3);
+    g.addColorStop(0, 'rgba(70,140,220,.16)'); g.addColorStop(1, 'rgba(70,140,220,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W * .5, H * .5, Math.min(W, H) * .3, 0, 7); ctx.fill();
+    // raylar
+    rails.forEach(r => { ctx.fillStyle = '#2E3A4F'; ctx.fillRect(r.x, r.y, r.w, r.h);
+      ctx.fillStyle = '#4FB6C4'; ctx.fillRect(r.x + 2, r.y + 2, Math.max(2, r.w - 4), Math.max(2, r.h - 4)); });
+    rings.forEach(gg => {
+      const close = Math.hypot(gg.x - A.x, gg.y - A.y) < 34;
+      ctx.strokeStyle = close ? css('--acc') : '#3C4A63'; ctx.lineWidth = close ? 4 : 3;
+      ctx.beginPath(); ctx.arc(gg.x, gg.y, 13, 0, 7); ctx.stroke();
+    });
+    // iz
+    trail.forEach(p => { ctx.fillStyle = `rgba(95,211,224,${p.life * .3})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3.5 * p.life + 1, 0, 7); ctx.fill(); });
+    // hedefler
+    targets.forEach((tg, i) => {
+      if (i < ti) return;
+      const on = i === ti;
+      ctx.strokeStyle = on ? css('--warn') : 'rgba(255,180,84,.28)';
+      ctx.lineWidth = on ? 3 : 1.5;
+      ctx.beginPath(); ctx.arc(tg.x, tg.y, 22 + (on ? Math.sin(t * 4) * 3 : 0), 0, 7); ctx.stroke();
+      ctx.fillStyle = on ? css('--warn') : 'rgba(255,180,84,.3)';
+      ctx.font = '700 13px "Chakra Petch", monospace'; ctx.textAlign = 'center';
+      ctx.fillText(String(i + 1), tg.x, tg.y + 5); ctx.textAlign = 'left';
+    });
+    // parçacıklar
+    puffs.forEach(p => { ctx.fillStyle = p.col.replace(/[\d.]+\)$/, (p.life * .8) + ')');
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3 * p.life + 1, 0, 7); ctx.fill(); });
+    // astronot: tutunurken hafif squash
+    ctx.save(); ctx.translate(A.x, A.y); ctx.rotate(A.rot);
+    const sq = 1 + A.squash * .22, st = 1 - A.squash * .18;
+    ctx.scale(sq, st);
+    ctx.fillStyle = '#E7ECF6'; ctx.beginPath(); ctx.arc(0, 0, A.r, 0, 7); ctx.fill();
+    ctx.fillStyle = '#0D1420'; ctx.beginPath(); ctx.arc(3, -2, A.r * .55, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#E7ECF6'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-A.r, 5); ctx.lineTo(-A.r - 10, 13);
+    ctx.moveTo(A.r, 5); ctx.lineTo(A.r + 10, 13); ctx.stroke();
+    ctx.lineCap = 'butt'; ctx.restore();
+    // nişan oku + dönme uyarısı
+    if (aim){
+      const dx = A.x - aim.x, dy = A.y - aim.y, len = Math.max(1, Math.hypot(dx, dy));
+      ctx.strokeStyle = css('--warn'); ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(aim.x, aim.y); ctx.stroke();
+      ctx.fillStyle = css('--warn');
+      ctx.beginPath(); ctx.arc(A.x + dx / len * 30, A.y + dy / len * 30, 5, 0, 7); ctx.fill();
+      // kaçıklık: başladığın noktanın gövde merkezine dik uzaklığı
+      const off = aim.off || 0;
+      ctx.font = '600 12.5px "Inter Tight", system-ui, sans-serif';
+      ctx.fillText('itiş %' + Math.round(Math.min(1, len / 140) * 100), A.x + 18, A.y - 20);
+      if (Math.abs(off) > 5){
+        ctx.fillStyle = css('--bad');
+        ctx.fillText('merkezden kaçık → döneceksin', A.x + 18, A.y - 38);
+      }
+    }
+    if (running && Math.hypot(A.vx, A.vy) < .02 && !near()){
+      ctx.strokeStyle = 'rgba(224,86,106,.75)'; ctx.setLineDash([5, 5]); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(A.x, A.y, A.r + 11, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = css('--bad'); ctx.font = '600 12.5px "Inter Tight", system-ui, sans-serif';
+      ctx.fillText('tutunacak bir şey yok', A.x + 20, A.y + 28);
+    }
+    ctx.restore();
+    // HUD
+    const held = Math.hypot(A.vx, A.vy) < .02 && near();
+    ctx.fillStyle = held ? css('--ok') : css('--warn');
+    ctx.font = '600 12.5px "Inter Tight", system-ui, sans-serif';
+    ctx.fillText(held ? 'tutunuyorsun · itebilirsin' : 'süzülüyorsun', 14, 24);
+    ctx.fillStyle = css('--muted');
+    ctx.fillText('dönme: ' + Math.abs(A.w).toFixed(1).replace('.', ',') + ' tur/sn', 14, 42);
+  }
+  function loop(now){ const dt = Math.min(.05, (now - last) / 1000); last = now; step(dt); draw(); raf = requestAnimationFrame(loop); }
+  function pos(e){ const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  cv.addEventListener('pointerdown', e => {
+    if (!running) return;
+    if (Math.hypot(A.vx, A.vy) > .06){ $('msg').innerHTML = '<b>Boşluktasın.</b> Hareket hâlindeyken itecek yüzey yok; bir yere değmeden yön değiştiremezsin.'; return; }
+    if (!near()){ $('msg').innerHTML = '<b>Tutunacak bir şey yok.</b> Ağırlıksızlıkta boşlukta çırpınmak seni hiçbir yere götürmez.'; return; }
+    const p = pos(e);
+    // basılan nokta gövdenin neresine denk geliyor: kaçıklık = merkeze dik uzaklık
+    p.hx = p.x - A.x; p.hy = p.y - A.y;
+    aim = p; cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!aim) return;
+    const p = pos(e); p.hx = aim.hx; p.hy = aim.hy;
+    const dx = A.x - p.x, dy = A.y - p.y, len = Math.max(1, Math.hypot(dx, dy));
+    // tork kolu: elin konumu ile kuvvet yönü arasındaki çapraz çarpım
+    p.off = (aim.hx * (dy / len) - aim.hy * (dx / len));
+    aim = p;
+  });
+  cv.addEventListener('pointerup', () => {
+    if (!aim) return;
+    const dx = A.x - aim.x, dy = A.y - aim.y, len = Math.hypot(dx, dy);
+    if (len > 8){
+      const F = Math.min(1, len / 140) * 1.5;
+      const ux = dx / len, uy = dy / len;
+      A.vx += ux * F; A.vy += uy * F;
+      // açısal momentum: tork = r × F, I = m r² / 2  →  Δω = 2 (r × F) / (m r²)
+      const rx = aim.hx || 0, ry = aim.hy || 0;
+      const torque = rx * uy - ry * ux;
+      A.w += 2 * torque * F / (A.r * A.r) * 12;
+      pushes++; $('hPush').textContent = pushes;
+      grabCd = .8; A.squash = .7;
+      puff(A.x - ux * A.r, A.y - uy * A.r, 8, 'rgba(255,180,84,.85)');
+      $('msg').innerHTML = Math.abs(torque) > A.r * .45
+        ? '<b>İttin, ama merkezden kaçık.</b> Kuvvet gövdenin ortasından geçmediği için döndürme momenti oluştu: dönüyorsun. Durdurmanın tek yolu yine tutunmak.'
+        : '<b>İttin.</b> Üçüncü yasa: tutamağa uyguladığın kuvvet kadar o da seni itti. Artık sabit hızla gidiyorsun.';
+    }
+    aim = null;
+  });
+  $('go').addEventListener('click', () => {
+    if (!running){
+      if (ti >= targets.length) { reset(); }
+      running = true; $('go').textContent = 'Duraklat';
+      $('msg').innerHTML = '<b>Tur başladı.</b> 1 numaralı hedefe git. Hedefe değmen yeterli.';
+    } else { running = false; $('go').textContent = 'Devam et'; }
+  });
+  $('reset').addEventListener('click', reset);
+  window.addEventListener('resize', () => { const px = A.x / W, py = A.y / H; size(); A.x = px * W; A.y = py * H; draw(); });
+  [...$('speeds').children][0].setAttribute('aria-pressed', 'true');
+  reset(); last = performance.now(); raf = requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

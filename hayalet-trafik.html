@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hayalet Trafik</title>
+<meta name="description" content="Ortada kaza yok, engel yok. Tek bir fren, arkada dalga gibi yayılan bir tıkanıklık doğuruyor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C0F14;--ink:#E8EBF0;--muted:#8D95A3;--card:#151A21;--line:#232A34;--fast:#4BD47A;--slow:#E0C04B;--stop:#E0483A;--acc:#5FA8E0;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{padding:4vh 0 1vh}
+h1{margin:0;font-stretch:70%;font-weight:900;font-size:clamp(40px,8.5vw,96px);line-height:.92}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:34em;color:var(--muted)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#070A0E;margin:1em 0 8px}
+.stage canvas{display:block;width:100%;height:clamp(240px,36vh,330px)}
+.strip{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#070A0E;margin:0 0 10px}
+.strip canvas{display:block;width:100%;height:130px}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0 0 10px}
+.btn{font:inherit;font-weight:800;font-size:18px;padding:14px 18px;min-height:58px;border-radius:12px;border:0;background:var(--stop);color:#fff;cursor:pointer}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.ctl .t{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:4px}
+.ctl .t b{font-family:"Space Mono",monospace}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+@media (min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card b{display:block;font-family:"Space Mono",monospace;font-size:clamp(17px,3.6vw,23px);line-height:1.05}
+.card span{color:var(--muted);font-size:12.5px}
+.note{background:var(--card);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:13px 15px;margin:0 0 1.4em;font-size:15.5px}
+.facts h2{font-stretch:85%;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Hayalet Trafik</h1>
+    <p class="lede">Çembersel bir yol. Kaza yok, ışık yok, kavşak yok. Tek bir sürücü bir saniyeliğine frene bassın ve arkasında ne olduğunu izle.</p>
+  </header>
+  <main>
+    <div class="stage"><canvas id="cv" role="img" aria-label="Çembersel yolda araçlar"></canvas></div>
+    <div class="strip"><canvas id="sp" role="img" aria-label="Zaman-konum çizelgesi: tıkanıklık dalgası"></canvas></div>
+    <div class="row">
+      <button class="btn" id="brake" type="button">BİR ARAÇ FREN YAPSIN</button>
+      <button class="btn sec" id="reset" type="button">Sıfırla</button>
+    </div>
+    <div class="ctl">
+      <div class="t"><span>Araç sayısı</span><b id="nv">22</b></div>
+      <input type="range" id="n" min="8" max="60" step="1" value="22">
+      <div class="t" style="margin-top:10px"><span>Sürücü tepki süresi</span><b id="rv">0,8 s</b></div>
+      <input type="range" id="r" min="0.2" max="2" step="0.1" value="0.8">
+      <div class="t" style="margin-top:10px"><span>Takip mesafesi</span><b id="gv">normal</b></div>
+      <input type="range" id="g" min="0.5" max="2.5" step="0.1" value="1.4">
+    </div>
+    <div class="grid">
+      <div class="card"><b id="avg">—</b><span>ortalama hız</span></div>
+      <div class="card"><b id="stopped">0</b><span>duran araç</span></div>
+      <div class="card"><b id="wave">—</b><span>tıkanıklık dalgası</span></div>
+      <div class="card"><b id="flow">—</b><span>yol kapasitesi kullanımı</span></div>
+    </div>
+    <p class="note" id="note">Düğmeye bas: bir araç bir anlığına yavaşlayacak. Arkasındaki araçlar biraz daha fazla yavaşlayacak ve dalga geriye doğru yayılacak.</p>
+    <section class="facts">
+      <h2>Tıkanıklığın sebebi çoğu zaman yok</h2>
+      <p>Yoğun trafikte tek bir ani frenleme, arkadaki her sürücünün biraz daha fazla yavaşlamasına yol açar. Birkaç araç sonra kuyruk tamamen durur. Bu yüzden saatlerce ilerleyip kuyruğun başına vardığında ortada kaza ya da engel bulamazsın: tıkanıklık bir olayın değil, davranışın sonucudur.</p>
+      <h2>Dalga geriye gider, araçlar ileri</h2>
+      <p>Alttaki çizelgede her çizgi bir aracın yolculuğu. Koyu şeritler duran araçları gösterir ve bu şeritler sola, yani <b>araçların gittiği yönün tersine</b> kayar. Tıkanıklık dalgası tipik olarak saatte 15-20 kilometre hızla geriye doğru yayılır; sen ileri giderken kuyruk sana doğru gelir.</p>
+      <h2>Asıl belirleyen yoğunluk</h2>
+      <p>Araç sayısını azalt ve aynı freni tekrarla: belli bir yoğunluğun altında dalga doğmadan sönüyor, trafik kendini toparlıyor. Yoğunluk arttıkça sistem kırılgan hâle geliyor ve en küçük bozulma tıkanıklığa dönüşüyor. Trafik mühendisliğinde bu geçiş noktasına <b>kritik yoğunluk</b> denir; yolun kapasitesi aslında burada biter, araç sayısı artmaya devam etse de taşınan araç sayısı düşer.</p>
+      <h2>Takip mesafesinin iki yüzü</h2>
+      <p>Geniş takip mesafesi ani frenleri yutar ve dalgayı sönümler. Ama aynı yola daha az araç sığdırır: kaydırıcıyı sonuna getirip araç sayısını yüksek tutarsan yol zaten tıkanır, çünkü herkesin istediği boşluk mevcut yoldan fazladır. Gerçek trafikte de denge buradadır: yakın takip kapasiteyi artırmaz, sadece sistemi kırılganlaştırır.</p>
+      <h2>Tepki süresi</h2>
+      <p>Tepki süresi uzadıkça sürücü öndekinin yavaşladığını geç fark eder ve daha sert fren yapar; bu da arkadaki dalgayı büyütür. Telefona bakmak, yorgunluk ve yakın takip birleştiğinde dalga üreten asıl kombinasyon ortaya çıkar.</p>
+    </section>
+    <p class="fine">Basitleştirilmiş bir takip modelidir: araçlar öndeki aracın hızına ve mesafesine göre ivmelenir, şerit değiştirme ve sürücü farklılıkları modellenmez. Sayılar temsilîdir. Bilgilendirme amaçlıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d'), sp = $('sp'), sctx = sp.getContext('2d');
+  let W = 600, H = 300, SW = 600, SH = 130, cars = [], L = 600, last = 0, t = 0, hist = [], waveSpeed = 0, lastJamPos = null;
+  const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  function size(){
+    const dp = Math.min(devicePixelRatio || 1, 2);
+    let r = cv.getBoundingClientRect(); W = r.width || 600; H = r.height || 300;
+    cv.width = Math.round(W * dp); cv.height = Math.round(H * dp); ctx.setTransform(dp, 0, 0, dp, 0, 0);
+    r = sp.getBoundingClientRect(); SW = r.width || 600; SH = r.height || 130;
+    sp.width = Math.round(SW * dp); sp.height = Math.round(SH * dp); sctx.setTransform(dp, 0, 0, dp, 0, 0);
+    sctx.fillStyle = '#070A0E'; sctx.fillRect(0, 0, SW, SH);
+  }
+  const N = () => +$('n').value, RT = () => +$('r').value, GAP = () => +$('g').value;
+  function init(){
+    cars = []; const n = N();
+    const space = L / n - 5, vEq = Math.max(2, Math.min(24, (space - 6) / Math.max(.5, GAP())));
+    for (let i = 0; i < n; i++) cars.push({ x: i * (L / n), v: vEq, hist: [], brake: 0, delay: [] });
+    hist = []; sctx.fillStyle = '#070A0E'; sctx.fillRect(0, 0, SW, SH);
+    readout();
+  }
+  function readout(){
+    $('nv').textContent = N(); $('rv').textContent = RT().toFixed(1).replace('.', ',') + ' s';
+    $('gv').textContent = GAP() < .9 ? 'çok yakın' : GAP() < 1.6 ? 'normal' : GAP() < 2.1 ? 'geniş' : 'çok geniş';
+  }
+  ['n', 'r', 'g'].forEach(id => $(id).addEventListener('input', () => { readout(); if (id === 'n') init(); }));
+  function step(dt){
+    const n = cars.length, vmax = 24, aMax = 2.2, bMax = 5.5, T = GAP(), s0 = 6, rt = RT();
+    cars.forEach((c, i) => {
+      const lead = cars[(i + 1) % n];
+      let gap = lead.x - c.x; if (gap < 0) gap += L;
+      gap -= 5;
+      const dv = c.v - lead.v;
+      // tepki gecikmesi: öndekinin durumu gecikmeli algılanır
+      c.delay.push({ v: lead.v, gap });
+      const steps = Math.max(1, Math.round(rt / dt));
+      const seen = c.delay.length > steps ? c.delay[c.delay.length - 1 - steps] : c.delay[0];
+      if (c.delay.length > 200) c.delay.shift();
+      const sStar = s0 + Math.max(0, c.v * T + c.v * (c.v - seen.v) / (2 * Math.sqrt(aMax * bMax)));
+      let acc = aMax * (1 - Math.pow(c.v / vmax, 4) - Math.pow(sStar / Math.max(1, seen.gap), 2));
+      if (c.brake > 0){ acc = -6.5; c.brake -= dt; }
+      c.v = Math.max(0, Math.min(vmax, c.v + acc * dt));
+      c.x = (c.x + c.v * dt) % L;
+    });
+    t += dt;
+    // istatistikler
+    const avg = cars.reduce((a, c) => a + c.v, 0) / cars.length;
+    const stopped = cars.filter(c => c.v < 3).length;
+    $('avg').textContent = Math.round(avg * 3.6) + ' km/s';
+    $('stopped').textContent = stopped;
+    $('flow').textContent = Math.round(cars.length * 5 / L * 100) + '%';
+    // dalga hızı: en yavaş aracın konumu
+    const jam = cars.reduce((a, c) => c.v < a.v ? c : a);
+    if (stopped > 1){
+      if (lastJamPos !== null){
+        let d = jam.x - lastJamPos; if (d > L / 2) d -= L; if (d < -L / 2) d += L;
+        waveSpeed = waveSpeed * .9 + (d / dt) * .1;
+        $('wave').textContent = Math.round(Math.abs(waveSpeed * 3.6)) + ' km/s geri';
+      }
+      lastJamPos = jam.x;
+    } else { lastJamPos = null; $('wave').textContent = 'yok'; }
+    // zaman-konum çizelgesi
+    if (hist.length === 0 || t - hist[hist.length - 1].t > .08){
+      hist.push({ t, snap: cars.map(c => ({ x: c.x, v: c.v })) });
+      if (hist.length > SW) hist.shift();
+    }
+  }
+  function drawStrip(){
+    sctx.fillStyle = '#070A0E'; sctx.fillRect(0, 0, SW, SH);
+    hist.forEach((h, i) => {
+      h.snap.forEach(c => {
+        const x = i, y = (c.x / L) * (SH - 16) + 8;
+        const v = c.v / 24;
+        sctx.fillStyle = v < .12 ? css('--stop') : v < .5 ? css('--slow') : css('--fast');
+        sctx.fillRect(x, y, 1.6, 2);
+      });
+    });
+    sctx.fillStyle = css('--muted'); sctx.font = '600 11px "Archivo", system-ui, sans-serif';
+    sctx.fillText('zaman →', 8, SH - 4); sctx.fillText('yoldaki konum ↑', 8, 12);
+  }
+  function draw(){
+    ctx.fillStyle = '#070A0E'; ctx.fillRect(0, 0, W, H);
+    const cx = W / 2, cy = H / 2, R = Math.min(W, H) * .36;
+    ctx.strokeStyle = '#1E2531'; ctx.lineWidth = 26;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+    ctx.strokeStyle = '#2A3240'; ctx.lineWidth = 2; ctx.setLineDash([6, 10]);
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    cars.forEach(c => {
+      const a = (c.x / L) * Math.PI * 2 - Math.PI / 2;
+      const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
+      const v = c.v / 24;
+      ctx.fillStyle = v < .12 ? css('--stop') : v < .5 ? css('--slow') : css('--fast');
+      ctx.save(); ctx.translate(x, y); ctx.rotate(a + Math.PI / 2);
+      ctx.fillRect(-4.5, -8, 9, 16); ctx.restore();
+    });
+    ctx.fillStyle = css('--muted'); ctx.font = '600 12.5px "Archivo", system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('yeşil: akıyor · sarı: yavaş · kırmızı: durdu', cx, H - 12);
+    ctx.textAlign = 'left';
+  }
+  function loop(now){
+    const dt = Math.min(.04, (now - last) / 1000); last = now;
+    step(dt); draw(); drawStrip(); requestAnimationFrame(loop);
+  }
+  $('brake').addEventListener('click', () => {
+    const c = cars[Math.floor(Math.random() * cars.length)];
+    c.brake = 2.2;
+    $('note').innerHTML = '<b>Bir araç fren yaptı.</b> Çizelgede koyu bir şerit belirip geriye doğru kayacak. Şimdi araç sayısını düşürüp aynı deneyi tekrarla: aynı fren, bu kez hiçbir şey yapmıyor.';
+  });
+  $('reset').addEventListener('click', init);
+  window.addEventListener('resize', () => { size(); });
+  size(); init(); last = performance.now(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
