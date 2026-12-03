@@ -159,7 +159,10 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
     <li data-tags="body"><a href="hickirik.html" style="--h:205"><canvas data-p="hic"></canvas><div class="txt"><h2 data-i="t99"></h2><p data-i="d99"></p><span class="kind"><span data-i="k99"></span> <span class="only" data-i="only"></span></span></div></a></li>
     <li data-tags="body time"><a href="ruyada-beden.html" style="--h:280"><canvas data-p="sleep"></canvas><div class="txt"><h2 data-i="t100"></h2><p data-i="d100"></p><span class="kind"><span data-i="k100"></span> <span class="only" data-i="only"></span></span></div></a></li>
     <li data-tags="space game num"><a href="istasyonda-hayat.html" style="--h:188"><canvas data-p="eclss"></canvas><div class="txt"><h2 data-i="t101"></h2><p data-i="d101"></p><span class="kind"><span data-i="k101"></span> <span class="only" data-i="only"></span></span></div></a></li>
-  </ul>
+      <li data-tags="er num game"><a href="kac-muz-eder.html" style="--h:45"><canvas data-p="nana"></canvas><div class="txt"><h2 data-i="t102"></h2><p data-i="d102"></p><span class="kind"><span data-i="k102"></span> <span class="only" data-i="only"></span></span></div></a></li>
+    <li data-tags="body game num"><a href="ne-kadar-derine.html" style="--h:195"><canvas data-p="dive"></canvas><div class="txt"><h2 data-i="t103"></h2><p data-i="d103"></p><span class="kind"><span data-i="k103"></span> <span class="only" data-i="only"></span></span></div></a></li>
+    <li data-tags="er time num"><a href="kacta-hata-yaparsin.html" style="--h:265"><canvas data-p="vardiya"></canvas><div class="txt"><h2 data-i="t104"></h2><p data-i="d104"></p><span class="kind"><span data-i="k104"></span> <span class="only" data-i="only"></span></span></div></a></li>
+</ul>
   <footer data-i="foot"></footer>
 </div>
 <script>
@@ -267,6 +270,9 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
       t99:'Hıçkırık', d99:'68 yıl hıçkıran adam, diyaframın kaçak kasılması ve hangi çare gerçekten işe yarıyor.', k99:'Anlatım',
       t100:'Rüyada Beden', d100:'Uyurken nabzın ve kasların ne yapıyor? Uyku felci nereden geliyor?', k100:'Gece boyunca',
       t101:'İstasyonda Hayat', d101:'Dört astronot, 4,5 kilovat. Oksijen, su, sera ve deney aynı bütçeden besleniyor.', k101:'Yaşam destek oyunu',
+      t102:'Kaç Muz Eder?', d102:'Röntgen, tomografi, uçuş, bir yıl doğal fon. Hepsini muzla ölçelim: bir muz 0,1 mikrosievert.', k102:'Radyasyon ölçeği',
+      t103:'Ne Kadar Derine?', d103:'Otuz metrede amfora var. Hava dört kat hızlı bitiyor, çıkarken acele edersen kanın köpürüyor.', k103:'Dalış oyunu',
+      t104:'Kaçta Hata Yaparsın?', d104:'On günlük nöbet listeni kur. On yedi saat ayakta kalmak %0,05 alkole denk.', k104:'Vardiya simülasyonu',
       f_all:'Hepsi', f_body:'Vücut', f_er:'Acil tıp', f_space:'Uzay ve fizik', f_time:'Zaman', f_num:'Sayılar', f_game:'Oyun',
       only:'', foot:'Bilgilendirme amaçlıdır, tıbbi tavsiye değildir. Acil bir durumda 112’yi ara.', title:'Aha' },
     en:{ lede:'Small interactive pages about science, the body and time.',
@@ -371,6 +377,9 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
       t99:'Hiccups', d99:'The man who hiccupped for 68 years, and which remedy actually works.', k99:'Explainer',
       t100:'Your Body While Dreaming', d100:'What your pulse and muscles do all night, and where sleep paralysis comes from.', k100:'Through the night',
       t101:'Life on the Station', d101:'Four astronauts, 4.5 kilowatts. Oxygen, water, greenhouse and lab share one budget.', k101:'Life-support game',
+      t102:'How Many Bananas?', d102:'X-rays, CT scans, flights, a year of background. Measured in bananas: one banana is 0.1 microsievert.', k102:'Radiation scale',
+      t103:'How Deep?', d103:'An amphora at thirty metres. Air burns four times faster and rushing up makes your blood fizz.', k103:'Diving game',
+      t104:'When Do You Slip?', d104:'Build ten days of shifts. Seventeen hours awake equals 0.05% blood alcohol.', k104:'Shift simulator',
       f_all:'All', f_body:'Body', f_er:'Emergency medicine', f_space:'Space and physics', f_time:'Time', f_num:'Numbers', f_game:'Games',
       only:'(Turkish for now)', foot:'For information only, not medical advice. In an emergency, call your local emergency number.', title:'Aha' }
   };
@@ -419,6 +428,84 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
       const fig = (x > .36 && x < .64 && y > .3 && y < .38) || (Math.abs((x - .64) + (y - .38) * .45) < .045 && y > .34 && y < .72);
       out.push([x, y, .008 + r() * .014, fig, .82 + r() * .3]); } return out; })();
   const draw = {
+    nana(ctx, w, h, t){
+      const cx = w * .5, cy = h * .5, GA = 2.39996, sc = Math.min(w, h) * .21;
+      for (let i = 0; i < 15; i++){
+        const r = .42 * Math.sqrt(i + .5), a = i * GA;
+        const L = sc * .95;
+        ctx.save();
+        ctx.translate(cx + Math.cos(a) * r * sc, cy + Math.sin(a) * r * sc);
+        ctx.rotate(a + Math.sin(t * .7 + i) * .05);
+        ctx.fillStyle = '#F2C53D';
+        ctx.beginPath();
+        ctx.moveTo(-.5 * L, .10 * L);
+        ctx.quadraticCurveTo(0, -.46 * L, .5 * L, .10 * L);
+        ctx.quadraticCurveTo(0, -.14 * L, -.5 * L, .10 * L);
+        ctx.fill();
+        ctx.fillStyle = '#6B4A17';
+        ctx.beginPath(); ctx.arc(-.5 * L, .10 * L, L * .06, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(.5 * L, .10 * L, L * .06, 0, 7); ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = dark() ? '#8A95AC' : '#5A6270';
+      ctx.font = '600 12px "Instrument Sans", system-ui, sans-serif';
+      ctx.fillText('1 muz = 0,1 µSv', 14, h - 12);
+    },
+    dive(ctx, w, h, t){
+      const gr = ctx.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, '#5FD0E6'); gr.addColorStop(.42, '#17688E'); gr.addColorStop(1, '#04162A');
+      ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(240,250,255,.65)'; ctx.lineWidth = 2;
+      ctx.beginPath(); for (let x = 0; x <= w; x += 6) ctx.lineTo(x, 9 + Math.sin(x * .05 + t) * 2.4); ctx.stroke();
+      const dy = h * .34 + Math.sin(t * .45) * h * .14;
+      for (let i = 0; i < 7; i++){
+        const u = (t * .22 + i * .143) % 1, y = dy - u * (dy - 13);
+        ctx.strokeStyle = 'rgba(225,245,255,.5)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(w * .5 + 10, y, 1.3 + u * 2.6, 0, 7); ctx.stroke();
+      }
+      const y30 = h * .78;
+      ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = 'rgba(255,255,255,.32)'; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(0, y30); ctx.lineTo(w, y30); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = 'rgba(214,166,98,.9)';
+      ctx.beginPath(); ctx.ellipse(w * .5 - 52, y30 + 10, 22, 6, 0, 0, 7); ctx.fill();
+      ctx.save(); ctx.translate(w * .5, dy);
+      ctx.fillStyle = '#C9CFD4'; ctx.fillRect(-14, -9, 7, 20);
+      ctx.fillStyle = '#4C84AE';
+      ctx.beginPath(); ctx.ellipse(0, 0, 9, 12, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-2, 15, 4, 10, .25, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(5, 15, 4, 10, -.25, 0, 7); ctx.fill();
+      ctx.fillStyle = '#2B527A';
+      ctx.beginPath(); ctx.ellipse(-2, 26, 8, 3.4, .3, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(7, 26, 8, 3.4, -.3, 0, 7); ctx.fill();
+      ctx.fillStyle = '#E8C9A8'; ctx.beginPath(); ctx.arc(3, -14, 6.4, 0, 7); ctx.fill();
+      ctx.fillStyle = '#AFE9F5'; ctx.beginPath(); ctx.ellipse(6, -16, 4.8, 3.6, 0, 0, 7); ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = 'rgba(255,255,255,.62)'; ctx.font = '600 12px "Instrument Sans", system-ui, sans-serif';
+      ctx.fillText('30 m · amfora', 14, y30 - 8);
+    },
+    vardiya(ctx, w, h, t){
+      const seg = w / 4, off = (t * 15) % seg;
+      for (let d = -1; d < 6; d++){
+        ctx.fillStyle = 'rgba(130,150,210,.11)';
+        ctx.fillRect(d * seg - off + seg * .58, 0, seg * .30, h);
+      }
+      const thr = h * .70;
+      ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(224,86,106,.5)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(0, thr); ctx.lineTo(w, thr); ctx.stroke(); ctx.restore();
+      const yv = x => { const p = ((x + off) / seg) * 6.2832;
+        return h * .44 - (Math.sin(p) - .25 * Math.sin(2 * p)) * h * .25; };
+      ctx.lineWidth = 2.3; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      let px = 0, py = yv(0);
+      for (let x = 3; x <= w; x += 3){
+        const y = yv(x);
+        ctx.strokeStyle = y > thr ? '#E0566A' : y > thr - h * .13 ? '#E8B23C' : '#5FD39B';
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+        px = x; py = y;
+      }
+      ctx.fillStyle = dark() ? '#8A95AC' : '#5A6270';
+      ctx.font = '600 12px "Instrument Sans", system-ui, sans-serif';
+      ctx.fillText('17 saat ayakta = %0,05', 14, h - 12);
+    },
     eclss(ctx, w, h, t){
       const nodes = [[w*.2,h*.3,'#5FD3E0'],[w*.8,h*.3,'#C9A227'],[w*.5,h*.52,'#D8DEEA'],[w*.2,h*.76,'#4F9FE0'],[w*.8,h*.76,'#6FCF5F']];
       const links = [[2,1],[1,4],[3,0],[0,2],[2,3]];

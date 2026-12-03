@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaçta Hata Yaparsın?</title>
+<meta name="description" content="On günlük nöbet listeni kur. Uyanıklık eğrisi, uyku modelinin gerçek denklemleriyle hesaplansın ve kaç saatini alkollü sayılacak kadar yorgun çalıştığını gör.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080C;--ink:#ECEBF2;--muted:#8B8A9C;--card:#12131A;--line:#22242F;
+--off:#393D4C;--day:#54B0D8;--eve:#E8A24C;--night:#9B7BE0;--call:#E0566A;--ok:#5FD39B;--bad:#E0566A;--warn:#E8B23C;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{padding:3.5vh 0 1vh}
+h1{margin:0;font-family:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:clamp(34px,7.5vw,84px);line-height:.95;letter-spacing:-.02em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:36em;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:1.1em 0 9px}
+@media (min-width:680px){.cal{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.cal button{font:inherit;padding:7px 3px 8px;min-height:60px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1;touch-action:manipulation}
+.cal button u{text-decoration:none;font-size:11px;color:var(--muted);font-family:"Chakra Petch",monospace}
+.cal button s{text-decoration:none;font-size:12.5px;font-weight:700;font-family:"Chakra Petch",monospace}
+.cal button i{display:block;width:100%;height:4px;border-radius:2px}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0A0B10;margin:0 0 8px}
+.stage canvas{display:block;width:100%;height:clamp(300px,44vh,420px)}
+.cap{margin:0 0 10px;font-size:13px;color:var(--muted);max-width:44em}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 10px}
+@media (min-width:700px){.readout{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.r{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.r span{display:block;font-size:12px;color:var(--muted);line-height:1.25}
+.r b{font-family:"Chakra Petch",monospace;font-size:clamp(17px,3.6vw,21px);font-weight:700;display:block;margin-top:2px}
+.r.alarm{border-color:var(--bad)} .r.alarm b{color:var(--bad)}
+.r.good b{color:var(--ok)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.tools button{font:inherit;font-size:14px;font-weight:600;padding:9px 13px;min-height:46px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tools button:hover{border-color:var(--day)}
+.nap{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:9px 13px;min-height:46px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;-webkit-user-select:none;user-select:none}
+.nap input{accent-color:var(--ok);width:17px;height:17px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--day);outline-offset:3px}
+.log{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--day);border-radius:0 14px 14px 0;padding:13px 15px;margin:0 0 1.4em;min-height:4.6em;font-size:15.5px}
+.log b{color:var(--day)}
+.log.warn{border-left-color:var(--warn)} .log.warn b{color:var(--warn)}
+.log.bad{border-left-color:var(--bad)} .log.bad b{color:var(--bad)}
+.log.good{border-left-color:var(--ok)} .log.good b{color:var(--ok)}
+.facts h2{font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Kaçta Hata Yaparsın?</h1>
+    <p class="lede">On günlük nöbet listeni kur. Altındaki eğri, uyku biliminin kendi denklemleriyle hesaplanıyor: ne zaman uyandığın, ne kadar uyuduğun ve vücut saatinin o an nerede olduğu. Sonra sana tek bir sayı verecek — kaç saatini, kanında alkol varmış gibi çalışarak geçirdin.</p>
+  </header>
+  <main>
+    <div class="cal" id="cal"></div>
+
+    <div class="tools">
+      <button type="button" data-p="0">Sabit gündüz</button>
+      <button type="button" data-p="1">Dönüşümlü</button>
+      <button type="button" data-p="2">Üst üste dört gece</button>
+      <button type="button" data-p="3">Akşamdan geceye</button>
+      <button type="button" data-p="4">Gün aşırı 24 saat</button>
+      <label class="nap"><input type="checkbox" id="nap"> Nöbet öncesi şekerleme</label>
+    </div>
+
+    <div class="stage"><canvas id="cv" role="img" aria-label="On gün boyunca uyanıklık eğrisi"></canvas></div>
+    <p class="cap">Eğri yukarıdayken uyanıksın, aşağıdayken uykulu. Kesikli çizginin altı, uyanık kalmak için çaba harcadığın bölge. Üstteki renkli bloklar çalışma saatlerin, alttaki mavi bloklar uykun.</p>
+
+    <div class="readout">
+      <div class="r" id="rW"><span>En kötü an</span><b id="vW">—</b></div>
+      <div class="r" id="rB"><span>O anki alkol eşdeğeri</span><b id="vB">—</b></div>
+      <div class="r" id="rH"><span>Alkollü sayılacak kadar yorgun çalışılan süre</span><b id="vH">—</b></div>
+      <div class="r" id="rS"><span>Günlük ortalama uyku</span><b id="vS">—</b></div>
+    </div>
+
+    <p class="log" id="log">Günlere dokun, vardiya değişsin. Ya da yukarıdaki hazır düzenlerden birini seç.</p>
+
+    <section class="facts">
+      <h2>Uyanıklık iki şeyin toplamı</h2>
+      <p>Ne kadar uyanık olduğun iki ayrı mekanizmanın toplamıdır. Birincisi <b>uyku basıncı</b>: uyanık kaldığın her saat birikir, uyurken boşalır; bir borcun faiziyle büyümesi gibi. İkincisi <b>vücut saatin</b>: ne kadar uyuduğundan tamamen bağımsız olarak günün belirli saatlerinde seni uyandırır, belirli saatlerinde bastırır. Grafikteki eğrinin inip çıkması bu ikisinin toplamıdır. Bu yüzden sabah 4'te sekiz saat uyumuş biri bile, akşam 6'da on altı saattir ayakta olan birinden daha uykuludur.</p>
+      <h2>Gündüz uyumak gece uyumak değildir</h2>
+      <p>Gece vardiyasından çıkıp yatan biri, vücut saatinin tam "uyan" dediği saatte uyumaya çalışır. Sonuç, gece vardiyası çalışanlarının gün başına ortalama <b>bir ila dört saat daha az</b> uyumasıdır; üstelik bu uyku daha sığdır ve daha çok bölünür. Bu sayfada gece vardiyasının uyku penceresi bu yüzden kısa tutuluyor: eksik uyku, üst üste gelen gecelerde birikir. Dördüncü gecede neden en kötü hâlde olduğunun sebebi bu birikimdir, o günkü uykusuzluk değil.</p>
+      <h2>Yorgunluk, alkolle aynı dille ölçülebiliyor</h2>
+      <p>1997'de Nature'da yayımlanan bir çalışma, insanları ya uykusuz bıraktı ya da içirdi ve aynı el-göz koordinasyon testini uyguladı. İkisinin performans düşüşü birbirine çevrilebildi: <b>17 saat uyanık kalmak %0,05 kan alkolüne</b>, 24 saat uyanık kalmak %0,10'a denk geliyordu. Türkiye'de özel araç için yasal sınır %0,05, ticari araç için sıfırdır. Yani on yedinci saatini dolduran bir çalışan, aynı anda direksiyona geçse ehliyetini kaybedecek durumdadır — ama iş yerinde bunu ölçen hiçbir cihaz yoktur.</p>
+      <h2>Risk dördüncü gecede zirve yapıyor</h2>
+      <p>Yedi ayrı endüstriyel çalışmanın birleştirildiği bir çözümlemede kaza ve yaralanma riski, sabah vardiyasına kıyasla akşam vardiyasında <b>%18</b>, gece vardiyasında <b>%30</b> daha yüksek bulundu. Dahası risk üst üste gelen gecelerde tırmanıyor: ilk geceye göre ikincide %6, üçüncüde %17, dördüncüde <b>%36</b> daha fazla. Aynı tırmanış gündüz vardiyalarında da var ama çok daha küçük. Bu yüzden iş sağlığı önerileri üst üste gece sayısını dörtten aza indirmeye odaklanır.</p>
+      <h2>Vücut saati gece vardiyasına alışmıyor</h2>
+      <p>Buradaki hesapta vücut saatinin tepe noktası hep aynı yerde, akşamüstünde duruyor; gece çalışsan da kaymıyor. Bu bir basitleştirme değil, dönüşümlü çalışanlarda gözlenen durumun kendisi: izin günlerinde ve tatillerde gündüz hayatına dönüldüğü için <b>iç saat gece düzenine tam olarak uyum sağlamaz</b>. Yıllardır gece çalışan birinin bile saati çoğunlukla gündüz insanınınkine yakın kalır. Pratik sonucu şu: gece vardiyasının zorluğu "alışınca geçen" bir şey değil, her nöbette yeniden ödenen bir bedeldir. Eğrideki sabah 4-6 arası çukurun listenin neresinde olursan ol aynı yerde çıkmasının sebebi budur.</p>
+      <h2>Akşamdan geceye geçmek iki vardiya demek</h2>
+      <p>Akşam vardiyası 24:00'te biter, gece vardiyası 00:00'da başlar. Takvimde iki ayrı gün görünürler ama arada hiç ara yoktur: kesintisiz <b>on altı saat</b> eder. Üstteki "Akşamdan geceye" düzeni tam olarak bunu kurar; eğrinin o günlerde nasıl çöktüğüne bak. Liste yapılırken en çok gözden kaçan şey budur, çünkü kâğıt üzerinde her gün sekiz saat yazar.</p>
+      <h2>Şekerleme işe yarıyor</h2>
+      <p>Gece nöbetine başlamadan önce öğleden sonra alınan kısa bir uyku, uyku basıncının birikimini sıfırlamasa da kesintiye uğratır ve vardiyanın en kritik saatlerinde ölçülebilir fark yaratır. Aynı şekilde vardiya içinde alınan kısa uykuların dikkat ve tepki süresini düzelttiği pek çok çalışmada gösterilmiştir. Üstteki kutucuğu işaretleyip eğrinin gece vardiyalarındaki dip noktasının nasıl yükseldiğine bak: bu, listeyi değiştirmeden yapabileceğin tek şey.</p>
+    </section>
+    <p class="fine">Uyanıklık eğrisi Åkerstedt ve Folkard'ın Üç Süreç Modeli'nin yayımlanmış parametreleriyle hesaplanır: uyanıkken üstel düşüş (d = −0,0353/saat, alt asimptot 2,4), uykuda üstel toparlanma (üst asimptot 14,3), genliği 2,5 ve tepe noktası 16:48 olan sirkadiyen bileşen, uyanma sersemliği bileşeni ve KSS = 10,6 − 0,6 × uyanıklık dönüşümü. Modeli havacılıkta sınayan çalışma, uyanma sersemliği parametrelerinin varsayılan hâlini abartılı bulmuştur; buradaki dip bu yüzden gerçekte görülenden keskin olabilir. Risk katsayıları Folkard ve Tucker'ın 2003 tarihli derlemesinden, alkol eşdeğerliği Dawson ve Reid'in 1997 tarihli çalışmasından alınmıştır. Uyku pencereleri tipik davranışı temsil eden varsayımlardır ve kişiden kişiye değişir; bu sayfa kişisel bir değerlendirme veya tıbbi tavsiye değildir.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 820, H = 380, dpr = 1;
+
+  // ---------- Üç Süreç Modeli, yayımlanmış parametreler
+  const HA = 14.3, LA = 2.4, DW = -0.0353, GS = -0.3813;
+  const CA = 2.5, CP = 16.8, WC = -5.72 * 0.5, WD = -1.51;   // yayımlanmış W abartılı bulunduğu için yarıya indirildi
+  const kss = a => Math.max(1, Math.min(9, 10.6 - 0.6 * a));
+  const bacEq = h => Math.max(0, 0.00714 * (h - 10));      // Dawson & Reid: 17 sa → %0,05, 24 sa → %0,10
+
+  const TYPES = [
+    { k: 'İzin',   s: 'izin',  c: '#393D4C', work: null },
+    { k: 'Gündüz', s: '08–16', c: '#54B0D8', work: [8, 16] },
+    { k: 'Akşam',  s: '16–24', c: '#E8A24C', work: [16, 24] },
+    { k: 'Gece',   s: '00–08', c: '#9B7BE0', work: [0, 8] },
+    { k: 'Nöbet',  s: '24 sa', c: '#E0566A', work: [8, 32] }
+  ];
+  const PRESETS = [
+    [1,1,1,1,1,0,0,1,1,1],      // sabit gündüz
+    [1,1,2,2,0,3,3,0,1,1],      // dönüşümlü, aralarında izin günüyle
+    [3,3,3,3,0,0,1,1,0,0],      // üst üste dört gece
+    [1,1,2,3,2,3,0,0,1,1],      // akşamdan geceye: 16 saatlik çift vardiyalar
+    [4,0,4,0,4,0,4,0,4,0]       // gün aşırı 24 saat
+  ];
+  const DAYS = 10, WARM = 2, DT = 5 / 60;
+  let plan = PRESETS[1].slice(), nap = false, R = null;
+
+  // ---------- program kurulumu
+  function build(){
+    const work = [], sleep = [];
+    for (let i = -WARM; i < DAYS; i++){
+      const cyc = j => plan[((j % DAYS) + DAYS) % DAYS];   // liste döngüsel tekrar eder
+      const t = cyc(i), b = (i + WARM) * 24, prev = cyc(i - 1);
+      if (t === 1){ work.push([b + 8, b + 16]); sleep.push([b - 0.5, b + 7]); }
+      else if (t === 2){ work.push([b + 16, b + 24]); sleep.push([b + 1, b + 9]); }
+      else if (t === 3){ work.push([b, b + 8]); sleep.push([b + 9.5, b + 15]);
+                         if (nap && prev !== 3) sleep.push([b - 8, b - 5]); }
+      else if (t === 4){ work.push([b + 8, b + 32]); sleep.push([b - 0.5, b + 7], [b + 33.5, b + 41]); }
+      else sleep.push([b, b + 8]);
+    }
+    return { work, sleep };
+  }
+  const inAny = (iv, t) => { for (let i = 0; i < iv.length; i++) if (t >= iv[i][0] && t < iv[i][1]) return true; return false; };
+
+  // ---------- benzetim
+  function simulate(){
+    const { work, sleep } = build();
+    const T0 = WARM * 24, T1 = (WARM + DAYS) * 24;
+    const pts = [];
+    let S = 9, taw = 2, tas = 0, sw = 12, ss = 5, asleep = false;
+    let worst = null, bacHours = 0, sleepH = 0, workH = 0;
+
+    for (let t = 0; t < T1; t += DT){
+      const w = inAny(work, t), s = !w && inAny(sleep, t);
+      if (s){
+        if (!asleep){ asleep = true; ss = S; tas = 0; }
+        tas += DT; S = HA + (ss - HA) * Math.exp(GS * tas);
+        if (t >= T0) sleepH += DT;
+      } else {
+        if (asleep){ asleep = false; sw = S; taw = 0; }
+        taw += DT; S = LA + (sw - LA) * Math.exp(DW * taw);
+      }
+      const clock = t % 24;
+      const C = CA * Math.cos(2 * Math.PI * (clock - CP) / 24);
+      const Wi = asleep ? 0 : WC * Math.exp(WD * taw);
+      const a = S + C + Wi, k = kss(a);
+
+      if (t >= T0){
+        const tt = t - T0;
+        pts.push({ t: tt, k, w, s, awake: asleep ? 0 : taw });
+        if (w){
+          workH += DT;
+          const bq = bacEq(taw);
+          if (bq >= 0.05) bacHours += DT;
+          if (!worst || k > worst.k) worst = { t: tt, k, awake: taw, bac: bq };
+        }
+      }
+    }
+    // Folkard & Tucker: vardiya tipi ve üst üste gece
+    let runN = 0, peakRR = 1, peakTxt = '';
+    for (let i = 0; i < DAYS; i++){
+      const t = plan[i];
+      if (t === 3) runN++; else if (t !== 0) runN = 0; else runN = 0;
+      let base = t === 1 ? 1 : t === 2 ? 1.183 : t === 3 ? 1.304 : t === 4 ? 1.304 : 0;
+      if (!base) continue;
+      const esc = t === 3 ? [1, 1, 1.06, 1.17, 1.36][Math.min(4, runN)] : 1;
+      const rr = base * esc;
+      if (rr > peakRR){ peakRR = rr; peakTxt = t === 3 ? (runN + '. üst üste gece') : TYPES[t].k.toLowerCase() + ' vardiyası'; }
+    }
+    return { pts, worst, bacHours, sleepH, workH, peakRR, peakTxt };
+  }
+
+  // ---------- çizim
+  const PT = 26, PB = 30, PL = 4, PR = 4;
+  function fit(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    const r = cv.getBoundingClientRect();
+    W = Math.max(280, Math.round(r.width)); H = Math.max(240, Math.round(r.height));
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  const X = t => PL + t / (DAYS * 24) * (W - PL - PR);
+  const Y = k => PT + (Math.max(2, Math.min(9, k)) - 2) / 7 * (H - PT - PB);   // üstte uyanık, altta uykulu
+  const kcol = k => k < 5 ? '#5FD39B' : k < 6.5 ? '#C9D35F' : k < 7.5 ? '#E8B23C' : '#E0566A';
+
+  function draw(){
+    if (!R) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#0A0B10'; ctx.fillRect(0, 0, W, H);
+
+    // gece saatleri (00–06) koyu bantlar
+    for (let d = 0; d < DAYS; d++){
+      ctx.fillStyle = 'rgba(120,140,200,.055)';
+      ctx.fillRect(X(d * 24), PT, X(d * 24 + 6) - X(d * 24), H - PT - PB);
+    }
+    // gün ayraçları
+    ctx.strokeStyle = 'rgba(236,235,242,.10)'; ctx.lineWidth = 1;
+    for (let d = 0; d <= DAYS; d++){ ctx.beginPath(); ctx.moveTo(X(d * 24), PT); ctx.lineTo(X(d * 24), H - PB); ctx.stroke(); }
+
+    // KSS 7 eşiği
+    ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = 'rgba(224,86,106,.55)';
+    ctx.beginPath(); ctx.moveTo(PL, Y(7)); ctx.lineTo(W - PR, Y(7)); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = 'rgba(224,86,106,.8)'; ctx.font = '600 10.5px "Chakra Petch", monospace'; ctx.textAlign = 'left';
+    ctx.fillText('uykuyla mücadele', PL + 4, Y(7) - 4);
+
+    // eşiğin altındaki alan
+    ctx.save(); ctx.beginPath();
+    ctx.moveTo(X(R.pts[0].t), Y(7));
+    R.pts.forEach(p => ctx.lineTo(X(p.t), Y(Math.max(7, p.k))));
+    ctx.lineTo(X(R.pts[R.pts.length - 1].t), Y(7)); ctx.closePath();
+    ctx.fillStyle = 'rgba(224,86,106,.17)'; ctx.fill(); ctx.restore();
+
+    // eğri, KSS'ye göre renkli
+    ctx.lineWidth = 2.1; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    for (let i = 1; i < R.pts.length; i++){
+      const a = R.pts[i - 1], b = R.pts[i];
+      ctx.strokeStyle = kcol((a.k + b.k) / 2);
+      ctx.beginPath(); ctx.moveTo(X(a.t), Y(a.k)); ctx.lineTo(X(b.t), Y(b.k)); ctx.stroke();
+    }
+
+    // üstte çalışma blokları, altta uyku blokları
+    let i = 0;
+    while (i < R.pts.length){
+      if (R.pts[i].w){ let j = i; while (j < R.pts.length && R.pts[j].w) j++;
+        const d = Math.floor(R.pts[i].t / 24), tp = plan[Math.min(DAYS - 1, d)];
+        ctx.fillStyle = TYPES[tp].c;
+        ctx.fillRect(X(R.pts[i].t), PT - 15, Math.max(2, X(R.pts[j - 1].t) - X(R.pts[i].t)), 9);
+        i = j; } else i++;
+    }
+    i = 0;
+    while (i < R.pts.length){
+      if (R.pts[i].s){ let j = i; while (j < R.pts.length && R.pts[j].s) j++;
+        ctx.fillStyle = 'rgba(120,150,230,.55)';
+        ctx.fillRect(X(R.pts[i].t), H - PB + 5, Math.max(2, X(R.pts[j - 1].t) - X(R.pts[i].t)), 7);
+        i = j; } else i++;
+    }
+    ctx.fillStyle = 'rgba(236,235,242,.42)'; ctx.font = '600 10px "Chakra Petch", monospace';
+    ctx.textAlign = 'left'; ctx.fillText('çalışma', PL + 2, PT - 18);
+    ctx.fillText('uyku', PL + 2, H - PB + 21);
+
+    // gün numaraları
+    ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(236,235,242,.40)';
+    for (let d = 0; d < DAYS; d++) ctx.fillText(String(d + 1), X(d * 24 + 12), H - PB + 21);
+
+    // en kötü an
+    if (R.worst){
+      const x = X(R.worst.t), y = Y(R.worst.k);
+      ctx.strokeStyle = '#E0566A'; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(x, PT); ctx.lineTo(x, H - PB); ctx.stroke();
+      ctx.fillStyle = '#E0566A'; ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 7); ctx.fill();
+      ctx.fillStyle = '#0A0B10'; ctx.beginPath(); ctx.arc(x, y, 1.9, 0, 7); ctx.fill();
+      const lbl = 'en kötü an';
+      ctx.font = '700 11px "Chakra Petch", monospace';
+      const tw = ctx.measureText(lbl).width + 10;
+      const lx = Math.min(W - PR - tw, Math.max(PL, x - tw / 2));
+      ctx.fillStyle = 'rgba(224,86,106,.92)'; ctx.fillRect(lx, PT + 2, tw, 15);
+      ctx.fillStyle = '#17060A'; ctx.textAlign = 'left'; ctx.fillText(lbl, lx + 5, PT + 13);
+    }
+  }
+
+  // ---------- arayüz
+  function cal(){
+    $('cal').innerHTML = plan.map((t, i) =>
+      '<button type="button" data-d="' + i + '" aria-label="' + (i + 1) + '. gün: ' + TYPES[t].k + '">' +
+      '<u>' + (i + 1) + '. gün</u><s>' + TYPES[t].s + '</s><i style="background:' + TYPES[t].c + '"></i></button>'
+    ).join('');
+  }
+  const hhmm = t => { const h = Math.floor(t % 24), m = Math.round((t % 1) * 60 / 5) * 5; return String(h).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  const tr1 = v => v.toFixed(1).replace('.', ',');
+
+  function run(){
+    R = simulate(); cal(); draw();
+    const w = R.worst;
+    if (!w){
+      $('vW').textContent = '—'; $('vB').textContent = '—'; $('vH').textContent = '—';
+      $('vS').textContent = tr1(R.sleepH / DAYS) + ' sa';
+      ['rW','rB','rH'].forEach(id => $(id).className = 'r');
+      $('log').className = 'log'; $('log').innerHTML = 'On gün boyunca hiç çalışmıyorsun. Günlere dokunup vardiya ekle.';
+      return;
+    }
+    const day = Math.floor(w.t / 24) + 1;
+    $('vW').textContent = day + '. gün ' + hhmm(w.t);
+    $('vB').textContent = '%' + w.bac.toFixed(2).replace('.', ',');
+    $('vH').textContent = R.bacHours < 0.1 ? 'yok' : tr1(R.bacHours) + ' sa';
+    $('vS').textContent = tr1(R.sleepH / DAYS) + ' sa';
+    $('rW').className = 'r' + (w.k >= 7.5 ? ' alarm' : w.k < 6 ? ' good' : '');
+    $('rB').className = 'r' + (w.bac >= 0.05 ? ' alarm' : w.bac < 0.02 ? ' good' : '');
+    $('rH').className = 'r' + (R.bacHours >= 8 ? ' alarm' : R.bacHours < 0.1 ? ' good' : '');
+
+    const L = $('log');
+    const rr = Math.round((R.peakRR - 1) * 100);
+    let cls = 'good', txt;
+    if (w.k >= 7.5 || w.bac >= 0.05){
+      cls = 'bad';
+      txt = '<b>' + day + '. gün saat ' + hhmm(w.t) + '</b>: ' + Math.floor(w.awake) + ' saattir ayaktasın ve hâlâ iş başındasın. ' +
+            'Bu, kanında <b>%' + w.bac.toFixed(2).replace('.', ',') + ' alkol</b> varken çalışmaya denk. Aynı anda direksiyona geçsen yasal sınırın üstündesin.';
+    } else if (w.k >= 6.5){
+      cls = 'warn';
+      txt = 'En zor an <b>' + day + '. gün ' + hhmm(w.t) + '</b>: ' + Math.floor(w.awake) + ' saattir ayaktasın. Uykunla mücadele etmeye başladığın eşiğin hemen altındasın.';
+    } else {
+      txt = 'Bu düzende <b>en kötü anın bile iyi</b>: ' + day + '. gün ' + hhmm(w.t) + ', uyanıklığın eşiğin üstünde kalıyor. Günlük ortalama uykun ' + tr1(R.sleepH / DAYS) + ' saat.';
+    }
+    if (rr > 0) txt += ' Listedeki en riskli vardiya <b>' + R.peakTxt + '</b>; sabah vardiyasına göre kaza riski yaklaşık <b>%' + rr + '</b> daha yüksek.';
+
+    let runs = 0, mx = 0;
+    plan.forEach(t => { runs = t === 3 ? runs + 1 : 0; if (runs > mx) mx = runs; });
+    if (nap && mx >= 2) txt += ' Şekerleme yalnızca <b>serinin ilk gecesini</b> kurtarıyor: sonraki gecelerde uyanma saatin zaten öğleden sonraya kaydığı için eklenecek bir şey kalmıyor.';
+    if (plan.includes(4)) txt += ' Dikkat et: günlük ortalama uykun <b>' + tr1(R.sleepH / DAYS) + ' saat</b> çıkıyor, yani kâğıt üzerinde sorun yok gibi görünüyor. Zarar toplam uykuda değil, o uykunun nereye düştüğünde.';
+
+    L.className = 'log ' + cls; L.innerHTML = txt;
+  }
+
+  $('cal').addEventListener('click', e => {
+    const b = e.target.closest('button[data-d]'); if (!b) return;
+    const d = +b.dataset.d; plan[d] = (plan[d] + 1) % TYPES.length; run();
+  });
+  document.querySelectorAll('.tools button[data-p]').forEach(b => {
+    b.onclick = () => { plan = PRESETS[+b.dataset.p].slice(); run(); };
+  });
+  $('nap').onchange = e => { nap = e.target.checked; run(); };
+
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(cv); else window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', () => setTimeout(fit, 120));
+  run(); fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>

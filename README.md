@@ -106,6 +106,9 @@ Vücut, zaman ve acil servis üzerine küçük, bağımsız, etkileşimli web sa
 | Hıçkırık | `hickirik.html` | Diyafram animasyonu, sinir yolu şeması, Charles Osborne vakası ve çarelerin kanıt değerlendirmesi. |
 | Rüyada Beden | `ruyada-beden.html` | Gece boyunca uyku evreleri, nabız, kas tonusu ve rüya olasılığı; uyku felci ve hipnik sıçrama. |
 | İstasyonda Hayat | `istasyonda-hayat.html` | Gerçek ECLSS değerleriyle güç dağıtım oyunu: elektroliz, Sabatier, su geri kazanımı, sera; yük atma ve 30 günlük görev. |
+| Kaç Muz Eder? | `kac-muz-eder.html` | Doz kaynaklarına basarak muz yığını büyütme; yığın dört ayrı görsel rejimden geçiyor, logaritmik eşik şeridi halk limitinden ölümcül doza kadar nerede olduğunu gösteriyor. |
+| Ne Kadar Derine? | `ne-kadar-derine.html` | Parmakla sürükleyerek dalış: Bühlmann ZH-L16 doku modeli, gerçek renk soğurulması, Boyle ile genişleyen kabarcıklar, dekompresyonsuz kalan süre, tavan çizgisi ve azot narkozu. |
+| Kaçta Hata Yaparsın? | `kacta-hata-yaparsin.html` | Takvime vardiya yerleştirip uyanıklık eğrisini izleme; Üç Süreç Modeli'nin yayımlanmış parametreleri, Folkard-Tucker risk katsayıları ve Dawson-Reid alkol eşdeğerliği. |
 | On Saniye | `on-saniye.html` | Bilgisayarla üretilmiş 12 derivasyonlu EKG'lerle on saniyede "STEMI var mı?" oyunu. |
 
 ## Kategoriler

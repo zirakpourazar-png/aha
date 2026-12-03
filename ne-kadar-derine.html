@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ne Kadar Derine?</title>
+<meta name="description" content="Otuz metrede amfora var. Hava dört kat hızlı bitiyor, kan azot topluyor ve yukarı çıkmak inmekten zor. Parmağınla indir, yavaş çıkar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04080E;--ink:#E6F0F6;--muted:#7E93A4;--card:#0D151D;--line:#1A2733;--aqua:#4FC8E0;--warn:#E8B23C;--bad:#E0566A;--ok:#5FD39B;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{padding:3.5vh 0 1vh}
+h1{margin:0;font-family:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:clamp(34px,7.5vw,84px);line-height:.95;letter-spacing:-.02em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:36em;color:var(--muted)}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#020509;margin:1em 0 8px}
+.stage canvas{display:block;width:100%;height:clamp(400px,58vh,600px);touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 10px}
+@media (min-width:760px){.hud{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.h{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.h span{display:block;font-size:11.5px;color:var(--muted);line-height:1.2}
+.h b{font-family:"Chakra Petch",monospace;font-size:clamp(16px,3.6vw,20px);font-weight:700;display:block;margin-top:2px}
+.h .track{height:5px;border-radius:3px;background:#15202B;overflow:hidden;margin-top:5px}
+.h .track i{display:block;height:100%;transition:width .15s linear}
+.h.alarm{border-color:var(--bad)} .h.alarm b{color:var(--bad)}
+.h.good b{color:var(--ok)}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0 0 8px}
+.btn{font:inherit;font-weight:700;font-size:17px;padding:13px 18px;min-height:54px;border-radius:12px;border:0;background:var(--aqua);color:#04222A;cursor:pointer}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.log{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--aqua);border-radius:0 14px 14px 0;padding:13px 15px;margin:0 0 1.4em;min-height:4.6em;font-size:15.5px}
+.log b{color:var(--aqua)}
+.log.warn{border-left-color:var(--warn)} .log.warn b{color:var(--warn)}
+.log.bad{border-left-color:var(--bad)} .log.bad b{color:var(--bad)}
+.log.win{border-left-color:var(--ok)} .log.win b{color:var(--ok)}
+.facts h2{font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ne Kadar Derine?</h1>
+    <p class="lede">Otuz metrede bir amfora var. İnmek kolay. Zor olan şu: orada her nefes dört kat hava yakıyor, kanın azot topluyor ve yukarı çıkarken acele edersen o azot kabarcığa dönüşüyor. Parmağınla indir, sabırla çıkar.</p>
+  </header>
+  <main>
+    <div class="stage"><canvas id="cv" aria-label="Deniz kesiti, dalgıç ve derinlik"></canvas></div>
+
+    <div class="hud">
+      <div class="h" id="hD"><span>Derinlik</span><b id="vD">0,0 m</b></div>
+      <div class="h" id="hT"><span>Süre</span><b id="vT">0:00</b></div>
+      <div class="h" id="hA"><span>Tüp</span><b id="vA">200 bar</b><div class="track"><i id="bA" style="background:var(--aqua);width:100%"></i></div></div>
+      <div class="h" id="hR"><span>Çıkış hızı</span><b id="vR">0</b><div class="track"><i id="bR" style="background:var(--ok);width:0%"></i></div></div>
+      <div class="h" id="hN"><span>Deko'suz kalan</span><b id="vN">—</b></div>
+      <div class="h" id="hK"><span>Narkoz</span><b id="vK">yok</b><div class="track"><i id="bK" style="background:var(--warn);width:0%"></i></div></div>
+    </div>
+
+    <div class="row">
+      <button class="btn" id="go" type="button">Dalışa başla</button>
+      <button class="btn sec" id="reset" type="button">Yeniden</button>
+    </div>
+    <p class="log" id="log">Başlat, sonra <b>ekranda parmağını aşağı sürükle</b>. Dalgıç parmağını takip eder. Amforayı al ve yüzeye sağ salim dön.</p>
+
+    <section class="facts">
+      <h2>On metrede basınç ikiye katlanıyor</h2>
+      <p>Deniz suyunun her on metresi, bütün bir atmosferin ağırlığı kadar basınç yapar. Yüzeyde 1 bar altındasın; 10 metrede 2, 20 metrede 3, 30 metrede 4 bar. Tüpten aldığın hava bulunduğun derinliğin basıncında verilir, yoksa göğsün genişleyemez. Yani 30 metrede her nefeste <b>yüzeydekinin dört katı kadar hava molekülü</b> çekersin. Tüpün aynı tüp, ama dört kat hızlı biter. Bu yüzden derin dalışlarda süreyi azot değil çoğu zaman hava bitirir.</p>
+      <h2>Kırmızı ilk kaybolan renk</h2>
+      <p>Su, ışığın dalga boylarını eşit soğurmaz: kırmızı en hızlı, mavi en yavaş kaybolur. Kırmızı yaklaşık <b>beş metrede</b> biter, turuncu onda, sarı yirmide. Otuz metrede elinde kanayan bir kesik yeşilimsi siyah görünür, çünkü kırmızıyı yansıtacak kırmızı ışık kalmamıştır. Sayfadaki sahnenin renkleri indikçe gerçekten bu katsayılarla soğuruluyor; feneri yaktığın anda renklerin geri gelmesinin sebebi de bu.</p>
+      <h2>Azot çözünür, sonra köpürür</h2>
+      <p>Soluduğun havanın yüzde 79'u azottur ve vücudun onu kullanmaz. Basınç altında bu azot kana ve dokulara çözünür; tıpkı kapalı gazoz şişesindeki karbondioksit gibi. Yüzeye çıkmak kapağı açmaktır. Yavaş çıkarsan azot akciğerlerden sessizce geri verilir. Hızlı çıkarsan <b>dokuların içinde kabarcık olarak oluşur</b>: eklem ağrısı, deride lekeler, ağır olanlarda omurilik hasarı. Dalgıçların "vurgun" dediği şey budur.</p>
+      <h2>Her doku aynı hızda dolmuyor</h2>
+      <p>Kan akımı bol olan dokular hızlı dolar, hızlı boşalır; yağ ve eklem kıkırdağı gibi az kanlanan dokular saatlerce dolar ve saatlerce boşalır. Dalış bilgisayarları bu yüzden vücudu tek bir depo gibi değil, farklı hızlarda dolan onaltı ayrı bölme gibi hesaplar. Bu sayfadaki azot hesabı da <b>Bühlmann ZH-L16</b> modelinin onaltı bölmesini gerçek yarılanma süreleriyle çalıştırıyor; ekrandaki kırmızı çizgi, o anda en dolu bölmenin güvenle çıkabileceğin en sığ noktadır.</p>
+      <h2>Dakikada dokuz metre</h2>
+      <p>Çıkış hızının üst sınırı genellikle <b>dakikada 9-10 metre</b> kabul edilir; kendi kabarcıklarından yavaş çıkmak diye özetlenir. Üstüne, 5 metrede üç dakikalık bir güvenlik durağı yapılır. Bu durak zorunlu değildir ama en hızlı dolan dokulara fazlalığı sessizce bırakma şansı verir. Bu sayfada sürüklemen ne kadar hızlıysa çıkışın da o kadar hızlıdır; ölçer kırmızıya dönerse elini yavaşlat.</p>
+      <h2>Derinlikte düşünmek zorlaşıyor</h2>
+      <p>Basınç altında azotun sinir hücreleri üzerinde uyuşturucu bir etkisi vardır. Yaklaşık <b>otuz metreden</b> sonra belirginleşir: gecikmiş tepkiler, aşırı özgüven, dar bir göreve kilitlenip manometreyi unutma. Eski bir kuralla "yirmi metrenin altında her on metre bir kadeh" diye anlatılır. Tehlikeli olan sersemlik değil, sersemken verilen karardır; etkisi birkaç metre yukarı çıkınca tamamen geçer. Amatör dalışın 40 metrede bitmesinin sebeplerinden biri budur.</p>
+    </section>
+    <p class="fine">Azot yüklenmesi Bühlmann ZH-L16 bölme yarılanma süreleri ve a = 2·t<sup>−1/3</sup>, b = 1,005 − t<sup>−1/2</sup> katsayılarıyla hesaplanır; tolere edilen ortam basıncı (P−a)·b bağıntısından bulunur. Model ek güvenlik payı olmadan çalıştırıldığı için buradaki dekompresyonsuz süreler eğitim kuruluşlarının bilerek daha temkinli tuttuğu tablolardan farklı çıkar; derinde yakın, sığda daha uzundur. Hava tüketimi 12 litre 200 bar tüp ve dakikada 18 litre yüzey tüketimi varsayımına dayanır. Oynanabilirlik için zaman on kat hızlandırılmıştır. Bu bir dalış planlama aracı değildir ve eğitim yerine geçmez; dalış ancak sertifikalı eğitim ve eşle yapılır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 800, H = 520, dpr = 1;
+
+  // ---------- sabitler
+  const MAXD = 42, AMPH = 30, SEABED = 42;
+  const TANK_L = 12, TANK_BAR0 = 200, SAC = 18;      // litre, bar, L/dk yüzey tüketimi
+  const TSCALE = 10;                                  // 1 gerçek saniye = 10 oyun saniyesi
+  const PH2O = 0.0627, FN2 = 0.79;
+  const HT = [4, 8, 12.5, 18.5, 27, 38.3, 54.3, 77, 109, 146, 187, 239, 305, 390, 498, 635];
+  const AC = HT.map(t => 2 * Math.pow(t, -1 / 3));
+  const BC = HT.map(t => 1.005 - Math.pow(t, -0.5));
+  const pamb = d => 1 + d / 10;
+  const palv = d => (pamb(d) - PH2O) * FN2;
+  const P0 = palv(0);
+
+  const S = {
+    state: 'idle', d: 0, td: 0, t: 0, bar: TANK_BAR0,
+    tis: HT.map(() => P0), rate: 0, risk: 0, got: false,
+    stop: 0, maxd: 0, msg: '', token: 0, dragging: false
+  };
+  let bubbles = [], snow = [], fish = [], last = 0, raf = 0, shake = 0;
+
+  // ---------- renk: gerçek soğurulma katsayıları
+  function tint(hex, d, boost){
+    const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+    const amb = Math.exp(-0.055 * d) * (boost || 1);
+    const kr = Math.exp(-0.33 * d), kg = Math.exp(-0.052 * d), kb = Math.exp(-0.021 * d);
+    const f = v => Math.max(0, Math.min(255, Math.round(v)));
+    return 'rgb(' + f(r * kr * amb) + ',' + f(g * kg * amb) + ',' + f(b * kb * amb) + ')';
+  }
+  // dalgıcın feneri: yakınındaki nesnenin ışık yolu kısalır, renkleri geri gelir
+  const lampDepth = objD => objD * (1 - 0.78 * Math.exp(-Math.abs(objD - S.d) / 6.5));
+  const y2d = y => Math.max(0, Math.min(MAXD, (y - top0) / (H - top0 - 10) * MAXD));
+  const d2y = d => top0 + d / MAXD * (H - top0 - 10);
+  let top0 = 42;
+
+  // ---------- azot
+  function loadTissues(dt){
+    const pa = palv(S.d);
+    for (let i = 0; i < 16; i++) S.tis[i] += (pa - S.tis[i]) * (1 - Math.pow(2, -dt / (HT[i] * 60)));
+  }
+  function ceilingM(){
+    let c = 0;
+    for (let i = 0; i < 16; i++){ const p = (S.tis[i] - AC[i]) * BC[i]; const m = (p - 1) * 10; if (m > c) c = m; }
+    return c;
+  }
+  function loadPct(){                                   // en dolu bölmenin sınıra yakınlığı
+    const pa = pamb(S.d); let mx = 0;
+    for (let i = 0; i < 16; i++){
+      const M = pa / BC[i] + AC[i];
+      const gf = (S.tis[i] - pa) / Math.max(0.0001, M - pa);
+      if (gf > mx) mx = gf;
+    }
+    return Math.max(0, mx);
+  }
+  function ndlMin(){                                    // bu derinlikte deko'suz kalan süre
+    const pa = palv(S.d); let best = Infinity;
+    for (let i = 0; i < 16; i++){
+      const tgt = 1 / BC[i] + AC[i];
+      if (pa <= tgt) continue;
+      if (S.tis[i] >= tgt) return 0;
+      const t = HT[i] * Math.log2((pa - S.tis[i]) / (pa - tgt));
+      if (t < best) best = t;
+    }
+    return best;
+  }
+
+  // ---------- sahne nesneleri
+  function seed(){
+    snow = []; for (let i = 0; i < 90; i++) snow.push({ x: Math.random(), d: Math.random() * MAXD, s: 0.3 + Math.random() * 0.8, v: 0.15 + Math.random() * 0.5 });
+    fish = [
+      { x: .2, d: 6,  s: 1,   v: .055, c: '#F2D16B', L: 20 },
+      { x: .7, d: 9,  s: -1,  v: .045, c: '#E8A24C', L: 15 },
+      { x: .45, d: 15, s: 1,  v: .035, c: '#CFE3A8', L: 26 },
+      { x: .8, d: 22, s: -1,  v: .028, c: '#9FD6D0', L: 18 },
+      { x: .15, d: 27, s: 1,  v: .022, c: '#8FBACF', L: 32 }
+    ];
+    bubbles = [];
+  }
+
+  // ---------- çizim
+  function fit(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    const r = cv.getBoundingClientRect();
+    W = Math.max(280, Math.round(r.width)); H = Math.max(320, Math.round(r.height));
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    top0 = Math.round(H * 0.075);
+    draw();
+  }
+
+  function draw(){
+    const d = S.d, narc = Math.max(0, Math.min(1, (d - 20) / 24));
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#020509'; ctx.fillRect(0, 0, W, H);
+
+    // gökyüzü
+    const sky = ctx.createLinearGradient(0, 0, 0, top0);
+    sky.addColorStop(0, '#1A2E3E'); sky.addColorStop(1, '#4E7B8C');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, top0);
+    ctx.fillStyle = '#F5E6B8'; ctx.beginPath(); ctx.arc(W * .8, top0 * .42, top0 * .26, 0, 7); ctx.fill();
+
+    // su sütunu: her 2 metre bir şerit, gerçek soğurulmayla
+    const step = 2;
+    for (let z = 0; z < MAXD; z += step){
+      const y0 = d2y(z), y1 = d2y(z + step);
+      ctx.fillStyle = tint('#C8ECF7', z + step / 2, 1.0);
+      ctx.fillRect(0, y0, W, y1 - y0 + 1);
+    }
+
+    // yüzey dalgası
+    ctx.strokeStyle = 'rgba(240,250,255,.75)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += 6) ctx.lineTo(x, top0 + Math.sin(x * .045 + S.t * .9) * 2.6);
+    ctx.stroke();
+
+    // ışık huzmeleri
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < 4; k++){
+      const bx = W * (.15 + k * .24) + Math.sin(S.t * .25 + k) * 16;
+      const yEnd = d2y(26);
+      const gr = ctx.createLinearGradient(bx, top0, bx + 40, yEnd);
+      gr.addColorStop(0, 'rgba(190,235,255,.17)'); gr.addColorStop(.45, 'rgba(190,235,255,.06)'); gr.addColorStop(1, 'rgba(190,235,255,0)');
+      ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.moveTo(bx - 12, top0); ctx.lineTo(bx + 12, top0);
+      ctx.lineTo(bx + 60, yEnd); ctx.lineTo(bx + 6, yEnd); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+
+    // deniz tabanı
+    const yb = d2y(SEABED);
+    ctx.fillStyle = tint('#C2A878', SEABED); ctx.beginPath();
+    ctx.moveTo(0, H); ctx.lineTo(0, yb + 6);
+    for (let x = 0; x <= W; x += 24) ctx.lineTo(x, yb + 6 + Math.sin(x * .02) * 4);
+    ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+
+    // amfora kayalığı — dalgıç yaklaştıkça feneri rengini geri getirir
+    const ya = d2y(AMPH), xa = W * 0.56 - 58, la = lampDepth(AMPH);
+    ctx.fillStyle = tint('#5A5A52', la, 1.25);
+    ctx.beginPath(); ctx.ellipse(xa, ya + 13, 54, 15, 0, 0, 7); ctx.fill();
+    if (!S.got) amphora(xa, ya, la);
+
+    // marine snow
+    ctx.fillStyle = 'rgba(220,240,250,.30)';
+    snow.forEach(p => {
+      const y = d2y(p.d); if (y < top0) return;
+      ctx.globalAlpha = .18 + .22 * Math.exp(-0.03 * p.d);
+      ctx.beginPath(); ctx.arc(p.x * W, y, p.s, 0, 7); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+
+    fish.forEach(f => drawFish(f));
+    bubbles.forEach(b => {
+      const y = d2y(b.d); if (y < top0) return;
+      const r = b.r0 * Math.pow(pamb(b.d0) / pamb(b.d), 1 / 3);   // Boyle: çıkarken şişer
+      ctx.strokeStyle = 'rgba(225,245,255,.55)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(b.x, y, r, 0, 7); ctx.stroke();
+    });
+
+    // tavan çizgisi (deko borcu)
+    const cm = ceilingM();
+    if (cm > 0.2){
+      const yc = d2y(cm);
+      ctx.save(); ctx.strokeStyle = '#E0566A'; ctx.lineWidth = 2; ctx.setLineDash([9, 7]);
+      ctx.beginPath(); ctx.moveTo(0, yc); ctx.lineTo(W, yc); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = '#E0566A'; ctx.font = '700 12px "Chakra Petch", monospace'; ctx.textAlign = 'left';
+      ctx.fillText('bu çizginin üstüne çıkma · ' + cm.toFixed(1) + ' m', 10, yc - 7);
+    }
+    // güvenlik durağı bandı
+    if (S.state === 'diving' && S.got && S.d < 12){
+      const y5 = d2y(5), y6 = d2y(6.5), y4 = d2y(3.5);
+      ctx.fillStyle = 'rgba(95,211,155,.14)'; ctx.fillRect(0, y4, W, y6 - y4);
+      ctx.fillStyle = 'rgba(95,211,155,.9)'; ctx.font = '700 12px "Chakra Petch", monospace'; ctx.textAlign = 'right';
+      ctx.fillText('güvenlik durağı ' + Math.max(0, 180 - S.stop).toFixed(0) + ' sn', W - 10, y5 + 4);
+    }
+
+    diver(W * 0.56, d2y(d), d, narc);
+
+    // derinlik cetveli
+    ctx.textAlign = 'left'; ctx.font = '600 11px "Chakra Petch", monospace';
+    for (let z = 10; z <= MAXD; z += 10){
+      ctx.fillStyle = 'rgba(230,240,246,.30)';
+      ctx.fillRect(0, d2y(z), 16, 1); ctx.fillText(z + ' m', 20, d2y(z) + 4);
+    }
+
+    // narkoz: kararan kenarlar
+    if (narc > 0.02){
+      const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * (0.46 - narc * 0.26), W / 2, H / 2, Math.max(W, H) * 0.72);
+      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(2,8,16,' + (0.30 + narc * 0.55).toFixed(2) + ')');
+      ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  function amphora(x, y, d){
+    ctx.save(); ctx.translate(x, y);
+    ctx.fillStyle = tint('#C98A4B', d);
+    ctx.beginPath();
+    ctx.moveTo(-3, -22); ctx.lineTo(3, -22); ctx.lineTo(5, -16);
+    ctx.bezierCurveTo(16, -12, 15, 6, 0, 14);
+    ctx.bezierCurveTo(-15, 6, -16, -12, -5, -16); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = tint('#8A5A2E', d); ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(-4, -20); ctx.quadraticCurveTo(-13, -16, -10, -6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(4, -20); ctx.quadraticCurveTo(13, -16, 10, -6); ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawFish(f){
+    const y = d2y(f.d); if (y < top0 + 4) return;
+    const x = f.x * W;
+    ctx.save(); ctx.translate(x, y); ctx.scale(f.s, 1);
+    ctx.fillStyle = tint(f.c, f.d);
+    ctx.beginPath(); ctx.ellipse(0, 0, f.L * .5, f.L * .22, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-f.L * .5, 0); ctx.lineTo(-f.L * .75, -f.L * .18); ctx.lineTo(-f.L * .75, f.L * .18); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  function diver(x, y, d, narc){
+    ctx.save(); ctx.translate(x + Math.sin(S.t * 1.3) * (1 + narc * 3), y + Math.sin(S.t * .8) * 2);
+    // dalgıcı kendi feneri aydınlatır: ışık yolu kısa, ama kırmızı yine de kaybolur
+    const dd = d * 0.42, bo = Math.min(1.9, 1 + d * 0.032);
+    const sk = tint('#E8C9A8', dd, bo), su = tint('#3E6E96', dd, bo), tk = tint('#C9CFD4', dd, bo);
+    ctx.fillStyle = tk; ctx.fillRect(-16, -12, 9, 26);                 // tüp
+    ctx.fillStyle = su;
+    ctx.beginPath(); ctx.ellipse(0, 0, 11, 15, 0, 0, 7); ctx.fill();   // gövde
+    ctx.beginPath(); ctx.ellipse(-2, 18, 5, 13, .25, 0, 7); ctx.fill();// bacaklar
+    ctx.beginPath(); ctx.ellipse(6, 18, 5, 13, -.25, 0, 7); ctx.fill();
+    ctx.fillStyle = tint('#22425E', dd, bo);
+    ctx.beginPath(); ctx.ellipse(-2, 32, 9, 4, .3, 0, 7); ctx.fill();  // paletler
+    ctx.beginPath(); ctx.ellipse(8, 32, 9, 4, -.3, 0, 7); ctx.fill();
+    ctx.fillStyle = sk; ctx.beginPath(); ctx.arc(4, -17, 8, 0, 7); ctx.fill();
+    ctx.fillStyle = tint('#9FE4F2', dd, bo * 1.15);                           // maske
+    ctx.beginPath(); ctx.ellipse(7, -19, 6, 4.5, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = su; ctx.beginPath(); ctx.ellipse(16, 2, 9, 4, -.5, 0, 7); ctx.fill();  // kol
+    if (S.got){ ctx.save(); ctx.translate(22, 6); ctx.scale(.55, .55); amphora(0, 0, dd); ctx.restore(); }
+    ctx.restore();
+  }
+
+  // ---------- döngü: tek ve kesintisiz, duruma göre dallanır
+  function tick(ts){
+    raf = requestAnimationFrame(tick);
+    const dtr = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+    const dt = dtr * TSCALE;                                   // oyun saniyesi
+
+    if (S.state !== 'diving'){ S.t += dtr; ambient(dt); draw(); hud(); return; }
+    {
+      S.t += dt;
+      const prev = S.d;
+      const maxDesc = 30 / 60 * dt, maxAsc = 70 / 60 * dt;     // m/oyun-sn sınırları
+      const diff = S.td - S.d;
+      S.d += Math.max(-maxAsc, Math.min(maxDesc, diff));
+      S.d = Math.max(0, Math.min(MAXD, S.d));
+      S.maxd = Math.max(S.maxd, S.d);
+
+      const inst = (prev - S.d) / dt * 60;                      // m/dk, pozitif = çıkış
+      S.rate += (inst - S.rate) * Math.min(1, dt * 1.6);
+
+      loadTissues(dt);
+
+      // hava
+      S.bar -= SAC * pamb(S.d) / TANK_L * (dt / 60);
+      if (S.bar <= 0){ S.bar = 0; return finish('air'); }
+
+      // kabarcıklar
+      if (Math.random() < dt * 0.35) bubbles.push({ x: W * 0.56 + 12, d: S.d, d0: S.d, r0: 1.6 + Math.random() * 1.8 });
+      bubbles.forEach(b => b.d -= dt * 0.28 * (1 + 0.5 * Math.random()));
+      bubbles = bubbles.filter(b => b.d > 0.2);
+      snow.forEach(p => { p.d -= dt * p.v * 0.02; if (p.d < 0){ p.d = MAXD; p.x = Math.random(); } });
+      fish.forEach(f => { f.x += f.s * f.v * dt * 0.012; if (f.x > 1.08){ f.s = -1; } if (f.x < -0.08){ f.s = 1; } });
+
+      // amfora
+      if (!S.got && Math.abs(S.d - AMPH) < 1.6){ S.got = true; say('Amfora sende. Şimdi zor kısmı: <b>yavaş çık.</b> Ölçer yeşil kalsın, 5 metrede üç dakika bekle.', ''); }
+
+      // risk: tavan ihlali ve hızlı çıkış
+      const cm = ceilingM();
+      if (cm > 0.2 && S.d < cm - 0.3) S.risk += (cm - S.d) * dt * 0.55;
+      if (S.rate > 10) S.risk += (S.rate - 10) * dt * 0.030;
+
+      // güvenlik durağı
+      if (S.d > 3.5 && S.d < 6.5) S.stop += dt;
+
+      narcLog();
+
+      // yüzeye varış
+      if (S.d < 0.4 && S.t > 6){ finish(S.got ? 'surface' : 'empty'); draw(); hud(); return; }
+    }
+    draw(); hud();
+  }
+
+  // dalış dışında da sahne yaşasın
+  function ambient(dt){
+    snow.forEach(p => { p.d -= dt * p.v * 0.02; if (p.d < 0){ p.d = MAXD; p.x = Math.random(); } });
+    fish.forEach(f => { f.x += f.s * f.v * dt * 0.012; if (f.x > 1.08) f.s = -1; if (f.x < -0.08) f.s = 1; });
+    bubbles.forEach(b => b.d -= dt * 0.28);
+    bubbles = bubbles.filter(b => b.d > 0.2);
+  }
+
+  let narcSaid = false;
+  function narcLog(){
+    if (!narcSaid && S.d > 32){ narcSaid = true; say('Amforanın da altına indin. Bu derinlikte azot sinir hücrelerini uyuşturmaya başlar: <b>kenarlar kararıyor</b>, tepkin gecikiyor, hava iki kat hızlı bitiyor. Birkaç metre yukarı çıkınca tamamen geçer.', 'warn'); }
+  }
+
+  function say(html, cls){ const L = $('log'); L.className = 'log' + (cls ? ' ' + cls : ''); L.innerHTML = html; }
+
+  function finish(how){
+    S.state = 'done'; $('go').textContent = 'Tekrar dal';
+    const mm = Math.floor(S.t / 60), ss = Math.floor(S.t % 60);
+    const vr = v => v.toFixed(1).replace('.', ',');
+    const sum = ' Dalış: <b>' + vr(S.maxd) + ' m</b>, ' + mm + ' dakika ' + ss + ' saniye, tüpte ' + Math.round(S.bar) + ' bar kaldı.';
+    if (how === 'air') say('<b>Hava bitti</b> ve hâlâ ' + S.d.toFixed(0) + ' metredesin. Derinde her nefes yüzeydekinin ' + vr(pamb(S.d)) + ' katı hava yakıyordu; manometre derinde çok daha hızlı iner.' + (ceilingM() > 0.5 ? ' Üstelik doğrudan yüzeye de çıkamazdın: azot borcun ' + vr(ceilingM()) + ' metrede bir tavan oluşturmuştu.' : '') + sum, 'bad');
+    else if (S.risk > 26) say('<b>Vurgun.</b> Çok hızlı çıktın: dokularındaki azot akciğerlerden atılmaya vakit bulamadan kabarcığa döndü. Eklem ağrısı, deride lekeler, baş dönmesi. Ortalama çıkış hızın güvenli sınırın üstündeydi.' + sum, 'bad');
+    else if (how === 'empty') say('Yüzeye döndün ama <b>amfora aşağıda kaldı.</b> 30 metreye inmeyi dene; orada hava hızlı biter, acele etme bahanesi değil plan sebebidir.' + sum, 'warn');
+    else if (S.risk > 10) say('Çıktın, amfora elinde — ama çıkışın <b>sınırda</b>ydı. Gerçek dalışta bu profil "şansın varmış" denen profildir.' + sum, 'warn');
+    else say('<b>Temiz dalış.</b> Amfora elinde, azotun sessizce atıldı' + (S.stop > 150 ? ', güvenlik durağını da tamamladın' : '') + '. Yaptığın şey tam olarak şu: aşağı inmek fizik, yukarı çıkmak sabır.' + sum, 'win');
+  }
+
+  function hud(){
+    const d = S.d, narc = Math.max(0, Math.min(1, (d - 20) / 24));
+    $('vD').textContent = d.toFixed(1).replace('.', ',') + ' m';
+    $('vT').textContent = Math.floor(S.t / 60) + ':' + String(Math.floor(S.t % 60)).padStart(2, '0');
+    $('vA').textContent = Math.round(S.bar) + ' bar';
+    $('bA').style.width = (S.bar / TANK_BAR0 * 100) + '%';
+    $('hA').className = 'h' + (S.bar < 50 ? ' alarm' : '');
+    $('bA').style.background = S.bar < 50 ? 'var(--bad)' : 'var(--aqua)';
+
+    const r = Math.max(0, S.rate);
+    $('vR').textContent = r < 0.4 ? '0' : r.toFixed(0) + ' m/dk';
+    $('bR').style.width = Math.min(100, r / 24 * 100) + '%';
+    $('bR').style.background = r > 18 ? 'var(--bad)' : r > 10 ? 'var(--warn)' : 'var(--ok)';
+    $('hR').className = 'h' + (r > 18 ? ' alarm' : r <= 10 && r > 0.5 ? ' good' : '');
+
+    const n = ndlMin();
+    $('vN').textContent = S.state !== 'diving' ? '—' : (n === Infinity ? '∞' : (n < 1 ? 'bitti' : Math.floor(n) + ' dk'));
+    $('hN').className = 'h' + (n !== Infinity && n < 3 ? ' alarm' : '');
+
+    $('vK').textContent = narc < 0.04 ? 'yok' : narc < 0.3 ? 'hafif' : narc < 0.62 ? 'belirgin' : 'ağır';
+    $('bK').style.width = (narc * 100).toFixed(0) + '%';
+    $('hK').className = 'h' + (narc > 0.6 ? ' alarm' : '');
+  }
+
+  // ---------- giriş
+  function setTarget(clientY){
+    const r = cv.getBoundingClientRect();
+    S.td = y2d(clientY - r.top);
+  }
+  cv.addEventListener('pointerdown', e => {
+    if (S.state !== 'diving') return;
+    S.dragging = true; cv.setPointerCapture(e.pointerId); setTarget(e.clientY); e.preventDefault();
+  });
+  cv.addEventListener('pointermove', e => { if (S.dragging) setTarget(e.clientY); });
+  ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { S.dragging = false; }));
+  window.addEventListener('keydown', e => {
+    if (S.state !== 'diving') return;
+    if (e.key === 'ArrowDown'){ S.td = Math.min(MAXD, S.td + 1.2); e.preventDefault(); }
+    if (e.key === 'ArrowUp'){ S.td = Math.max(0, S.td - 1.2); e.preventDefault(); }
+  });
+
+  function start(){
+    S.state = 'diving'; S.d = 0; S.td = 2; S.t = 0; S.bar = TANK_BAR0;
+    S.tis = HT.map(() => P0); S.rate = 0; S.risk = 0; S.got = false; S.stop = 0; S.maxd = 0;
+    narcSaid = false; seed(); last = performance.now();
+    $('go').textContent = 'Devam';
+    say('Parmağını ekranda aşağı sürükle. Amfora <b>30 metrede</b>, tam altında, kayalığın üstünde.', '');
+  }
+  $('go').onclick = () => { if (S.state !== 'diving') start(); };
+  $('reset').onclick = () => {
+    S.state = 'idle'; S.d = 0; S.td = 0; S.t = 0; S.bar = TANK_BAR0; S.tis = HT.map(() => P0);
+    S.rate = 0; S.risk = 0; S.got = false; S.stop = 0; S.maxd = 0; narcSaid = false; seed();
+    $('go').textContent = 'Dalışa başla';
+    say('Başlat, sonra <b>ekranda parmağını aşağı sürükle</b>. Dalgıç parmağını takip eder. Amforayı al ve yüzeye sağ salim dön.', '');
+    draw(); hud();
+  };
+
+  seed(); hud();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(cv); else window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', () => setTimeout(fit, 120));
+  fit();
+  last = performance.now();
+  raf = requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
