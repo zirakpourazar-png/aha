@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patlayan Balina</title>
+<meta name="description" content="1970'te Oregon karayolları müdürlüğü karaya vuran balinayı yarım ton dinamitle patlattı. Sen daha iyisini yapabilir misin? Yapamazsın.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0906;--ink:#F0EADC;--muted:#968E7C;--card:#15140E;--line:#272519;--sand:#C9B383;--sea:#3E7A8C;--blub:#8E3B3B;--ok:#8FBF4C;--warn:#E8B23C;--bad:#E0566A;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{padding:3.5vh 0 1vh}
+h1{margin:0;font-family:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:clamp(34px,7.5vw,84px);line-height:.95;letter-spacing:-.02em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:36em;color:var(--muted)}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0D0C08;margin:1em 0 8px}
+.stage canvas{display:block;width:100%;height:clamp(300px,42vh,400px)}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 15px 14px;margin:0 0 9px}
+.ctl .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}
+.ctl label{font-size:13.5px;color:var(--muted)}
+.ctl b{font-family:"Chakra Petch",monospace;font-size:clamp(18px,4vw,23px)}
+.ctl em{font-style:normal;font-size:12.5px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--bad);height:30px}
+.hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 10px}
+@media (min-width:700px){.hud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.h{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 11px}
+.h span{display:block;font-size:11.5px;color:var(--muted);line-height:1.2}
+.h b{font-family:"Chakra Petch",monospace;font-size:clamp(16px,3.6vw,20px);font-weight:700;display:block;margin-top:2px}
+.h.alarm{border-color:var(--bad)} .h.alarm b{color:var(--bad)}
+.h.good b{color:var(--ok)}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0 0 8px}
+.row.three{grid-template-columns:1fr 1fr 1fr}
+.btn{font:inherit;font-weight:700;font-size:17px;padding:13px 18px;min-height:54px;border-radius:12px;border:0;background:var(--bad);color:#2A0A0D;cursor:pointer}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.dig{background:var(--sand);color:#2A2414}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+.log{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--sand);border-radius:0 14px 14px 0;padding:13px 15px;margin:0 0 1.4em;min-height:5em;font-size:15.5px}
+.log b{color:var(--sand)}
+.log.bad{border-left-color:var(--bad)} .log.bad b{color:var(--bad)}
+.log.win{border-left-color:var(--ok)} .log.win b{color:var(--ok)}
+.facts h2{font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Patlayan Balina</h1>
+    <p class="lede">9 Kasım 1970, Florence, Oregon. Sahile 14 metrelik, sekiz tonluk bir ispermeçet balinası vurdu. O yıllarda Oregon'un plajları yasal olarak <b>karayolu</b> sayıldığı için sorun Karayolları Müdürlüğü'ne düştü; onlar da büyük bir engeli nasıl kaldırıyorlarsa öyle kaldırmaya karar verdiler. Sen daha iyisini yapabilir misin?</p>
+  </header>
+  <main>
+    <div class="stage"><canvas id="cv" aria-label="Sahil kesiti: balina, seyirciler ve uzaktaki araba"></canvas></div>
+
+    <div class="ctl">
+      <div class="top">
+        <label for="amt">Dinamit</label>
+        <div style="text-align:right"><b id="vAmt">150 kg</b><br><em id="vCase">6 sandık</em></div>
+      </div>
+      <input type="range" id="amt" min="5" max="600" step="5" value="150">
+    </div>
+
+    <div class="hud">
+      <div class="h" id="hF"><span>Parça</span><b id="vF">—</b></div>
+      <div class="h" id="hS"><span>Martı yiyebilir (80 kg altı)</span><b id="vS">—</b></div>
+      <div class="h" id="hR"><span>En uzağa giden</span><b id="vR">—</b></div>
+      <div class="h" id="hD"><span>Vurulan</span><b id="vD">—</b></div>
+    </div>
+
+    <div class="row">
+      <button class="btn" id="go" type="button">Fitili ateşle</button>
+      <button class="btn sec" id="reset" type="button">Yeni balina</button>
+    </div>
+    <div class="row" id="digRow" style="display:none"><button class="btn dig" id="dig" type="button">Gömmeyi dene</button></div>
+    <p class="log" id="log">Dinamit miktarını seç ve ateşle. İki şeyi aynı anda başarman lazım: balina <b>martıların yiyebileceği kadar</b> küçük parçalara ayrılsın, ve hiçbir parça <b>250 metredeki seyircilere</b> ya da <b>400 metredeki arabaya</b> düşmesin.</p>
+
+    <section class="facts">
+      <h2>Yarım ton</h2>
+      <p>12 Kasım 1970'te mühendis George Thornton'ın onayıyla leşin altına <b>yirmi sandık</b>, yani yaklaşık yarım ton dinamit yerleştirildi. Beklenti, balinanın martıların toplayabileceği kadar küçük parçalara ayrılmasıydı. Patlamanın ardından olanları yerel televizyondan Paul Linnman anlattı: önce kan, yağ ve kumdan oluşan otuz metrelik bir sütun yükseldi, sonra bir görgü tanığının deyişiyle <b>"yağ kar fırtınası"</b> başladı. Seyirciler kaçıştı. Çeyrek mil, yani yaklaşık 400 metre ötede park etmiş yepyeni bir arabanın tavanı, düşen bir yağ parçasıyla ezildi. Arabanın sahibi Walter Umenhofer'in zararı sonradan devlet tarafından karşılandı.</p>
+      <h2>Olayın en acı ayrıntısı</h2>
+      <p>Anlatılanlara göre, patlayıcı eğitimi almış bir savaş gazisi olaydan önce ekibe <b>yirmi sandık değil yirmi çubuk</b> yeterli olur demişti. Bir çubuk yaklaşık çeyrek kilo, bir sandık yüz çubuk: yani önerilen miktarın <b>yüz katı</b> kullanıldı. Tavsiye dinlenmedi. Ezilen araba da onundu. Üstelik araba, bir bayiden <i>"Whale of a Deal"</i> yani "balina gibi fırsat" kampanyasıyla alınmıştı.</p>
+      <h2>Neden hiçbir miktar işe yaramıyor</h2>
+      <p>Bu sayfada ne kadar denersen dene kazanamazsın, çünkü sorun miktarda değil yöntemde. Bir cismi küçük parçalara ayırmak için gereken enerjiyle o parçaları uzağa fırlatan enerji <b>aynı enerjidir</b>. Yükü artırırsan parçalar küçülür ama hepsi birden daha hızlı fırlar; azaltırsan parçalar yerinde kalır ama balina da parçalanmaz, sadece yarılır. Grafikte iki ölçerin aynı anda yeşile dönmemesinin sebebi bir ayar hatası değil, enerjinin korunumu. Dinamit bu iş için yanlış alet; kazadan önce de yanlıştı.</p>
+      <h2>Düşen şeyin hızı kütlesine bağlı</h2>
+      <p>Parçaların hepsi aşağı yukarı aynı hızla fırlar ama aynı mesafeye gitmez. Küçük parçaların yüzey alanı kütlelerine oranla büyüktür, bu yüzden hava direnci onları hızla yavaşlatır ve yakına düşerler. Büyük parçalar ise havayı yarıp geçer. Yani <b>en uzağa giden, en büyük parçadır</b> — ve isabet ettiği şey için en tehlikelisi de odur. 400 metredeki arabayı ezen şeyin neden küçük bir damla değil de araba büyüklüğünde bir kütle olduğunun cevabı bu.</p>
+      <h2>Peki ne yapılıyor</h2>
+      <p>Oregon bir daha denemedi. Bugün karaya vuran büyük deniz memelileri genellikle olduğu yerde kuma gömülür, gelgit hattının uzağına taşınır ya da doğal süreçlere bırakılıp bölge çevrelenir. Bazı durumlarda leş açık denize çekilir, ama bu da sorunu başka yere taşıyabildiği için tercih edilmez. Hiçbiri izlenmesi eğlenceli değildir; zaten mesele de bu. Olay yerinin yakınındaki park 2020'de <b>Exploding Whale Memorial Park</b> adını aldı.</p>
+      <h2>Bu neden hâlâ anlatılıyor</h2>
+      <p>Görüntüler yerel bir haber bülteninde yayımlandı ve yıllarca unutuldu; internetin yaygınlaşmasıyla yeniden bulundu ve Oregon Ulaştırma Bakanlığı'nın kendi deyişiyle <b>"viral olan ilk haber"</b> hâline geldi. Elli yıl sonra hâlâ izlenmesinin sebebi sadece komik olması değil: tamamen makul bir mantık zinciriyle — bu bir engel, engelleri patlatırız — felakete varılabildiğini gösteriyor. Kimse aptalca davranmadı; herkes kendi alanının alışkanlığıyla davrandı.</p>
+    </section>
+    <p class="fine">Tarihsel ayrıntılar yayımlanmış haber ve arşiv kaynaklarına dayanır: 9 Kasım 1970'te karaya vuran yaklaşık 14 metre (45 fit), sekiz tonluk ispermeçet balinası, 12 Kasım'da yirmi sandık (yaklaşık yarım ton) dinamitle patlatıldı ve bir yağ parçası yaklaşık 400 metre ötedeki bir arabayı ezdi. Benzetimdeki parçalanma ve atış modeli basitleştirilmiştir: dinamit enerjisinin küçük bir kesri parçaların kinetik enerjisine dönüştürülür ve bu kesir, <b>tarihsel yükün tarihsel menzili vermesi için ölçeklenmiştir</b>; parça kütleleri üstel bir dağılımdan çekilir. Uçuş, küresel sürükleme katsayısıyla sayısal olarak integre edilir. Gerçek bir patlatma hesabı değildir.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 820, H = 360, dpr = 1;
+
+  // --- fizik sabitleri
+  const MW = 8000, LW = 14, EDYN = 4.6e6, ETA = 0.0076;   // balina kg, m; dinamit J/kg; enerji kesri
+  const RHO = 900, RHOA = 1.2, CD = 1.0, G = 9.81;
+  const XMAX = 480, YMAX = 130;                            // sahne metre
+  const CROWD = 250, CAR = 400;
+  const SMALL = 80;                                        // martının kaldırabildiği parça (kg)
+
+  const S = { state: 'idle', t: 0, frags: [], tries: 0, geyser: 0, flash: 0, best: null, buried: false };
+  let gulls = [], raf = 0, last = 0;
+
+  const rnd = () => Math.random();
+  function build(mdyn){
+    const e = mdyn / MW;
+    const N = Math.max(4, Math.min(420, Math.round(6 + 3400 * Math.pow(e, 1.25))));
+    const raw = [];
+    for (let i = 0; i < N; i++) raw.push(Math.pow(Math.max(1e-4, rnd()), -0.6));
+    const tot = raw.reduce((a, b) => a + b, 0);
+    const v0 = Math.sqrt(2 * ETA * mdyn * EDYN / MW);
+    return raw.map(r => {
+      const m = r / tot * MW;
+      const v = v0 * (0.65 + rnd() * 0.7);
+      const ang = (20 + rnd() * 60) * Math.PI / 180;
+      const rad = Math.pow(3 * m / (4 * Math.PI * RHO), 1 / 3);
+      return { m, rad, k: RHOA * CD * Math.PI * rad * rad / (2 * m),
+               x: 6 + rnd() * LW, y: 1.5 + rnd() * 2, vx: v * Math.cos(ang) * (rnd() < .06 ? -0.35 : 1), vy: v * Math.sin(ang),
+               live: true, trail: [], spin: rnd() * 6.28, sp: (rnd() - .5) * 7 };
+    });
+  }
+
+  // --- çizim
+  function fit(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    const r = cv.getBoundingClientRect();
+    W = Math.max(280, Math.round(r.width)); H = Math.max(240, Math.round(r.height));
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  const GY = () => H - 34;
+  const X = m => 10 + m / XMAX * (W - 20);
+  const Y = m => GY() - m / YMAX * (GY() - 16);
+
+  function person(x, y, s, run){
+    ctx.fillStyle = '#2F2A20';
+    ctx.beginPath(); ctx.arc(x, y - s * 1.55, s * .3, 0, 7); ctx.fill();
+    ctx.fillRect(x - s * .2, y - s * 1.25, s * .4, s * .75);
+    ctx.save(); ctx.translate(x, y - s * .5);
+    ctx.rotate(run ? .35 : .08); ctx.fillRect(-s * .12, 0, s * .2, s * .55); ctx.restore();
+    ctx.save(); ctx.translate(x, y - s * .5);
+    ctx.rotate(run ? -.45 : -.08); ctx.fillRect(-s * .08, 0, s * .2, s * .55); ctx.restore();
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    const gy = GY();
+    // gökyüzü ve deniz
+    const sky = ctx.createLinearGradient(0, 0, 0, gy);
+    sky.addColorStop(0, '#1C2A33'); sky.addColorStop(1, '#55707A');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, gy);
+    ctx.fillStyle = '#2F5C6B'; ctx.fillRect(0, gy - 10, X(26), 10);
+    // kum
+    ctx.fillStyle = '#8A7A54'; ctx.fillRect(0, gy, W, H - gy);
+    ctx.fillStyle = '#9C8A60'; ctx.fillRect(0, gy, W, 4);
+
+    // mesafe işaretleri
+    ctx.font = '600 10.5px "Chakra Petch", monospace'; ctx.textAlign = 'center';
+    [100, 200, 300, 400].forEach(m => {
+      ctx.fillStyle = 'rgba(240,234,220,.25)'; ctx.fillRect(X(m), gy, 1, 7);
+      ctx.fillStyle = 'rgba(240,234,220,.45)'; ctx.fillText(m + ' m', X(m), gy + 20);
+    });
+
+    // seyirciler
+    const running = S.state === 'fly' || S.state === 'done';
+    for (let i = 0; i < 9; i++) person(X(CROWD) + (i % 5 - 2) * 11, gy - (i > 4 ? 5 : 0), 13, running);
+    // araba
+    const cx = X(CAR), crushed = S.best && S.best.car > 0 && S.state === 'done';
+    ctx.fillStyle = crushed ? '#6B4040' : '#B8C2CA';
+    ctx.fillRect(cx - 17, gy - 11, 34, 8);
+    ctx.fillStyle = crushed ? '#5A3636' : '#9FAAB4';
+    if (crushed){ ctx.beginPath(); ctx.moveTo(cx - 10, gy - 11); ctx.lineTo(cx + 9, gy - 11); ctx.lineTo(cx + 3, gy - 14); ctx.lineTo(cx - 5, gy - 13); ctx.closePath(); ctx.fill(); }
+    else ctx.fillRect(cx - 10, gy - 17, 19, 6);
+    ctx.fillStyle = '#23262A';
+    ctx.beginPath(); ctx.arc(cx - 10, gy - 3, 3.4, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + 10, gy - 3, 3.4, 0, 7); ctx.fill();
+
+    // balina
+    if (S.state === 'idle' || S.state === 'armed'){
+      const x0 = X(4), x1 = X(4 + LW), h = 20;
+      ctx.fillStyle = '#4A4138';
+      ctx.beginPath();
+      ctx.moveTo(x0, gy); ctx.bezierCurveTo(x0 + (x1 - x0) * .2, gy - h * 2.1, x1 - (x1 - x0) * .3, gy - h * 1.9, x1, gy - 3);
+      ctx.lineTo(x1 + 14, gy - 15); ctx.lineTo(x1 + 15, gy); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#5A4F43';
+      ctx.beginPath(); ctx.ellipse((x0 + x1) / 2, gy - h * .7, (x1 - x0) * .3, h * .5, 0, 0, 7); ctx.fill();
+      if (S.state === 'armed'){ ctx.fillStyle = '#E0566A'; ctx.beginPath(); ctx.arc((x0 + x1) / 2, gy - h * 1.2, 4, 0, 7); ctx.fill(); }
+    } else if (S.buried){
+      ctx.fillStyle = '#7A6B48';
+      ctx.beginPath(); ctx.ellipse(X(11), gy - 4, X(16) - X(4), 9, 0, Math.PI, 2 * Math.PI); ctx.fill();
+    }
+
+    // gayzer
+    if (S.geyser > 0){
+      const g = S.geyser, hh = (1 - Math.pow(1 - g, 2)) * Y(0) * 0;
+      ctx.save(); ctx.globalAlpha = Math.min(1, g * 1.6);
+      const gg = ctx.createLinearGradient(0, gy, 0, Y(95 * g));
+      gg.addColorStop(0, 'rgba(120,60,50,.9)'); gg.addColorStop(.5, 'rgba(160,110,80,.55)'); gg.addColorStop(1, 'rgba(200,180,150,0)');
+      ctx.fillStyle = gg;
+      ctx.beginPath(); ctx.moveTo(X(2), gy); ctx.lineTo(X(6), Y(95 * g)); ctx.lineTo(X(18), Y(95 * g)); ctx.lineTo(X(22), gy); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    // sıçrama izleri
+    S.frags.forEach(f => { if (!f.live && f.splat){
+      ctx.fillStyle = 'rgba(110,48,48,.75)';
+      const rr = Math.max(1.6, Math.pow(f.m, 1 / 3) * .9);
+      ctx.beginPath(); ctx.ellipse(X(f.x), gy - 1, rr * 1.5, rr * .5, 0, 0, 7); ctx.fill();
+    }});
+
+    // uçan parçalar
+    S.frags.forEach(f => {
+      if (!f.live) return;
+      if (f.trail.length > 1){
+        ctx.strokeStyle = 'rgba(142,59,59,.30)'; ctx.lineWidth = 1;
+        ctx.beginPath(); f.trail.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.stroke();
+      }
+      const rr = Math.max(1.4, Math.pow(f.m, 1 / 3) * .95);
+      ctx.save(); ctx.translate(X(f.x), Y(f.y)); ctx.rotate(f.spin);
+      ctx.fillStyle = '#8E3B3B';
+      ctx.beginPath(); ctx.ellipse(0, 0, rr * 1.25, rr * .8, 0, 0, 7); ctx.fill();
+      ctx.restore();
+    });
+
+    // martılar
+    gulls.forEach(g => {
+      ctx.strokeStyle = 'rgba(240,234,220,.55)'; ctx.lineWidth = 1.4;
+      const x = X(g.x), y = Y(g.y), s = 4, f2 = Math.sin(S.t * 7 + g.p) * 2.2;
+      ctx.beginPath(); ctx.moveTo(x - s, y + f2); ctx.quadraticCurveTo(x, y - 2, x + s, y + f2); ctx.stroke();
+    });
+
+    if (S.flash > 0){ ctx.fillStyle = 'rgba(255,240,210,' + Math.min(1, S.flash).toFixed(2) + ')'; ctx.fillRect(0, 0, W, H); }
+  }
+
+  // --- döngü
+  function tick(ts){
+    raf = requestAnimationFrame(tick);
+    const dtr = Math.max(0, Math.min(0.05, (ts - last) / 1000 || 0)); last = ts;
+    S.t += dtr;
+    if (S.flash > 0) S.flash -= dtr * 3.2;
+    if (S.geyser > 0) S.geyser = Math.max(0, S.geyser - dtr * 0.55);
+
+    gulls.forEach(g => { g.x += g.vx * dtr * 2.2; if (g.x > XMAX + 20) g.x = -20; if (g.x < -20) g.x = XMAX + 20; });
+
+    if (S.state === 'fly'){
+      const dt = 0.012, steps = Math.min(14, Math.round(dtr * 2.6 / dt));
+      let alive = 0;
+      for (let s2 = 0; s2 < steps; s2++){
+        S.frags.forEach(f => {
+          if (!f.live) return;
+          const sp = Math.hypot(f.vx, f.vy);
+          f.vx += -f.k * sp * f.vx * dt;
+          f.vy += (-G - f.k * sp * f.vy) * dt;
+          f.x += f.vx * dt; f.y += f.vy * dt; f.spin += f.sp * dt;
+          if (s2 === 0 && f.trail.push([f.x, f.y]) > 7) f.trail.shift();
+          if (f.y <= 0){ f.y = 0; f.live = false; f.splat = true; }
+        });
+      }
+      S.frags.forEach(f => { if (f.live) alive++; });
+      if (alive === 0) finish();
+    }
+    draw();
+  }
+
+  function finish(){
+    S.state = 'done';
+    const fr = S.frags;
+    let small = 0, maxR = 0, crowd = 0, car = 0, maxM = 0;
+    fr.forEach(f => {
+      if (f.m < SMALL) small += f.m;
+      if (f.x > maxR) maxR = f.x;
+      if (f.m > maxM) maxM = f.m;
+      if (Math.abs(f.x - CROWD) < 25) crowd++;
+      if (Math.abs(f.x - CAR) < 20) car++;
+    });
+    S.best = { n: fr.length, small: small / MW, maxR, crowd, car, maxM };
+    hud();
+    const pct = Math.round(small / MW * 100);
+    const t = v => Math.round(v);
+    let msg, cls = 'bad';
+    if (crowd === 0 && car === 0 && pct >= 60){ msg = '<b>İmkânsızı başardın.</b> Bu sonucu bekliyor olsaydım modeli yanlış kurmuş olurdum — tekrar dene.'; cls = 'win'; }
+    else if (crowd === 0 && car === 0){
+      msg = 'Kimseye bir şey düşmedi — ama balina da <b>parçalanmadı</b>. Kütlenin yalnızca %' + pct + '\'i martıların kaldırabileceği boyutta; en büyük parça <b>' + t(maxM) + ' kilogram</b>, yani hâlâ sahilde bir balina var. Yükü artır.';
+      cls = 'bad';
+    } else if (pct < 25){
+      msg = 'Hem parçalayamadın hem de vurdun. Kütlenin %' + pct + '\'i küçük parça, en uzak parça <b>' + t(maxR) + ' metre</b>' +
+            (car ? ', ve <b>arabayı ezdin</b>' : '') + (crowd ? ', ve <b>' + crowd + ' parça seyircilerin üstüne düştü</b>' : '') + '.';
+    } else {
+      msg = 'Parçalanma iyi: kütlenin <b>%' + pct + '</b>\'i martılık. Ama en uzak parça <b>' + t(maxR) + ' metre</b> gitti' +
+            (crowd ? ' ve <b>' + crowd + ' parça seyircilerin üstüne düştü</b>' : '') + (car ? (crowd ? ', ' : ' ve ') + '<b>arabayı ezdi</b>' : '') + '.';
+    }
+    if (S.tries >= 3 && !(crowd === 0 && car === 0 && pct >= 60)){
+      msg += '<br><br><b>Şunu fark etmiş olabilirsin:</b> parçalamak için yükü artırdığında parçalar daha uzağa gidiyor; uzağa gitmesin diye azalttığında balina parçalanmıyor. İkisi aynı enerji. Bu sayfada kazanılacak bir ayar yok — 1970\'te de yoktu.';
+      $('digRow').style.display = '';
+    }
+    say(msg, cls);
+  }
+
+  const say = (html, cls) => { const L = $('log'); L.className = 'log' + (cls ? ' ' + cls : ''); L.innerHTML = html; };
+
+  function hud(){
+    const b = S.best;
+    if (!b){ ['vF','vS','vR','vD'].forEach(i => $(i).textContent = '—'); ['hF','hS','hR','hD'].forEach(i => $(i).className = 'h'); return; }
+    $('vF').textContent = b.n;
+    $('vS').textContent = '%' + Math.round(b.small * 100);
+    $('hS').className = 'h' + (b.small >= 0.6 ? ' good' : b.small < 0.25 ? ' alarm' : '');
+    $('vR').textContent = Math.round(b.maxR) + ' m';
+    $('hR').className = 'h' + (b.maxR > CROWD - 25 ? ' alarm' : ' good');
+    const hit = b.crowd + b.car;
+    $('vD').textContent = hit === 0 ? 'yok' : (b.crowd ? b.crowd + ' seyirci' : '') + (b.crowd && b.car ? ' + ' : '') + (b.car ? 'araba' : '');
+    $('hD').className = 'h' + (hit ? ' alarm' : ' good');
+  }
+
+  function amt(){ return +$('amt').value; }
+  function showAmt(){
+    const v = amt();
+    $('vAmt').textContent = v + ' kg';
+    const cases = v / 22.7;                        // bir sandık ≈ 50 lb = 100 çubuk
+    $('vCase').textContent = v < 25 ? Math.round(v / 0.227) + ' çubuk' : (cases < 10 ? cases.toFixed(1) : Math.round(cases)) + ' sandık';
+  }
+  $('amt').addEventListener('input', showAmt);
+
+  $('go').onclick = () => {
+    if (S.state === 'fly') return;
+    S.tries++; S.buried = false;
+    S.frags = build(amt()); S.state = 'fly'; S.flash = 1; S.geyser = 1; S.best = null;
+    hud(); say('…', '');
+  };
+  $('reset').onclick = () => {
+    S.state = 'idle'; S.frags = []; S.best = null; S.flash = 0; S.geyser = 0; S.buried = false;
+    hud();
+    say('Dinamit miktarını seç ve ateşle. İki şeyi aynı anda başarman lazım: balina <b>martıların yiyebileceği kadar</b> küçük parçalara ayrılsın, ve hiçbir parça <b>250 metredeki seyircilere</b> ya da <b>400 metredeki arabaya</b> düşmesin.', '');
+  };
+  $('dig').onclick = () => {
+    S.state = 'idle'; S.frags = []; S.best = null; S.buried = true; S.geyser = 0; S.flash = 0;
+    hud();
+    say('<b>Gömüldü.</b> Hepsi bu. Kimse koşmadı, hiçbir araba ezilmedi, izlemesi de hiç eğlenceli değildi. Oregon 1970\'ten sonra bir daha patlatmayı denemedi; bugün karaya vuran büyük memeliler genellikle olduğu yerde gömülüyor. Olayın geçtiği yerin yakınındaki park 2020\'de <b>Exploding Whale Memorial Park</b> adını aldı.', 'win');
+  };
+
+  for (let i = 0; i < 7; i++) gulls.push({ x: rnd() * XMAX, y: 35 + rnd() * 55, vx: (rnd() < .5 ? -1 : 1) * (7 + rnd() * 9), p: rnd() * 6.3 });
+  showAmt(); hud();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(cv); else window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', () => setTimeout(fit, 120));
+  fit(); last = performance.now(); raf = requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

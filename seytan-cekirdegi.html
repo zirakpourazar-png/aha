@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Şeytan Çekirdeği</title>
+<meta name="description" content="1946'da iki fizikçi, plütonyum küresini kritikliğe ne kadar yaklaştırabileceklerini bir tornavidayla ölçtü. Sen de dene. Elin titriyor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080A;--ink:#E8EAEE;--muted:#848B98;--card:#111419;--line:#1F242C;--glow:#5BC8F5;--warn:#E8B23C;--bad:#E0566A;--ok:#5FD39B;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{padding:3.5vh 0 1vh}
+h1{margin:0;font-family:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:clamp(34px,7.5vw,84px);line-height:.95;letter-spacing:-.02em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:36em;color:var(--muted)}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#05070A;margin:1em 0 8px}
+.stage canvas{display:block;width:100%;height:clamp(360px,52vh,540px);touch-action:none;cursor:ns-resize}
+.hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 10px}
+@media (min-width:700px){.hud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.h{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 11px}
+.h span{display:block;font-size:11.5px;color:var(--muted);line-height:1.2}
+.h b{font-family:"Chakra Petch",monospace;font-size:clamp(17px,4vw,22px);font-weight:700;display:block;margin-top:2px}
+.h .track{height:5px;border-radius:3px;background:#161C24;overflow:hidden;margin-top:5px}
+.h .track i{display:block;height:100%}
+.h.alarm{border-color:var(--bad)} .h.alarm b{color:var(--bad)}
+.h.good b{color:var(--ok)}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0 0 8px}
+.btn{font:inherit;font-weight:700;font-size:17px;padding:13px 18px;min-height:54px;border-radius:12px;border:0;background:var(--glow);color:#042330;cursor:pointer}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.log{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--glow);border-radius:0 14px 14px 0;padding:13px 15px;margin:0 0 1.4em;min-height:5em;font-size:15.5px}
+.log b{color:var(--glow)}
+.log.warn{border-left-color:var(--warn)} .log.warn b{color:var(--warn)}
+.log.bad{border-left-color:var(--bad)} .log.bad b{color:var(--bad)}
+.log.win{border-left-color:var(--ok)} .log.win b{color:var(--ok)}
+.facts h2{font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Şeytan Çekirdeği</h1>
+    <p class="lede">1946'da Los Alamos'ta plütonyum küresinin kritikliğe ne kadar yaklaşabileceğini ölçüyorlardı. Yöntem şuydu: nötronları geri yansıtan berilyum yarım küreyi elle indirip aradaki boşluğu <b>bir tornavidayla</b> açık tutmak. Ne kadar yaklaşırsan ölçüm o kadar iyi. Sen de dene — ama elin titriyor.</p>
+  </header>
+  <main>
+    <div class="stage"><canvas id="cv" aria-label="Plütonyum çekirdeği ve üstündeki berilyum yarım küre"></canvas></div>
+
+    <div class="hud">
+      <div class="h" id="hG"><span>Aralık</span><b id="vG">60,0 mm</b></div>
+      <div class="h" id="hK"><span>k katsayısı</span><b id="vK">0,800</b><div class="track"><i id="bK" style="background:var(--glow);width:0%"></i></div></div>
+      <div class="h" id="hN"><span>Nötron sayımı</span><b id="vN">25 bin/sn</b></div>
+      <div class="h" id="hR"><span>Kaydedilen en iyi</span><b id="vR">—</b></div>
+    </div>
+
+    <div class="row">
+      <button class="btn" id="rec" type="button">Ölçümü kaydet</button>
+      <button class="btn sec" id="reset" type="button">Yeniden</button>
+    </div>
+    <p class="log" id="log">Ekranda <b>parmağını aşağı sürükle</b>: berilyum yarım küre iner, aralık kapanır, nötron sayımı yükselir. Hedef k değerini <b>0,98'in</b> üstüne çıkarıp ölçümü kaydetmek. k = 1'e dokunursan iş biter.</p>
+
+    <section class="facts">
+      <h2>k bir sayı değil, bir eşik</h2>
+      <p>k, her bölünmenin ortalama kaç yeni bölünme doğurduğudur. k = 0,9 ise zincir sönerek biter. k = 1 ise kendini tam olarak besler. k biraz 1'i geçerse reaksiyon katlanarak büyür — ve plütonyumda bir nesil <b>mikrosaniyenin milyonda biri</b> kadar sürdüğü için "biraz geçmek" insan ölçeğinde anlık demektir. Arada yavaşlama yok, uyarı yok, geri sayım yok. Bu yüzden deneyin kendi adı "ejderhanın kuyruğunu gıdıklamak"tı.</p>
+      <h2>Kritiklik altında da sayaç bağırır</h2>
+      <p>k = 1'in altındayken bile çekirdek kendiliğinden bölünmeyle nötron üretir ve bunlar çoğalır: dışarıdan gelen her nötron <b>1/(1−k)</b> kat büyür. k = 0,9'da on kat, 0,98'de elli kat, 0,99'da yüz kat. Yani ölüme yaklaştığını gösteren tek şey, sayacın gittikçe çılgınlaşması. Ekrandaki sayım bu formülle hesaplanıyor. Fizikçilerin bu deneyde ölçmek istediği şey de tam olarak buydu: eğri nerede dikleşiyor.</p>
+      <h2>Yansıtıcı, kütleyi küçültür</h2>
+      <p>Çıplak bir plütonyum küresinin kritik olması için belli bir kütle gerekir, çünkü nötronların çoğu yüzeyden kaçar. Etrafını berilyum ya da tungsten karbür gibi <b>nötron yansıtan</b> bir malzemeyle sararsan kaçanların bir kısmı geri döner ve aynı kütle kritik hâle gelir. Deneyin tamamı buydu: yansıtıcıyı yaklaştırıp hangi mesafede eşiğin geçildiğini bulmak. Küre hiç değişmiyor; değişen tek şey etrafındaki kabuk.</p>
+      <h2>Aynı küre, iki kişi</h2>
+      <p>21 Ağustos 1945'te Harry Daghlian, çekirdeğin etrafına tungsten karbür tuğlalar diziyordu. Elinden bir tuğla kaydı ve üstüne düştü. Tuğlayı hemen çekti ama <b>510</b> birim doz almıştı; akut radyasyon sendromundan öldü. Dokuz ay sonra, 21 Mayıs 1946'da Louis Slotin aynı çekirdekle, bu kez berilyum yarım küreleri bir tornavidanın ucuyla ayrı tutarak aynı ölçümü yapıyordu. Tornavida kaydı. Odada mavi bir parlama oldu. Slotin yarım küreyi eliyle devirip reaksiyonu durdurdu — ve <b>dokuz gün sonra</b> öldü. Aldığı dozun kesin olarak öldürücü kabul edilen 1000 rem'in (10 sievert) çok üstünde olduğu tahmin edildi. Odadaki diğer yedi kişiden en yükseği 182 rem aldı, geri kalanların hiçbiri 62 rem'i geçmedi. Küre o yaz eritildi.</p>
+      <h2>Mavi ışık Çernobil'deki ışık değil</h2>
+      <p>Kritiklik kazalarında görülen mavi parlama sık sık Çerenkov ışıması sanılır, ama havadaki olay farklıdır: nötron ve gama fırtınası havadaki azot ve oksijen moleküllerini iyonlaştırır, moleküller de kendine gelirken mavi-mor ışık yayar. Bir yıldırımın etrafındaki parıltıyla aynı mekanizma. Odada bulunanların ortak ifadesi şudur: parlama <b>sesten önce, sıcaklıktan önce</b> geldi; ne olduğunu anlamadan önce gördüler.</p>
+      <h2>Bugün kimse elle yapmıyor</h2>
+      <p>Bu iki kazadan sonra Los Alamos'ta uygulamalı kritiklik deneyleri tamamen değişti: parçalar insan eliyle değil, uzaktan kumandalı düzeneklerle ve çalışanlar yüzlerce metre uzaktayken bir araya getirilir oldu. Deneyin kendisi hâlâ yapılıyor, çünkü kritik kütle verisi reaktör ve nükleer güvenlik hesaplarının temeli. Değişen tek şey, aradaki mesafe.</p>
+    </section>
+    <p class="fine">Tarihsel ayrıntılar ve doz değerleri yayımlanmış kazalar kayıtlarına dayanır: çekirdek 6,2 kilogramlık, 89 milimetre çapında plütonyum-galyum alaşımı bir küreydi. k değerinin aralığa göre değişimi burada <b>gerçekçi ama yaklaşık</b> bir üstel modelle üretiliyor; gerçek kritiklik eğrisi geometriye, yansıtıcı kalınlığına ve alaşıma bağlı ayrıntılı bir nötronik hesap gerektirir ve bu sayfadaki sayılar o hesabın yerine geçmez. El titremesi, insan elinin tipik duruş titremesi ölçeğinde modellenmiştir. Çoğalma formülü 1/(1−k) gerçek kritiklik altı çoğalma bağıntısıdır.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 820, H = 480, dpr = 1;
+
+  // --- model
+  const GAP0 = 60, K_BARE = 0.80, K_MAX = 1.06, LAM = 4.57;   // mm, k sınırları, yansıtma uzunluğu
+  const kOf = g => K_BARE + (K_MAX - K_BARE) * Math.exp(-Math.max(0, g) / LAM);
+  const SRC = 5000;                                            // kendiliğinden bölünme kaynağı, nötron/sn
+  const TREM = 0.35, TAU = 0.8;                                // titreme genliği (mm) ve korelasyon süresi (sn)
+
+  const S = { state: 'idle', target: GAP0, gap: GAP0, trem: 0, best: 0, t: 0, flash: 0, held: 0 };
+  let neutrons = [], raf = 0, last = 0;
+
+  function reset(){
+    S.state = 'idle'; S.target = GAP0; S.gap = GAP0; S.trem = 0; S.best = 0; S.t = 0; S.flash = 0; S.held = 0;
+    neutrons = [];
+    $('rec').disabled = false; $('rec').textContent = 'Ölçümü kaydet';
+    say('Ekranda <b>parmağını aşağı sürükle</b>: berilyum yarım küre iner, aralık kapanır, nötron sayımı yükselir. Hedef k değerini <b>0,97\'nin</b> üstüne çıkarıp ölçümü kaydetmek. k = 1\'e dokunursan iş biter.', '');
+  }
+  const say = (html, cls) => { const L = $('log'); L.className = 'log' + (cls ? ' ' + cls : ''); L.innerHTML = html; };
+  const tr = (v, d) => v.toFixed(d).replace('.', ',');
+
+  // --- çizim yardımcıları
+  function fit(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    const r = cv.getBoundingClientRect();
+    W = Math.max(280, Math.round(r.width)); H = Math.max(300, Math.round(r.height));
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  const CX = () => W * 0.5;
+  const CY = () => H * 0.62;
+  const R = () => Math.min(W * 0.17, H * 0.20);          // çekirdek yarıçapı, piksel
+  const PXMM = () => R() / 44.5;                          // 89 mm çap → yarıçap 44,5 mm
+
+  function draw(){
+    const g = Math.max(0, S.gap), k = kOf(g), cx = CX(), cy = CY(), r = R(), pm = PXMM();
+    const mult = 1 / Math.max(0.004, 1 - k);
+    const heat = Math.min(1, Math.max(0, (k - 0.88) / 0.12));   // 0,88 → 1,00 arası gerilim
+
+    ctx.clearRect(0, 0, W, H);
+    const bg = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(W, H) * .75);
+    bg.addColorStop(0, '#0C1118'); bg.addColorStop(1, '#05070A');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    // tezgâh
+    ctx.fillStyle = '#131820'; ctx.fillRect(0, cy + r * 1.15, W, H - cy - r * 1.15);
+    ctx.fillStyle = '#1B222C'; ctx.fillRect(0, cy + r * 1.15, W, 3);
+
+    // alt berilyum yarım küre (kâse)
+    ctx.fillStyle = '#6E7681';
+    ctx.beginPath(); ctx.arc(cx, cy, r * 1.42, 0, Math.PI); ctx.fill();
+    ctx.fillStyle = '#565D66';
+    ctx.beginPath(); ctx.arc(cx, cy, r * 1.18, 0, Math.PI); ctx.fill();
+
+    // plütonyum çekirdeği
+    const core = ctx.createRadialGradient(cx - r * .3, cy - r * .35, r * .1, cx, cy, r);
+    core.addColorStop(0, heat > .02 ? 'rgb(' + Math.round(150 + 105 * heat) + ',' + Math.round(160 + 60 * heat) + ',175)' : '#96A0AB');
+    core.addColorStop(1, '#4A525C');
+    ctx.fillStyle = core;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+    if (heat > .02){
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const gl = ctx.createRadialGradient(cx, cy, r * .5, cx, cy, r * (1.6 + heat * 1.6));
+      gl.addColorStop(0, 'rgba(91,200,245,' + (heat * .45).toFixed(3) + ')');
+      gl.addColorStop(1, 'rgba(91,200,245,0)');
+      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(cx, cy, r * (1.6 + heat * 1.6), 0, 7); ctx.fill();
+      ctx.restore();
+    }
+
+    // üst berilyum yarım küre
+    const uy = cy - r - g * pm;
+    ctx.fillStyle = '#7C848F';
+    ctx.beginPath(); ctx.arc(cx, uy, r * 1.42, Math.PI, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = '#656D77';
+    ctx.beginPath(); ctx.arc(cx, uy, r * 1.18, Math.PI, 2 * Math.PI); ctx.fill();
+
+    // tornavida: kamanın ucu aralıkta
+    ctx.save();
+    ctx.translate(cx + r * 1.30, uy - 2); ctx.rotate(-0.42);
+    ctx.fillStyle = '#B9C0C8'; ctx.fillRect(-4, -2, Math.max(16, r * .95), 5);
+    ctx.fillStyle = '#C4452F'; ctx.fillRect(Math.max(16, r * .95) - 4, -6, r * .85, 13);
+    ctx.restore();
+
+    // aralık ölçüsü
+    if (g > 0.05){
+      ctx.strokeStyle = heat > .6 ? 'rgba(224,86,106,.85)' : 'rgba(232,234,238,.45)';
+      ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(cx - r * 1.6, uy); ctx.lineTo(cx - r * 1.6, cy - r); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = heat > .6 ? '#E0566A' : 'rgba(232,234,238,.65)';
+      ctx.font = '700 12px "Chakra Petch", monospace'; ctx.textAlign = 'right';
+      ctx.fillText(tr(g, 1) + ' mm', cx - r * 1.72, (uy + cy - r) / 2 + 4);
+    }
+
+    // nötronlar
+    const want = Math.min(260, Math.round(6 + Math.log10(mult) * 90));
+    while (neutrons.length < want) neutrons.push(nn(cx, cy, r));
+    while (neutrons.length > want) neutrons.pop();
+    ctx.fillStyle = 'rgba(91,200,245,.85)';
+    neutrons.forEach(p => { ctx.globalAlpha = p.life; ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, 7); ctx.fill(); });
+    ctx.globalAlpha = 1;
+
+    // yönerge
+    if (S.state === 'idle'){
+      ctx.fillStyle = 'rgba(232,234,238,.5)'; ctx.textAlign = 'center';
+      ctx.font = '600 14px "Inter Tight", sans-serif';
+      ctx.fillText('parmağını aşağı sürükle', cx, H - 22);
+    }
+
+    // mavi parlama
+    if (S.flash > 0){
+      ctx.fillStyle = 'rgba(150,225,255,' + Math.min(1, S.flash).toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+  const nn = (cx, cy, r) => ({ x: cx, y: cy, vx: (Math.random() - .5) * 260, vy: (Math.random() - .5) * 260, life: 1 });
+
+  // --- döngü
+  function tick(ts){
+    raf = requestAnimationFrame(tick);
+    const dt = Math.max(0, Math.min(0.05, (ts - last) / 1000 || 0)); last = ts;
+    S.t += dt;
+
+    if (S.state === 'idle' || S.state === 'live'){
+      // Ornstein-Uhlenbeck el titremesi: yavaş sürüklenen, öngörülemeyen
+      const a = Math.exp(-dt / TAU);
+      S.trem = S.trem * a + TREM * Math.sqrt(1 - a * a) * gauss();
+      S.gap = Math.max(0, S.target + S.trem);
+      if (S.target < GAP0 - 0.5) S.state = 'live';
+      if (S.gap <= 0.001) return excursion();
+      if (kOf(S.gap) >= 1) return excursion();
+    }
+    if (S.flash > 0) S.flash -= dt * 1.25;
+
+    const cx = CX(), cy = CY(), r = R();
+    neutrons.forEach(p => {
+      p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt * 1.6;
+      if (p.life <= 0 || Math.hypot(p.x - cx, p.y - cy) > r * 4.2){
+        p.x = cx + (Math.random() - .5) * r; p.y = cy + (Math.random() - .5) * r;
+        p.vx = (Math.random() - .5) * 260; p.vy = (Math.random() - .5) * 260; p.life = 1;
+      }
+    });
+    draw(); hud();
+  }
+  let spare = null;
+  function gauss(){
+    if (spare !== null){ const v = spare; spare = null; return v; }
+    let u = 0, v = 0, s = 0;
+    do { u = Math.random() * 2 - 1; v = Math.random() * 2 - 1; s = u * u + v * v; } while (s === 0 || s >= 1);
+    const m = Math.sqrt(-2 * Math.log(s) / s); spare = v * m; return u * m;
+  }
+
+  function excursion(){
+    S.state = 'dead'; S.gap = 0; S.flash = 1.0; $('rec').disabled = true;
+    say('<b>Mavi parlama.</b> Tornavida kaydı, yarım küre oturdu, k 1\'i geçti. Reaksiyon kendi ısısıyla çekirdeği genleştirip duruncaya kadar geçen süre bir saniyenin binde biriydi; sen daha ne olduğunu anlamadan bitti.<br><br>' +
+        'Louis Slotin 21 Mayıs 1946\'da tam bunu yaşadı. Yarım küreyi eliyle devirip reaksiyonu kesti ve odadakileri kurtardı. Aldığı doz, kesin öldürücü kabul edilen <b>1000 rem\'in (10 sievert) çok üstünde</b>ydi; <b>dokuz gün sonra</b> öldü. Odadaki diğer yedi kişiden en yükseği 182 rem aldı, kalanların hiçbiri 62 rem\'i geçmedi.' +
+        (S.best > 0 ? '<br><br>Kaydettiğin en iyi ölçüm: <b>k = ' + tr(S.best, 3) + '</b>.' : '<br><br>Hiç ölçüm kaydetmemiştin.'), 'bad');
+    draw(); hud();
+  }
+
+  $('rec').onclick = () => {
+    if (S.state === 'dead') return;
+    const k = kOf(S.gap);
+    if (k <= S.best){ say('Bu ölçüm öncekinden iyi değil: <b>k = ' + tr(k, 3) + '</b>. Daha yakına inmen gerek.', 'warn'); return; }
+    S.best = k;
+    if (k >= 0.99) say('<b>k = ' + tr(k, 3) + ' kaydedildi.</b> Bu, gerçek deneyin aradığı hassasiyet. Çoğalma ' + Math.round(1 / (1 - k)) + ' kat: dışarıdan gelen her nötron yüzden fazla nötrona dönüşüyor. Bir adım daha atmak için hiçbir bilimsel sebep yok — ama tam burada insanlar bir adım daha attı.', 'win');
+    else if (k >= 0.97) say('<b>k = ' + tr(k, 3) + ' kaydedildi.</b> Hedefi geçtin. Çoğalma ' + Math.round(1 / (1 - k)) + ' kat. İstersen daha yakına inebilirsin; titreme de seninle birlikte yaklaşıyor.', 'win');
+    else say('<b>k = ' + tr(k, 3) + '</b> kaydedildi. Çoğalma ' + Math.round(1 / (1 - k)) + ' kat. Hedef 0,97 — biraz daha yaklaşman lazım.', '');
+    hud();
+  };
+  $('reset').onclick = () => { reset(); draw(); hud(); };
+
+  function hud(){
+    const g = Math.max(0, S.gap), k = kOf(g), mult = 1 / Math.max(0.004, 1 - k);
+    $('vG').textContent = tr(g, 1) + ' mm';
+    $('hG').className = 'h' + (g < 1.8 ? ' alarm' : '');
+    $('vK').textContent = tr(Math.min(k, 1), 3);
+    $('bK').style.width = Math.min(100, (k - 0.80) / 0.20 * 100) + '%';
+    $('bK').style.background = k > 0.985 ? 'var(--bad)' : k > 0.95 ? 'var(--warn)' : 'var(--glow)';
+    $('hK').className = 'h' + (k > 0.985 ? ' alarm' : '');
+    const n = SRC * mult;
+    $('vN').textContent = n >= 1e6 ? tr(n / 1e6, 1) + ' milyon/sn' : Math.round(n / 1000) + ' bin/sn';
+    $('hN').className = 'h' + (mult > 60 ? ' alarm' : '');
+    $('vR').textContent = S.best ? 'k = ' + tr(S.best, 3) : '—';
+    $('hR').className = 'h' + (S.best >= 0.97 ? ' good' : '');
+  }
+
+  // --- giriş
+  let drag = false;
+  const setT = clientY => {
+    const r = cv.getBoundingClientRect();
+    const y = clientY - r.top;
+    const top = H * 0.06, bot = CY() - R();
+    const f = Math.max(0, Math.min(1, (y - top) / Math.max(1, bot - top)));
+    // logaritmik: yolun üst yarısı 60→5 mm, alt yarısı 5→0,4 mm. Tehlike bölgesi parmağa sığsın.
+    S.target = f >= 0.995 ? 0 : GAP0 * Math.exp(-f * Math.log(GAP0 / 0.4));
+  };
+  cv.addEventListener('pointerdown', e => { if (S.state === 'dead') return; drag = true; cv.setPointerCapture(e.pointerId); setT(e.clientY); e.preventDefault(); });
+  cv.addEventListener('pointermove', e => { if (drag) setT(e.clientY); });
+  ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { drag = false; }));
+  window.addEventListener('keydown', e => {
+    if (S.state === 'dead') return;
+    if (e.key === 'ArrowDown'){ S.target = Math.max(0, S.target * 0.88 - 0.02); e.preventDefault(); }
+    if (e.key === 'ArrowUp'){ S.target = Math.min(GAP0, S.target / 0.88 + 0.02); e.preventDefault(); }
+  });
+
+  reset(); hud();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(cv); else window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', () => setTimeout(fit, 120));
+  fit(); last = performance.now(); raf = requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

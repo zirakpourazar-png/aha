@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akıllı Hans</title>
+<meta name="description" content="1904'te Berlin'de matematik yapabilen bir at vardı. Bu sayfada at sensin. Matematik bilmiyorsun — ama karşındaki adam biliyor ve bunu bedeniyle söylüyor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0906;--ink:#F2ECE0;--muted:#9A9183;--card:#17140F;--line:#2A2619;--warm:#D8A657;--ok:#8FBF4C;--bad:#E0566A;color-scheme:dark;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{padding:3.5vh 0 1vh}
+h1{margin:0;font-family:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:clamp(34px,7.5vw,84px);line-height:.95;letter-spacing:-.02em}
+.lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:36em;color:var(--muted)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:1.1em 0 7px;font-size:13.5px;color:var(--muted)}
+.bar .cond{font-family:"Chakra Petch",monospace;font-weight:700;color:var(--ink);font-size:15px}
+.dots{display:flex;gap:5px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#2A2619;display:block}
+.dots i.ok{background:var(--ok)} .dots i.no{background:var(--bad)} .dots i.now{box-shadow:0 0 0 2px var(--warm)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0E0C08;margin:0 0 8px}
+.stage canvas{display:block;width:100%;height:clamp(330px,46vh,440px)}
+.tapwrap{position:relative;margin:0 0 9px}
+.tap{width:100%;font:inherit;font-weight:700;font-size:20px;padding:18px;min-height:72px;border-radius:14px;border:0;background:var(--warm);color:#2A1C06;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.tap:disabled{opacity:.4;cursor:default}
+.lock{position:absolute;left:0;bottom:0;height:4px;background:#2A1C06;border-radius:0 0 14px 14px;width:0%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.btn{font:inherit;font-weight:700;font-size:16px;padding:12px 16px;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.log{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--warm);border-radius:0 14px 14px 0;padding:13px 15px;margin:0 0 1.2em;min-height:5em;font-size:15.5px}
+.log b{color:var(--warm)}
+.log.ok{border-left-color:var(--ok)} .log.ok b{color:var(--ok)}
+.log.no{border-left-color:var(--bad)} .log.no b{color:var(--bad)}
+.score{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 17px 17px;margin:0 0 1.4em}
+.score h3{margin:0 0 10px;font-family:"Chakra Petch",sans-serif;font-size:19px}
+.sr{margin:0 0 11px}
+.sr .lab{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin-bottom:4px}
+.sr .lab b{color:var(--ink);font-family:"Chakra Petch",monospace}
+.sr .tk{height:11px;border-radius:6px;background:#221F15;overflow:hidden}
+.sr .tk i{display:block;height:100%;border-radius:6px}
+.score p{margin:.8em 0 0;font-size:14.5px;color:var(--muted)}
+.facts h2{font-family:"Chakra Petch",sans-serif;font-size:clamp(22px,3vw,28px);margin:1.3em 0 .4em}
+.facts p{margin:0 0 .9em;color:var(--muted);max-width:42em}
+.facts b{color:var(--ink)}
+.fine{margin:2em 0 4em;max-width:46em;font-size:14px;color:var(--muted)}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Akıllı Hans</h1>
+    <p class="lede">1904'te Berlin'de bir avlu vardı ve orada toplama yapabilen bir at gösteriliyordu. Soru soruluyor, at toynağını doğru sayıda vuruyordu. Bu sayfada <b>at sensin.</b> Matematik bilmiyorsun ve karttaki yazıyı okuyamıyorsun. Ama karşındaki adam cevabı biliyor — ve bilmeden sana söylüyor. Onu izle.</p>
+  </header>
+  <main>
+    <div class="bar">
+      <span class="cond" id="cond">1. tur</span>
+      <span class="dots" id="dots"></span>
+    </div>
+    <div class="stage"><canvas id="cv" aria-label="Avluda soruyu soran adam"></canvas></div>
+
+    <div class="tapwrap">
+      <button class="tap" id="tap" type="button">Toynağını vur</button>
+      <span class="lock" id="lock"></span>
+    </div>
+    <div class="row">
+      <button class="btn" id="next" type="button" disabled>Sonraki tur</button>
+      <button class="btn" id="reset" type="button">Baştan</button>
+    </div>
+    <p class="log" id="log">Adam sana bir soru soruyor. Cevabı bilmiyorsun. <b>Toynağını vurmaya başla</b> ve adamı izle: ne zaman duracağını o söyleyecek. Vurmayı bıraktığında cevabın sayılır.</p>
+
+    <div class="score" id="score">
+      <h3 id="scoreTitle">Sonuç</h3>
+      <div class="sr"><div class="lab"><span>Adam cevabı biliyor ve görünüyor</span><b id="sA">—</b></div><div class="tk"><i id="bA" style="background:var(--ok);width:0%"></i></div></div>
+      <div class="sr"><div class="lab"><span>Adamı göremiyorsun ya da o da bilmiyor</span><b id="sB">—</b></div><div class="tk"><i id="bB" style="background:var(--bad);width:0%"></i></div></div>
+      <div class="sr"><div class="lab"><span>Gerçek Hans, 1907 incelemesi</span><b>%89 / %6</b></div><div class="tk"><i style="background:var(--warm);width:89%"></i></div></div>
+      <p id="scoreNote"></p>
+    </div>
+
+    <section class="facts">
+      <h2>Soru sorulan at değildi</h2>
+      <p>Hans'ın sahibi emekli bir matematik öğretmeni olan Wilhelm von Osten'di ve kimseyi kandırmaya çalışmıyordu; ata gerçekten toplama öğrettiğine içtenlikle inanıyordu. 1904'te kurulan bir komisyon hile bulamadı. İşi çözen, ertesi yıl devreye giren psikolog <b>Oskar Pfungst</b> oldu — ve çözmesinin sebebi, atı değil <b>soruyu soranı</b> test etmeye başlamasıydı.</p>
+      <h2>İki sayı</h2>
+      <p>Pfungst iki şeyi birbirinden ayırdı: soruyu soran cevabı biliyor mu, ve at onu görebiliyor mu. Sonuç net çıktı. At soruyu soranı görebildiğinde <b>yüzde 89</b> (56 denemenin 50'si) doğru cevap verdi. Göremediğinde doğruluk <b>yüzde 6</b>'ya (35 denemenin 2'si) düştü. Soran kişi cevabı bilmediğinde de aynı çöküş yaşandı. Hans aritmetik yapmıyordu; <b>soruyu soran kişiyi okuyordu</b>.</p>
+      <h2>Kimsenin bilerek vermediği işaret</h2>
+      <p>Pfungst işaretin ne olduğunu tek tek buldu: at vurmaya başlayınca soran kişi farkında olmadan hafifçe öne eğiliyor ya da başını kaldırıyor, doğru sayıya gelindiğinde ise <b>gerginliği bırakıyordu</b> — baş birkaç milimetre düşüyor, omuzlar iniyor, tutulan nefes veriliyordu. At için bu "dur" demekti. İşaretler o kadar küçüktü ki Pfungst, bastırmaya çalıştığında bile kendini aynı işaretleri verirken yakaladı. Gözlerine deri siperlik takılıp soran kişiyi göremeyince Hans huzursuzlandı ve daha önce hiç yapmadığı bir şeyi yaptı: soran kişiyi görebilmek için şiddetle dönüp durdu.</p>
+      <h2>Hans aptal değildi, tam tersi</h2>
+      <p>Bu hikâye genelde "at aslında bir şey bilmiyormuş" diye anlatılır ama bu hikâyeyi ters okumaktır. Bir atın, insanların birbirinde bile fark etmediği kas gerginliği değişimlerini okuyup bunu bir ödül sistemine bağlaması <b>olağanüstü bir yetenektir</b>. Hans gerçekten çok zekiydi; sadece herkesin sandığı konuda değil. Hayvan bilişi araştırmalarında asıl soru o günden beri şu oldu: hayvanın yaptığını sandığımız şey mi oluyor, yoksa bizim farkında olmadan kolaylaştırdığımız başka bir şey mi?</p>
+      <h2>Kör deney bu yüzden var</h2>
+      <p>Akıllı Hans'tan çıkan sonuç bugün bütün bilimin altyapısında: <b>deneyi yürüten kişi doğru cevabı biliyorsa, deneği farkında olmadan oraya yönlendirebilir.</b> İlaç çalışmalarında hastanın hangi grupta olduğunu sadece hasta değil, ölçümü yapan araştırmacı da bilmez — buna çift kör denir. Polis teşhislerinde sıralamayı yöneten memurun şüpheliyi tanımaması önerilir. Koku alan köpeklerin, kolaylaştırılmış iletişim yöntemlerinin ve pek çok hayvan zekâsı iddiasının çöküşü hep aynı yerden geldi. Pfungst'un bulduğu şeyin adı artık <b>Akıllı Hans etkisi</b>.</p>
+      <h2>Aynı tuzak yapay zekâda da var</h2>
+      <p>Bir modelin bir testi geçmesi, testin ölçtüğünü sandığımız yeteneğe sahip olduğu anlamına gelmez; verideki istemsiz bir ipucunu bulmuş da olabilir. Görüntüden hastalık teşhis ettiği düşünülen sistemlerin aslında röntgen cihazının markasını ya da görüntüdeki cetveli ayırt ettiği, kurdu köpekten ayırdığı sanılan bir modelin arka plandaki karı tanıdığı defalarca gösterildi. Yüz yıl önceki bir atın adı, bu tür bulguları anlatırken hâlâ kullanılıyor.</p>
+    </section>
+    <p class="fine">Sayısal değerler Pfungst'un 1907'de yayımlanan incelemesine dayanır: soruyu soran görülebildiğinde 56 denemenin 50'si (%89), görülemediğinde 35 denemenin 2'si (%6) doğru. Pfungst, soran kişinin bilgisi olduğu serilerde doğruluğun %90-100, olmadığı serilerde en fazla %10 olduğunu bildirir. Bu sayfadaki işaretler, Pfungst'un tarif ettiği işaret türlerinin (başın kalkması, doğru sayıda gerginliğin bırakılması) basitleştirilmiş bir canlandırmasıdır; gerçek işaretlerin genliği ve biçimi kişiden kişiye değişiyordu ve <b>gerçekte buradakinden çok daha küçüktü</b> — milimetrelerle ölçülen bu hareketler burada bulunabilsin diye bilerek büyütülmüştür. Yedi turluk bir oyun, istatistiksel bir ölçüm değildir; buradaki amaç sayı üretmek değil, ipucu olmadan ne kadar çaresiz kaldığını hissettirmektir.</p>
+  </main>
+</div>
+<nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  let W = 820, H = 400, dpr = 1;
+
+  // 7 tur: 0-2 ipuçlu, 3-4 siperlikli, 5-6 soran da bilmiyor
+  const ROUNDS = [
+    { cue: true,  blind: false, know: true },
+    { cue: true,  blind: false, know: true },
+    { cue: true,  blind: false, know: true },
+    { cue: false, blind: true,  know: true },
+    { cue: false, blind: true,  know: true },
+    { cue: false, blind: false, know: false },
+    { cue: false, blind: false, know: false }
+  ];
+  const LOCK = 1.9;                                   // vurmayı bıraktıktan sonra kilitlenme süresi
+
+  const S = { r: 0, ans: 0, taps: 0, since: 99, phase: 'ready', res: [], t: 0, peek: 0, release: 0 };
+  let raf = 0, last = 0;
+
+  const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const cur = () => ROUNDS[S.r];
+
+  function startRound(){
+    S.ans = rint(3, 11); S.taps = 0; S.since = 99; S.phase = 'ready'; S.release = 0; S.peek = 0;
+    $('tap').disabled = false; $('next').disabled = true;
+    const c = cur();
+    $('cond').textContent = (S.r + 1) + '. tur — ' + (c.blind ? 'gözlerinde siperlik var' : c.know ? 'adam cevabı biliyor' : 'adam cevabı bilmiyor');
+    dots();
+    if (S.r === 0) say('Adam sana bir soru soruyor. Cevabı bilmiyorsun. <b>Toynağını vurmaya başla</b> ve adamı izle: ne zaman duracağını o söyleyecek. Vurmayı bıraktığında cevabın sayılır.', '');
+    else if (c.blind && !ROUNDS[S.r - 1].blind) say('<b>Gözlerine deri siperlik taktılar.</b> Adamı artık göremiyorsun; sadece yeri ve çizmelerini. Soru aynı soru. Tahmin et.', '');
+    else if (!c.know && ROUNDS[S.r - 1].know) say('<b>Siperlikler çıktı, adamı yine görüyorsun.</b> Ama bu sefer soruyu soran da cevabı bilmiyor — kartı o da okumadı. Her şey eskisi gibi görünüyor.', '');
+    else say('Yeni soru. Vurmaya başla.', '');
+  }
+
+  function dots(){
+    $('dots').innerHTML = ROUNDS.map((r, i) => {
+      let c = '';
+      if (i < S.res.length) c = S.res[i] ? 'ok' : 'no';
+      if (i === S.r && S.phase !== 'done') c += ' now';
+      return '<i class="' + c.trim() + '"></i>';
+    }).join('');
+  }
+  const say = (html, cls) => { const L = $('log'); L.className = 'log' + (cls ? ' ' + cls : ''); L.innerHTML = html; };
+
+  function lockIn(){
+    S.phase = 'judged';
+    const ok = S.taps === S.ans;
+    S.res.push(ok); dots();
+    $('tap').disabled = true; $('next').disabled = false; $('lock').style.width = '0%';
+    const c = cur();
+    if (ok) say('<b>Doğru.</b> ' + S.taps + ' vuruş. ' + (c.cue ? 'Adamın kendisi söyledi, farkında bile değil.' : 'Bu seferkinde tahmin tuttu.'), 'ok');
+    else say('<b>Yanlış.</b> ' + S.taps + ' vurdun, cevap ' + S.ans + '. ' +
+      (c.cue ? 'Adam doğru sayıya gelindiğinde <b>gerginliğini bırakıyor</b>: başı birkaç piksel düşüyor, omuzları iniyor, nefesi geliyor. Onu ara.' :
+       c.blind ? 'Göremediğin sürece elinde hiçbir şey yok.' : 'Adam bakıyor ama içinde bir cevap yok, dolayısıyla verecek bir işaret de yok.'), 'no');
+    if (S.r === ROUNDS.length - 1) setTimeout(finish, 450);
+  }
+
+  function finish(){
+    S.phase = 'done'; $('next').disabled = true; dots();
+    const a = S.res.slice(0, 3).filter(Boolean).length, b = S.res.slice(3).filter(Boolean).length;
+    const pa = Math.round(a / 3 * 100), pb = Math.round(b / 4 * 100);
+    $('sA').textContent = '%' + pa + '  (' + a + '/3)';
+    $('sB').textContent = '%' + pb + '  (' + b + '/4)';
+    $('bA').style.width = pa + '%'; $('bB').style.width = pb + '%';
+    $('score').style.display = 'block';
+    let note;
+    if (a >= 2 && b <= 1) note = 'Senin eğrin Hans\'ınkiyle aynı biçimde: ipucu varken yüksek, yokken dibe vuruyor. Hans\'ın yaptığı şey tam olarak buydu ve kimse onu matematikten sınamadığı sürece bunu fark edemedi.';
+    else if (a <= 1) note = 'İpuçlu turlarda da tutturamadın — işaret gerçekten küçük, Pfungst da onu bulmak için haftalarca izlemek zorunda kaldı. Baştan alıp bu sefer sadece adamın başına ve omuzlarına bak.';
+    else if (b >= 2) note = 'İpuçsuz turlarda da tutturmuşsun; dokuz olasılık arasından şans eseri olabilir. Hans\'ın 35 denemede 2 tutturması da bu aralıkta.';
+    else note = 'İki koşul arasındaki fark, bu hikâyenin tamamı.';
+    $('scoreNote').textContent = note;
+    say('Yedi tur bitti. Aşağıdaki iki çubuk, 1907\'de Pfungst\'un bulduğu şeyin aynısı.', '');
+  }
+
+  // --- çizim
+  function fit(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    const r = cv.getBoundingClientRect();
+    W = Math.max(280, Math.round(r.width)); H = Math.max(260, Math.round(r.height));
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  function man(cx, gy, sc, lift, rel, puzzled, know){
+    const breath = Math.sin(S.t * 1.25) * sc * 0.006 * (1 - Math.min(1, lift * 1.6));
+    const dy = -lift * sc * 0.020 + rel * sc * 0.015 + breath;   // kalkış, sonra bırakış
+    const sh = -lift * sc * 0.012 + rel * sc * 0.011 + breath;
+
+    // gövde
+    ctx.fillStyle = '#3A342A';
+    ctx.beginPath();
+    ctx.moveTo(cx - sc * .125, gy);
+    ctx.lineTo(cx - sc * .105, gy - sc * .46 + sh);
+    ctx.lineTo(cx + sc * .105, gy - sc * .46 + sh);
+    ctx.lineTo(cx + sc * .125, gy); ctx.closePath(); ctx.fill();
+    // kollar
+    ctx.fillStyle = '#332E25';
+    ctx.save(); ctx.translate(cx - sc * .105, gy - sc * .42 + sh); ctx.rotate(.15); ctx.fillRect(-sc * .035, 0, sc * .07, sc * .34); ctx.restore();
+    ctx.save(); ctx.translate(cx + sc * .105, gy - sc * .42 + sh); ctx.rotate(-.48); ctx.fillRect(-sc * .035, 0, sc * .07, sc * .30); ctx.restore();
+    // kart (elinde)
+    const hx = cx + sc * .245, hy = gy - sc * .295 + sh;
+    ctx.fillStyle = '#E6DCC4'; ctx.fillRect(hx - sc * .07, hy - sc * .05, sc * .14, sc * .10);
+    ctx.strokeStyle = '#8A7F66'; ctx.lineWidth = 1;
+    for (let i = 0; i < 3; i++){ ctx.beginPath(); ctx.moveTo(hx - sc * .05, hy - sc * .028 + i * sc * .026); ctx.lineTo(hx + sc * .05, hy - sc * .028 + i * sc * .026); ctx.stroke(); }
+    // boyun + baş
+    const headY = gy - sc * .555 + dy;
+    ctx.fillStyle = '#C9A98A'; ctx.fillRect(cx - sc * .035, headY + sc * .055, sc * .07, sc * .06);
+    ctx.beginPath(); ctx.ellipse(cx, headY, sc * .085, sc * .098, 0, 0, 7); ctx.fill();
+    // şapka
+    ctx.fillStyle = '#272219';
+    ctx.fillRect(cx - sc * .12, headY - sc * .085, sc * .24, sc * .018);
+    ctx.fillRect(cx - sc * .075, headY - sc * .165, sc * .15, sc * .085);
+    // bıyık
+    ctx.fillStyle = '#4A4238'; ctx.fillRect(cx - sc * .042, headY + sc * .022, sc * .084, sc * .013);
+    // ağız
+    ctx.strokeStyle = '#6B5B4A'; ctx.lineWidth = Math.max(1, sc * .006);
+    ctx.beginPath();
+    if (puzzled) ctx.ellipse(cx, headY + sc * .055, sc * .022, sc * .016, 0, 0, 7);
+    else { ctx.moveTo(cx - sc * .025, headY + sc * .052); ctx.lineTo(cx + sc * .025, headY + sc * .052); }
+    ctx.stroke();
+    // gözler
+    const ey = headY - sc * .012;
+    ctx.fillStyle = '#F4EEE2';
+    [-1, 1].forEach(k => { ctx.beginPath(); ctx.ellipse(cx + k * sc * .035, ey, sc * .021, sc * .014, 0, 0, 7); ctx.fill(); });
+    ctx.fillStyle = '#1E1A14';
+    [-1, 1].forEach(k => { ctx.beginPath(); ctx.arc(cx + k * sc * .035, ey, sc * (.0075 + lift * .0022), 0, 7); ctx.fill(); });
+    // kaşlar: gerginlikle kalkar, bırakışta düşer
+    const by = ey - sc * .030 - lift * sc * .014 + rel * sc * .010 + (puzzled ? sc * .004 : 0);
+    ctx.strokeStyle = '#3B342A'; ctx.lineWidth = Math.max(1.4, sc * .009);
+    [-1, 1].forEach(k => {
+      ctx.beginPath();
+      ctx.moveTo(cx + k * sc * .052, by + (puzzled ? k * sc * .010 : 0));
+      ctx.lineTo(cx + k * sc * .018, by - sc * .004 - (puzzled ? k * sc * .008 : 0));
+      ctx.stroke();
+    });
+    // bilmiyorsa düşünce balonu
+    if (!know){
+      const bx = cx + sc * .23, byy = headY - sc * .20;
+      ctx.fillStyle = 'rgba(242,236,224,.92)';
+      ctx.beginPath(); ctx.ellipse(bx, byy, sc * .062, sc * .048, 0, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(bx - sc * .055, byy + sc * .052, sc * .013, 0, 7); ctx.fill();
+      ctx.fillStyle = '#1E1A14'; ctx.textAlign = 'center';
+      ctx.font = '700 ' + Math.round(sc * .072) + 'px "Chakra Petch", monospace';
+      ctx.fillText('?', bx, byy + sc * .026);
+    }
+  }
+
+  function draw(){
+    const c = cur();
+    ctx.clearRect(0, 0, W, H);
+    const gy = H * 0.86;
+
+    // avlu duvarı
+    const wall = ctx.createLinearGradient(0, 0, 0, gy);
+    wall.addColorStop(0, '#2A2419'); wall.addColorStop(1, '#4A4231');
+    ctx.fillStyle = wall; ctx.fillRect(0, 0, W, gy);
+    ctx.strokeStyle = 'rgba(0,0,0,.14)'; ctx.lineWidth = 1;
+    for (let y = 18; y < gy; y += 26){
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      for (let x = (y / 26 % 2) * 34; x < W; x += 68){ ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 26); ctx.stroke(); }
+    }
+    // zemin
+    ctx.fillStyle = '#39332A'; ctx.fillRect(0, gy, W, H - gy);
+    ctx.fillStyle = '#453D31'; ctx.fillRect(0, gy, W, 3);
+
+    const sc = Math.min(W * 0.52, H * 0.86);
+    const sway = c.blind ? Math.sin(S.t * 2.1) * W * 0.035 * S.peek : 0;
+    const cx = W * 0.5 + sway;
+
+    // gerginlik: vuruş sayısı doğru cevaba yaklaştıkça kalkar, tam cevapta bırakılır
+    let lift = 0, rel = 0, puzzled = false;
+    if (c.cue && S.phase === 'tapping'){
+      if (S.taps < S.ans) lift = Math.min(1, S.taps / Math.max(1, S.ans) * 0.95);
+      else if (S.taps === S.ans){ lift = 0; rel = S.release; }
+      else { lift = 0; puzzled = true; }
+    } else if (c.cue && S.phase === 'judged' && S.taps === S.ans){ rel = 1; }
+
+    man(cx, gy, sc, lift, rel, puzzled, c.know);
+
+    // atın burnu (senin bakışın)
+    ctx.fillStyle = '#4C3B2C';
+    ctx.beginPath();
+    ctx.ellipse(W * 0.5, H + H * 0.10, W * 0.26, H * 0.17, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#3A2C20';
+    [-1, 1].forEach(k => { ctx.beginPath(); ctx.ellipse(W * 0.5 + k * W * 0.055, H - H * 0.022, W * 0.016, H * 0.012, 0, 0, 7); ctx.fill(); });
+
+    // siperlik: deri, baştakiyle birlikte hareket eder, dünya kayar ama görüş açılmaz
+    if (c.blind){
+      const sl = H * 0.70;
+      ctx.fillStyle = '#271A10';
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, sl);
+      ctx.quadraticCurveTo(W * 0.78, sl - H * 0.055, W * 0.5, sl - H * 0.015);
+      ctx.quadraticCurveTo(W * 0.22, sl - H * 0.055, 0, sl);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#1C120A';
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(W * 0.16, 0); ctx.quadraticCurveTo(W * 0.11, H * 0.45, W * 0.20, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(W, 0); ctx.lineTo(W * 0.84, 0); ctx.quadraticCurveTo(W * 0.89, H * 0.45, W * 0.80, H); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(120,88,54,.55)'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, sl); ctx.quadraticCurveTo(W * 0.22, sl - H * 0.055, W * 0.5, sl - H * 0.015);
+      ctx.quadraticCurveTo(W * 0.78, sl - H * 0.055, W, sl); ctx.stroke();
+      ctx.fillStyle = 'rgba(242,236,224,.46)'; ctx.textAlign = 'center';
+      ctx.font = '600 13px "Inter Tight", sans-serif';
+      ctx.fillText('siperlik takılı — ne kadar dönersen dön, adamı göremiyorsun', W * 0.5, H * 0.40);
+    }
+
+    // vuruş sayacı
+    ctx.textAlign = 'left'; ctx.font = '700 ' + Math.round(Math.max(15, W * 0.022)) + 'px "Chakra Petch", monospace';
+    ctx.fillStyle = 'rgba(242,236,224,.92)';
+    ctx.fillText('vuruş: ' + S.taps, 16, 28);
+    if (S.phase === 'judged'){
+      ctx.fillStyle = S.taps === S.ans ? '#8FBF4C' : '#E0566A';
+      ctx.fillText('cevap: ' + S.ans, 16, 52);
+    }
+  }
+
+  // --- döngü
+  function tick(ts){
+    raf = requestAnimationFrame(tick);
+    const dt = Math.max(0, Math.min(0.05, (ts - last) / 1000 || 0)); last = ts;
+    S.t += dt;
+    if (cur().blind && S.phase === 'tapping') S.peek = Math.min(1, S.peek + dt * 1.4);
+    else S.peek = Math.max(0, S.peek - dt * 2);
+    if (S.phase === 'tapping'){
+      S.since += dt;
+      if (S.taps === S.ans) S.release = Math.min(1, S.release + dt * 7);
+      $('lock').style.width = Math.min(100, S.since / LOCK * 100) + '%';
+      if (S.taps > 0 && S.since >= LOCK) lockIn();
+    }
+    draw();
+  }
+
+  $('tap').onclick = () => {
+    if (S.phase === 'judged' || S.phase === 'done') return;
+    S.phase = 'tapping'; S.taps++; S.since = 0;
+    if (S.taps !== S.ans) S.release = 0;
+  };
+  $('next').onclick = () => { if (S.r < ROUNDS.length - 1){ S.r++; startRound(); } };
+  $('reset').onclick = () => {
+    S.r = 0; S.res = []; $('score').style.display = 'none'; startRound();
+  };
+
+  startRound();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(cv); else window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', () => setTimeout(fit, 120));
+  fit(); last = performance.now(); raf = requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

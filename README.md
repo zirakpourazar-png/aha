@@ -109,6 +109,9 @@ Vücut, zaman ve acil servis üzerine küçük, bağımsız, etkileşimli web sa
 | Kaç Muz Eder? | `kac-muz-eder.html` | Doz kaynaklarına basarak muz yığını büyütme; yığın dört ayrı görsel rejimden geçiyor, logaritmik eşik şeridi halk limitinden ölümcül doza kadar nerede olduğunu gösteriyor. |
 | Ne Kadar Derine? | `ne-kadar-derine.html` | Parmakla sürükleyerek dalış: Bühlmann ZH-L16 doku modeli, gerçek renk soğurulması, Boyle ile genişleyen kabarcıklar, dekompresyonsuz kalan süre, tavan çizgisi ve azot narkozu. |
 | Kaçta Hata Yaparsın? | `kacta-hata-yaparsin.html` | Takvime vardiya yerleştirip uyanıklık eğrisini izleme; Üç Süreç Modeli'nin yayımlanmış parametreleri, Folkard-Tucker risk katsayıları ve Dawson-Reid alkol eşdeğerliği. |
+| Şeytan Çekirdeği | `seytan-cekirdegi.html` | Berilyum yarım küreyi indirip k katsayısını yükseltme; kritiklik altı çoğalma 1/(1−k), Ornstein-Uhlenbeck el titremesi ve 1945-46 Los Alamos kazalarının gerçek doz kayıtları. |
+| Patlayan Balina | `patlayan-balina.html` | Dinamit miktarını seçip parçaların sürüklemeli yörüngesini izleme; model tarihsel yükün tarihsel menzilini (yaklaşık 400 m) verecek şekilde ölçeklenmiştir ve kazanılabilir bir ayar yoktur. |
+| Akıllı Hans | `akilli-hans.html` | Oyuncu at rolünde, soruyu soranın istemsiz gerginlik işaretini okuyarak toynak vuruyor; sonra siperlik takılıyor. Pfungst'un 1907 sayıları: görürken %89, görmezken %6. |
 | On Saniye | `on-saniye.html` | Bilgisayarla üretilmiş 12 derivasyonlu EKG'lerle on saniyede "STEMI var mı?" oyunu. |
 
 ## Kategoriler

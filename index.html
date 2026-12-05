@@ -162,6 +162,9 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
       <li data-tags="er num game"><a href="kac-muz-eder.html" style="--h:45"><canvas data-p="nana"></canvas><div class="txt"><h2 data-i="t102"></h2><p data-i="d102"></p><span class="kind"><span data-i="k102"></span> <span class="only" data-i="only"></span></span></div></a></li>
     <li data-tags="body game num"><a href="ne-kadar-derine.html" style="--h:195"><canvas data-p="dive"></canvas><div class="txt"><h2 data-i="t103"></h2><p data-i="d103"></p><span class="kind"><span data-i="k103"></span> <span class="only" data-i="only"></span></span></div></a></li>
     <li data-tags="er time num"><a href="kacta-hata-yaparsin.html" style="--h:265"><canvas data-p="vardiya"></canvas><div class="txt"><h2 data-i="t104"></h2><p data-i="d104"></p><span class="kind"><span data-i="k104"></span> <span class="only" data-i="only"></span></span></div></a></li>
+    <li data-tags="num er game"><a href="seytan-cekirdegi.html" style="--h:196"><canvas data-p="core"></canvas><div class="txt"><h2 data-i="t105"></h2><p data-i="d105"></p><span class="kind"><span data-i="k105"></span> <span class="only" data-i="only"></span></span></div></a></li>
+    <li data-tags="num game"><a href="patlayan-balina.html" style="--h:12"><canvas data-p="whale"></canvas><div class="txt"><h2 data-i="t106"></h2><p data-i="d106"></p><span class="kind"><span data-i="k106"></span> <span class="only" data-i="only"></span></span></div></a></li>
+    <li data-tags="body game"><a href="akilli-hans.html" style="--h:38"><canvas data-p="hans"></canvas><div class="txt"><h2 data-i="t107"></h2><p data-i="d107"></p><span class="kind"><span data-i="k107"></span> <span class="only" data-i="only"></span></span></div></a></li>
 </ul>
   <footer data-i="foot"></footer>
 </div>
@@ -273,6 +276,9 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
       t102:'Kaç Muz Eder?', d102:'Röntgen, tomografi, uçuş, bir yıl doğal fon. Hepsini muzla ölçelim: bir muz 0,1 mikrosievert.', k102:'Radyasyon ölçeği',
       t103:'Ne Kadar Derine?', d103:'Otuz metrede amfora var. Hava dört kat hızlı bitiyor, çıkarken acele edersen kanın köpürüyor.', k103:'Dalış oyunu',
       t104:'Kaçta Hata Yaparsın?', d104:'On günlük nöbet listeni kur. On yedi saat ayakta kalmak %0,05 alkole denk.', k104:'Vardiya simülasyonu',
+      t105:'Şeytan Çekirdeği', d105:'1946\'da iki fizikçi plütonyum küresini bir tornavidayla kritikliğe yaklaştırdı. Elin titriyor.', k105:'Kritiklik deneyi',
+      t106:'Patlayan Balina', d106:'Oregon 1970: karaya vuran balinayı yarım ton dinamitle patlattılar. Sen daha iyisini yapabilir misin?', k106:'Balistik oyunu',
+      t107:'Akıllı Hans', d107:'1904\'te matematik yapabilen bir at vardı. Bu sayfada at sensin: adamı izle, cevabı o söyleyecek.', k107:'Kör deney',
       f_all:'Hepsi', f_body:'Vücut', f_er:'Acil tıp', f_space:'Uzay ve fizik', f_time:'Zaman', f_num:'Sayılar', f_game:'Oyun',
       only:'', foot:'Bilgilendirme amaçlıdır, tıbbi tavsiye değildir. Acil bir durumda 112’yi ara.', title:'Aha' },
     en:{ lede:'Small interactive pages about science, the body and time.',
@@ -380,6 +386,9 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
       t102:'How Many Bananas?', d102:'X-rays, CT scans, flights, a year of background. Measured in bananas: one banana is 0.1 microsievert.', k102:'Radiation scale',
       t103:'How Deep?', d103:'An amphora at thirty metres. Air burns four times faster and rushing up makes your blood fizz.', k103:'Diving game',
       t104:'When Do You Slip?', d104:'Build ten days of shifts. Seventeen hours awake equals 0.05% blood alcohol.', k104:'Shift simulator',
+      t105:'The Demon Core', d105:'In 1946 two physicists nudged a plutonium sphere toward criticality with a screwdriver. Your hand shakes.', k105:'Criticality experiment',
+      t106:'The Exploding Whale', d106:'Oregon 1970: they blew up a beached whale with half a ton of dynamite. Can you do better?', k106:'Ballistics game',
+      t107:'Clever Hans', d107:'In 1904 a horse could do arithmetic. Here you are the horse: watch the man, he will tell you the answer.', k107:'Blind experiment',
       f_all:'All', f_body:'Body', f_er:'Emergency medicine', f_space:'Space and physics', f_time:'Time', f_num:'Numbers', f_game:'Games',
       only:'(Turkish for now)', foot:'For information only, not medical advice. In an emergency, call your local emergency number.', title:'Aha' }
   };
@@ -428,6 +437,111 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
       const fig = (x > .36 && x < .64 && y > .3 && y < .38) || (Math.abs((x - .64) + (y - .38) * .45) < .045 && y > .34 && y < .72);
       out.push([x, y, .008 + r() * .014, fig, .82 + r() * .3]); } return out; })();
   const draw = {
+    core(ctx, w, h, t){
+      const cx = w * .5, cy = h * .60, r = Math.min(w, h) * .19;
+      const g = (Math.sin(t * .8) * .5 + .5);
+      ctx.fillStyle = '#0C1118'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#5A6069';
+      ctx.beginPath(); ctx.arc(cx, cy, r * 1.35, 0, Math.PI); ctx.fill();
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const gl = ctx.createRadialGradient(cx, cy, r * .4, cx, cy, r * (1.5 + g * 1.5));
+      gl.addColorStop(0, 'rgba(91,200,245,' + (.18 + g * .4).toFixed(3) + ')');
+      gl.addColorStop(1, 'rgba(91,200,245,0)');
+      ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(cx, cy, r * (1.5 + g * 1.5), 0, 7); ctx.fill();
+      ctx.restore();
+      const cg = ctx.createRadialGradient(cx - r * .3, cy - r * .35, r * .1, cx, cy, r);
+      cg.addColorStop(0, 'rgb(' + Math.round(150 + 100 * g) + ',' + Math.round(160 + 60 * g) + ',178)');
+      cg.addColorStop(1, '#474F59');
+      ctx.fillStyle = cg; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+      const gap = (1 - g) * r * .55 + 2;
+      ctx.fillStyle = '#737B86';
+      ctx.beginPath(); ctx.arc(cx, cy - r - gap, r * 1.35, Math.PI, 2 * Math.PI); ctx.fill();
+      ctx.save(); ctx.translate(cx + r * 1.25, cy - r - gap - 2); ctx.rotate(-.42);
+      ctx.fillStyle = '#B9C0C8'; ctx.fillRect(-3, -2, r * .9, 4);
+      ctx.fillStyle = '#C4452F'; ctx.fillRect(r * .9 - 3, -5, r * .8, 11); ctx.restore();
+      ctx.fillStyle = 'rgba(91,200,245,.9)';
+      for (let i = 0; i < 26; i++){
+        const a = i * 2.3999 + t * 1.6, d = ((i * 37 + t * 60) % 100) / 100 * r * 2.4;
+        ctx.beginPath(); ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d * .7, 1.5, 0, 7); ctx.fill();
+      }
+      ctx.fillStyle = dark() ? '#8A95AC' : '#5A6270';
+      ctx.font = '600 12px "Instrument Sans", system-ui, sans-serif';
+      ctx.fillText('k = ' + (0.80 + g * 0.19).toFixed(3).replace('.', ','), 14, h - 12);
+    },
+    whale(ctx, w, h, t){
+      const gy = h * .80;
+      const sky = ctx.createLinearGradient(0, 0, 0, gy);
+      sky.addColorStop(0, '#1C2A33'); sky.addColorStop(1, '#55707A');
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, gy);
+      ctx.fillStyle = '#8A7A54'; ctx.fillRect(0, gy, w, h - gy);
+      const T = (t * .45) % 1;
+      const v0 = 62, ang = [28, 38, 46, 54, 63, 72];
+      ang.forEach((a, i) => {
+        const rad = a * Math.PI / 180, vv = v0 * (.75 + i * .08);
+        const flight = 2 * vv * Math.sin(rad) / 9.81;
+        const tt = T * flight * 1.25;
+        if (tt > flight) return;
+        const X = vv * Math.cos(rad) * tt, Y = vv * Math.sin(rad) * tt - 4.9 * tt * tt;
+        if (Y < 0) return;
+        const px = 14 + X / 420 * (w - 28), py = gy - Y / 115 * (gy - 14);
+        ctx.strokeStyle = 'rgba(142,59,59,.28)'; ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let k = 0; k <= 12; k++){
+          const s2 = tt * k / 12, xx = vv * Math.cos(rad) * s2, yy = vv * Math.sin(rad) * s2 - 4.9 * s2 * s2;
+          const qx = 14 + xx / 420 * (w - 28), qy = gy - Math.max(0, yy) / 115 * (gy - 14);
+          k ? ctx.lineTo(qx, qy) : ctx.moveTo(qx, qy);
+        }
+        ctx.stroke();
+        ctx.fillStyle = '#8E3B3B';
+        ctx.beginPath(); ctx.ellipse(px, py, 5 - i * .4, 3.4 - i * .25, t * 2 + i, 0, 7); ctx.fill();
+      });
+      ctx.fillStyle = '#4A4138';
+      ctx.beginPath(); ctx.ellipse(28, gy - 5, 24, 9, 0, Math.PI, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = '#B8C2CA'; ctx.fillRect(w - 44, gy - 11, 26, 7);
+      ctx.fillRect(w - 38, gy - 16, 15, 5);
+      ctx.fillStyle = '#23262A';
+      ctx.beginPath(); ctx.arc(w - 38, gy - 3, 2.8, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(w - 24, gy - 3, 2.8, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(240,234,220,.55)';
+      ctx.font = '600 12px "Instrument Sans", system-ui, sans-serif';
+      ctx.fillText('yarım ton dinamit', 14, h - 12);
+    },
+    hans(ctx, w, h, t){
+      ctx.fillStyle = '#3A3428'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(0,0,0,.14)'; ctx.lineWidth = 1;
+      for (let y = 14; y < h; y += 22){ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      const cyc = (t * .5) % 1;
+      const rel = cyc > .62 ? Math.min(1, (cyc - .62) * 9) : 0;
+      const lift = cyc > .62 ? 0 : cyc / .62;
+      const cx = w * .5, gy = h * .96, sc = Math.min(w * .62, h * 1.0);
+      const dy = -lift * sc * .022 + rel * sc * .018;
+      ctx.fillStyle = '#2E2A21';
+      ctx.beginPath();
+      ctx.moveTo(cx - sc * .14, gy); ctx.lineTo(cx - sc * .115, gy - sc * .42 + dy * .6);
+      ctx.lineTo(cx + sc * .115, gy - sc * .42 + dy * .6); ctx.lineTo(cx + sc * .14, gy);
+      ctx.closePath(); ctx.fill();
+      const hy = gy - sc * .54 + dy;
+      ctx.fillStyle = '#C9A98A';
+      ctx.fillRect(cx - sc * .035, hy + sc * .05, sc * .07, sc * .06);
+      ctx.beginPath(); ctx.ellipse(cx, hy, sc * .085, sc * .098, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#211D16';
+      ctx.fillRect(cx - sc * .12, hy - sc * .085, sc * .24, sc * .018);
+      ctx.fillRect(cx - sc * .075, hy - sc * .17, sc * .15, sc * .09);
+      ctx.fillStyle = '#F4EEE2';
+      [-1, 1].forEach(k => { ctx.beginPath(); ctx.ellipse(cx + k * sc * .035, hy - sc * .012, sc * .021, sc * .014, 0, 0, 7); ctx.fill(); });
+      ctx.fillStyle = '#1E1A14';
+      [-1, 1].forEach(k => { ctx.beginPath(); ctx.arc(cx + k * sc * .035, hy - sc * .012, sc * .008, 0, 7); ctx.fill(); });
+      const by = hy - sc * .042 - lift * sc * .014 + rel * sc * .010;
+      ctx.strokeStyle = '#332E24'; ctx.lineWidth = Math.max(1.4, sc * .009);
+      [-1, 1].forEach(k => { ctx.beginPath();
+        ctx.moveTo(cx + k * sc * .052, by); ctx.lineTo(cx + k * sc * .018, by - sc * .004); ctx.stroke(); });
+      ctx.fillStyle = '#4A4238'; ctx.fillRect(cx - sc * .042, hy + sc * .022, sc * .084, sc * .013);
+      ctx.fillStyle = '#4C3B2C';
+      ctx.beginPath(); ctx.ellipse(w * .5, h + h * .07, w * .22, h * .13, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = dark() ? '#8A95AC' : '#5A6270';
+      ctx.font = '600 12px "Instrument Sans", system-ui, sans-serif';
+      ctx.fillText(rel > .4 ? 'şimdi dur' : 'vurmaya devam', 14, 20);
+    },
     nana(ctx, w, h, t){
       const cx = w * .5, cy = h * .5, GA = 2.39996, sc = Math.min(w, h) * .21;
       for (let i = 0; i < 15; i++){
