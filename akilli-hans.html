@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Akıllı Hans</title>
-<meta name="description" content="1904'te Berlin'de matematik yapabilen bir at vardı. Bu sayfada at sensin. Matematik bilmiyorsun — ama karşındaki adam biliyor ve bunu bedeniyle söylüyor.">
+<meta name="description" content="1904'te Berlin'de matematik yapabilen bir at vardı. Bu sayfada at sensin: adamı izle, cevabı bilmeden o söyleyecek.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter+Tight:wght@400..700&display=swap" rel="stylesheet">
@@ -18,30 +18,28 @@ h1{margin:0;font-family:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;font-w
 .lede{margin:.4em 0 0;font-size:clamp(16px,2vw,19px);max-width:36em;color:var(--muted)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:1.1em 0 7px;font-size:13.5px;color:var(--muted)}
 .bar .cond{font-family:"Chakra Petch",monospace;font-weight:700;color:var(--ink);font-size:15px}
-.dots{display:flex;gap:5px}
+.dots{display:flex;gap:5px;flex:none}
 .dots i{width:11px;height:11px;border-radius:50%;background:#2A2619;display:block}
 .dots i.ok{background:var(--ok)} .dots i.no{background:var(--bad)} .dots i.now{box-shadow:0 0 0 2px var(--warm)}
 .qbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 15px 12px;margin:0 0 8px}
 .qbox .q{margin:0;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(17px,3.4vw,21px);line-height:1.25}
 .qbox .qh{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
-.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0E0C08;margin:0 0 8px}
-.stage canvas{display:block;width:100%;height:clamp(330px,46vh,440px)}
-.tapwrap{position:relative;margin:0 0 9px}
-.tap{width:100%;font:inherit;font-weight:700;font-size:20px;padding:18px;min-height:72px;border-radius:14px;border:0;background:var(--warm);color:#2A1C06;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-.tap:disabled{opacity:.4;cursor:default}
-.lock{position:absolute;left:0;bottom:0;height:4px;background:#2A1C06;border-radius:0 0 14px 14px;width:0%}
+.stage{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0E0C08;margin:0 0 8px}
+.stage canvas{display:block;width:100%;height:clamp(340px,50vh,470px);touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
-.btn{font:inherit;font-weight:700;font-size:16px;padding:12px 16px;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn{font:inherit;font-weight:700;font-size:16px;padding:13px 16px;min-height:54px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn.go{background:var(--warm);color:#2A1C06;border:0}
+.btn:disabled{opacity:.35;cursor:default}
 button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
-.log{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--warm);border-radius:0 14px 14px 0;padding:13px 15px;margin:0 0 1.2em;min-height:5em;font-size:15.5px}
+.log{background:var(--card);border:1px solid var(--line);border-left-width:4px;border-left-color:var(--warm);border-radius:0 14px 14px 0;padding:13px 15px;margin:0 0 1.2em;min-height:5.2em;font-size:15.5px}
 .log b{color:var(--warm)}
 .log.ok{border-left-color:var(--ok)} .log.ok b{color:var(--ok)}
 .log.no{border-left-color:var(--bad)} .log.no b{color:var(--bad)}
 .score{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 17px 17px;margin:0 0 1.4em}
 .score h3{margin:0 0 10px;font-family:"Chakra Petch",sans-serif;font-size:19px}
 .sr{margin:0 0 11px}
-.sr .lab{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin-bottom:4px}
-.sr .lab b{color:var(--ink);font-family:"Chakra Petch",monospace}
+.sr .lab{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--muted);margin-bottom:4px}
+.sr .lab b{color:var(--ink);font-family:"Chakra Petch",monospace;flex:none}
 .sr .tk{height:11px;border-radius:6px;background:#221F15;overflow:hidden}
 .sr .tk i{display:block;height:100%;border-radius:6px}
 .score p{margin:.8em 0 0;font-size:14.5px;color:var(--muted)}
@@ -56,35 +54,29 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 <div class="wrap">
   <header>
     <h1>Akıllı Hans</h1>
-    <p class="lede">1904'te Berlin'de bir avlu vardı ve orada toplama yapabilen bir at gösteriliyordu. Soru soruluyor, at toynağını doğru sayıda vuruyordu. Bu sayfada <b>at sensin.</b> Soru gerçek ve cevabı belli, ama o cevabı yalnızca karşındaki adam biliyor: kartı sana değil kendine tutuyor. Senin elinde tek bir şey var — <b>adamın kendisi.</b> Toynağını vur ve onu izle.</p>
+    <p class="lede">1904'te Berlin'de bir avluda toplama yapabilen bir at gösteriliyordu. Soru soruluyor, at toynağını doğru sayıda vurup duruyordu. Bu sayfada <b>at sensin.</b> Soru gerçek ve cevabı belli — ama o cevabı yalnızca karşındaki adam biliyor. Elinde tek bir şey var: <b>adamın kendisi.</b></p>
   </header>
   <main>
     <div class="bar">
-      <span class="cond" id="cond">1. tur</span>
+      <span class="cond" id="cond">Gösterim</span>
       <span class="dots" id="dots"></span>
     </div>
     <div class="qbox"><p class="q" id="q">—</p><p class="qh" id="qh"></p></div>
-    <div class="stage"><canvas id="cv" aria-label="Avluda soruyu soran adam"></canvas></div>
-
-    <div class="tapwrap">
-      <button class="tap" id="tap" type="button">Toynağını vur</button>
-      <span class="lock" id="lock"></span>
-    </div>
+    <div class="stage"><canvas id="cv" aria-label="Avluda soruyu soran adam. Dokununca toynağını vurursun."></canvas></div>
     <div class="row">
-      <button class="btn" id="next" type="button" disabled>Sonraki tur</button>
+      <button class="btn go" id="act" type="button">Göster bana</button>
       <button class="btn" id="reset" type="button">Baştan</button>
     </div>
-    <p class="log" id="log">Adam sana bir soru soruyor. Cevabı bilmiyorsun. <b>Toynağını vurmaya başla</b> ve adamı izle: ne zaman duracağını o söyleyecek. Vurmayı bıraktığında cevabın sayılır.</p>
+    <p class="log" id="log">Önce sana işaretin neye benzediğini göstereyim. <b>Göster bana</b>'ya bas: toynağı ben vuracağım, sen sadece adama bak.</p>
 
     <div class="score" id="score">
-      <h3 id="scoreTitle">Sonuç</h3>
-      <div class="sr"><div class="lab"><span>Adam cevabı biliyor ve görünüyor</span><b id="sA">—</b></div><div class="tk"><i id="bA" style="background:var(--ok);width:0%"></i></div></div>
+      <h3>Yedi turun sonucu</h3>
+      <div class="sr"><div class="lab"><span>Adam cevabı biliyor ve onu görüyorsun</span><b id="sA">—</b></div><div class="tk"><i id="bA" style="background:var(--ok);width:0%"></i></div></div>
       <div class="sr"><div class="lab"><span>Adamı göremiyorsun ya da o da bilmiyor</span><b id="sB">—</b></div><div class="tk"><i id="bB" style="background:var(--bad);width:0%"></i></div></div>
       <div class="sr"><div class="lab"><span>Gerçek Hans, 1907 incelemesi</span><b>%89 / %6</b></div><div class="tk"><i style="background:var(--warm);width:89%"></i></div></div>
       <p id="scoreNote"></p>
     </div>
-
-    <section class="facts">
+<section class="facts">
       <h2>Soru sorulan at değildi</h2>
       <p>Hans'ın sahibi emekli bir matematik öğretmeni olan Wilhelm von Osten'di ve kimseyi kandırmaya çalışmıyordu; ata gerçekten toplama öğrettiğine içtenlikle inanıyordu. 1904'te kurulan bir komisyon hile bulamadı. İşi çözen, ertesi yıl devreye giren psikolog <b>Oskar Pfungst</b> oldu — ve çözmesinin sebebi, atı değil <b>soruyu soranı</b> test etmeye başlamasıydı.</p>
       <h2>İki sayı</h2>
@@ -99,122 +91,136 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
       <p>Bir modelin bir testi geçmesi, testin ölçtüğünü sandığımız yeteneğe sahip olduğu anlamına gelmez; verideki istemsiz bir ipucunu bulmuş da olabilir. Görüntüden hastalık teşhis ettiği düşünülen sistemlerin aslında röntgen cihazının markasını ya da görüntüdeki cetveli ayırt ettiği, kurdu köpekten ayırdığı sanılan bir modelin arka plandaki karı tanıdığı defalarca gösterildi. Yüz yıl önceki bir atın adı, bu tür bulguları anlatırken hâlâ kullanılıyor.</p>
     </section>
     <p class="fine">Sayısal değerler Pfungst'un 1907'de yayımlanan incelemesine dayanır: soruyu soran görülebildiğinde 56 denemenin 50'si (%89), görülemediğinde 35 denemenin 2'si (%6) doğru. Pfungst, soran kişinin bilgisi olduğu serilerde doğruluğun %90-100, olmadığı serilerde en fazla %10 olduğunu bildirir. Bu sayfadaki işaretler, Pfungst'un tarif ettiği işaret türlerinin (başın kalkması, doğru sayıda gerginliğin bırakılması) basitleştirilmiş bir canlandırmasıdır; gerçek işaretlerin genliği ve biçimi kişiden kişiye değişiyordu ve <b>gerçekte buradakinden çok daha küçüktü</b> — milimetrelerle ölçülen bu hareketler burada bulunabilsin diye bilerek büyütülmüştür. Yedi turluk bir oyun, istatistiksel bir ölçüm değildir; buradaki amaç sayı üretmek değil, ipucu olmadan ne kadar çaresiz kaldığını hissettirmektir.</p>
-  </main>
+    </main>
 </div>
 <nav style="max-width:1040px;margin:0 auto;padding:8px 18px 40px;font-size:15px"><a href="index.html" style="color:inherit;font-weight:600">Aha’daki diğer sayfalar</a></nav>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
   const cv = $('cv'), ctx = cv.getContext('2d');
-  let W = 820, H = 400, dpr = 1;
+  let W = 820, H = 420, dpr = 1;
 
-  // 7 tur: 0-2 ipuçlu, 3-4 siperlikli, 5-6 soran da bilmiyor
-  const ROUNDS = [
-    { cue: true,  blind: false, know: true },
-    { cue: true,  blind: false, know: true },
-    { cue: true,  blind: false, know: true },
-    { cue: false, blind: true,  know: true },
-    { cue: false, blind: true,  know: true },
-    { cue: false, blind: false, know: false },
-    { cue: false, blind: false, know: false }
+  // 0 = gösterim (puan yok), 1-3 ipuçlu, 4-5 siperlikli, 6-7 soran da bilmiyor
+  const R = [
+    { demo: true,  cue: true,  blind: false, know: true },
+    { demo: false, cue: true,  blind: false, know: true },
+    { demo: false, cue: true,  blind: false, know: true },
+    { demo: false, cue: true,  blind: false, know: true },
+    { demo: false, cue: false, blind: true,  know: true },
+    { demo: false, cue: false, blind: true,  know: true },
+    { demo: false, cue: false, blind: false, know: false },
+    { demo: false, cue: false, blind: false, know: false }
   ];
   const QS = [
-    { q: 'Karttaki toplamanın sonucu kaç?', h: 'Kartı sana değil kendine tutuyor. Sen arkasını görüyorsun.', prop: 'card' },
-    { q: 'Bu kavanozda kaç bilye var?',      h: 'Kavanoz kapalı ve bulanık. İçindekini sabah o saymış.',     prop: 'jar' },
-    { q: 'Aklımdan bir sayı tuttum. Kaç?',   h: 'Hiçbir yere yazmadı, kimseye söylemedi.',                   prop: 'none' },
-    { q: 'Tahtaya yazdığım sayı kaç?',       h: 'Tahtanın yüzü ona dönük.',                                  prop: 'card' }
+    { q: 'Karttaki toplamanın sonucu kaç?', h: 'Kartı sana değil kendine tutuyor; sen arka yüzünü görüyorsun.', prop: 'card' },
+    { q: 'Bu kavanozda kaç bilye var?',      h: 'Kavanoz kapalı. İçindekini sabah o saymış.',                   prop: 'jar' },
+    { q: 'Aklımdan bir sayı tuttum. Kaç?',   h: 'Hiçbir yere yazmadı, kimseye söylemedi.',                      prop: 'none' },
+    { q: 'Tahtaya yazdığım sayı kaç?',       h: 'Tahtanın yüzü ona dönük.',                                     prop: 'card' }
   ];
-  const LOCK = 1.9;                                   // vurmayı bıraktıktan sonra kilitlenme süresi
+  const LOCK = 2.4;
 
-  const S = { r: 0, ans: 0, taps: 0, since: 99, phase: 'ready', res: [], t: 0, peek: 0, release: 0, q: null };
+  const S = { i: 0, ans: 0, taps: 0, since: 99, st: 'ready', res: [], t: 0, peek: 0, rel: 0, q: null, demoT: 0, call: 0 };
   let raf = 0, last = 0;
-
+  const cur = () => R[S.i];
   const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-  const cur = () => ROUNDS[S.r];
-
-  function startRound(){
-    S.ans = rint(3, 11); S.taps = 0; S.since = 99; S.phase = 'ready'; S.release = 0; S.peek = 0;
-    S.q = QS[rint(0, QS.length - 1)];
-    $('q').textContent = S.q.q;
-    $('qh').textContent = cur().know ? S.q.h : S.q.h + ' Ama bu sefer ' + (S.q.prop === 'none' ? 'sayıyı tutan o değil, başkası.' : 'onu da başkası hazırladı; o da bakmadı.');
-    $('tap').disabled = false; $('next').disabled = true;
-    const c = cur();
-    $('cond').textContent = (S.r + 1) + '. tur — ' + (c.blind ? 'gözlerinde siperlik var' : c.know ? 'adam cevabı biliyor' : 'adam cevabı bilmiyor');
-    dots();
-    if (S.r === 0) say('Adam sana bir soru soruyor. Cevabı bilmiyorsun. <b>Toynağını vurmaya başla</b> ve adamı izle: ne zaman duracağını o söyleyecek. Vurmayı bıraktığında cevabın sayılır.', '');
-    else if (c.blind && !ROUNDS[S.r - 1].blind) say('<b>Gözlerine deri siperlik taktılar.</b> Adamı artık göremiyorsun; sadece yeri ve çizmelerini. Soru aynı soru. Tahmin et.', '');
-    else if (!c.know && ROUNDS[S.r - 1].know) say('<b>Siperlikler çıktı, adamı yine görüyorsun.</b> Ama bu sefer soruyu soran da cevabı bilmiyor — kartı o da okumadı. Her şey eskisi gibi görünüyor.', '');
-    else say('Yeni soru. Vurmaya başla.', '');
-  }
+  const say = (html, cls) => { const L = $('log'); L.className = 'log' + (cls ? ' ' + cls : ''); L.innerHTML = html; };
 
   function dots(){
-    $('dots').innerHTML = ROUNDS.map((r, i) => {
+    $('dots').innerHTML = R.slice(1).map((r, k) => {
       let c = '';
-      if (i < S.res.length) c = S.res[i] ? 'ok' : 'no';
-      if (i === S.r && S.phase !== 'done') c += ' now';
+      if (k < S.res.length) c = S.res[k] ? 'ok' : 'no';
+      if (k === S.i - 1 && S.st !== 'done') c += ' now';
       return '<i class="' + c.trim() + '"></i>';
     }).join('');
   }
-  const say = (html, cls) => { const L = $('log'); L.className = 'log' + (cls ? ' ' + cls : ''); L.innerHTML = html; };
+
+  function startRound(){
+    const c = cur();
+    S.taps = 0; S.since = 99; S.rel = 0; S.peek = 0; S.demoT = 0; S.call = 0;
+    S.ans = c.demo ? 5 : rint(3, 11);
+    S.q = c.demo ? QS[0] : QS[rint(0, QS.length - 1)];
+    S.st = c.demo ? 'demoReady' : 'ready';
+    $('q').textContent = S.q.q;
+    $('qh').textContent = c.know ? S.q.h : S.q.h + ' Ama bu sefer onu başkası hazırladı — adam da bilmiyor.';
+    $('cond').textContent = c.demo ? 'Gösterim — puan yok'
+      : S.i + '. tur — ' + (c.blind ? 'gözlerinde siperlik var' : c.know ? 'adam cevabı biliyor' : 'adam cevabı bilmiyor');
+    $('act').textContent = c.demo ? 'Göster bana' : 'Sonraki tur';
+    $('act').disabled = !c.demo;
+    dots();
+    if (c.demo) say('Önce sana işaretin neye benzediğini göstereyim. <b>Göster bana</b>\'ya bas: toynağı ben vuracağım, sen sadece adama bak.', '');
+    else if (S.i === 1) say('Sıra sende. <b>Ekrana dokun</b>, toynağın vurur. Adamın başını izle: doğru sayıya gelince düşecek. O an dokunmayı bırak.', '');
+    else if (c.blind && !R[S.i - 1].blind) say('<b>Gözlerine deri siperlik taktılar.</b> Adamı artık göremiyorsun. Soru aynı soru, cevabı yine o biliyor. Dokun ve tahmin et.', '');
+    else if (!c.know && R[S.i - 1].know) say('<b>Siperlikler çıktı, adamı yine görüyorsun.</b> Ama bu sefer cevabı o da bilmiyor. Her şey eskisi gibi görünecek.', '');
+    else say('Yeni soru. Ekrana dokun.', '');
+  }
+
+  function tap(){
+    const c = cur();
+    if (S.st === 'demoReady' || S.st === 'demoFrozen' || S.st === 'demoRun' || S.st === 'judged' || S.st === 'done') return;
+    S.st = 'tapping'; S.taps++; S.since = 0;
+    if (S.taps !== S.ans) S.rel = 0;
+  }
 
   function lockIn(){
-    S.phase = 'judged';
-    const ok = S.taps === S.ans;
+    S.st = 'judged';
+    const ok = S.taps === S.ans, c = cur();
     S.res.push(ok); dots();
-    $('tap').disabled = true; $('next').disabled = false; $('lock').style.width = '0%';
-    const c = cur();
-    if (ok) say('<b>Doğru.</b> ' + S.taps + ' vuruş. ' + (c.cue ? 'Adamın kendisi söyledi, farkında bile değil.' : 'Bu seferkinde tahmin tuttu.'), 'ok');
+    $('act').disabled = false;
+    $('act').textContent = S.i === R.length - 1 ? 'Sonucu gör' : 'Sonraki tur';
+    if (ok) say('<b>Doğru.</b> ' + S.taps + ' vuruş. ' + (c.cue ? 'Sana kimse söylemedi — adam söyledi, hem de farkında olmadan.' : 'Bu sefer tahmin tuttu; elinde başka bir şey yoktu.'), 'ok');
     else say('<b>Yanlış.</b> ' + S.taps + ' vurdun, cevap ' + S.ans + '. ' +
-      (c.cue ? 'Adam doğru sayıya gelindiğinde <b>gerginliğini bırakıyor</b>: başı birkaç piksel düşüyor, omuzları iniyor, nefesi geliyor. Onu ara.' :
-       c.blind ? 'Göremediğin sürece elinde hiçbir şey yok.' : 'Adam bakıyor ama içinde bir cevap yok, dolayısıyla verecek bir işaret de yok.'), 'no');
-    if (S.r === ROUNDS.length - 1) setTimeout(finish, 450);
+      (c.cue ? '' + S.ans + '. vuruşta adamın başı düşmüştü. Sayaca değil ona bak.'
+       : c.blind ? 'Göremediğin sürece elinde hiçbir şey yok — Hans da burada çuvalladı.'
+       : 'Adam bakıyor ama içinde bir cevap yok, dolayısıyla verecek bir işaret de yok.'), 'no');
   }
 
   function finish(){
-    S.phase = 'done'; $('next').disabled = true; dots();
+    S.st = 'done'; $('act').disabled = true; dots();
     const a = S.res.slice(0, 3).filter(Boolean).length, b = S.res.slice(3).filter(Boolean).length;
     const pa = Math.round(a / 3 * 100), pb = Math.round(b / 4 * 100);
-    $('sA').textContent = '%' + pa + '  (' + a + '/3)';
-    $('sB').textContent = '%' + pb + '  (' + b + '/4)';
+    $('sA').textContent = '%' + pa + ' (' + a + '/3)';
+    $('sB').textContent = '%' + pb + ' (' + b + '/4)';
     $('bA').style.width = pa + '%'; $('bB').style.width = pb + '%';
     $('score').style.display = 'block';
-    let note;
-    if (a >= 2 && b <= 1) note = 'Senin eğrin Hans\'ınkiyle aynı biçimde: ipucu varken yüksek, yokken dibe vuruyor. Hans\'ın yaptığı şey tam olarak buydu ve kimse onu matematikten sınamadığı sürece bunu fark edemedi.';
-    else if (a <= 1) note = 'İpuçlu turlarda da tutturamadın — işaret gerçekten küçük, Pfungst da onu bulmak için haftalarca izlemek zorunda kaldı. Baştan alıp bu sefer sadece adamın başına ve omuzlarına bak.';
-    else if (b >= 2) note = 'İpuçsuz turlarda da tutturmuşsun; dokuz olasılık arasından şans eseri olabilir. Hans\'ın 35 denemede 2 tutturması da bu aralıkta.';
-    else note = 'İki koşul arasındaki fark, bu hikâyenin tamamı.';
-    $('scoreNote').textContent = note;
+    $('scoreNote').textContent =
+      a >= 2 && b <= 1 ? 'Senin eğrin Hans\'ınkiyle aynı biçimde: işaret varken yüksek, yokken dibe vuruyor. Hans aritmetik yapmıyordu, tam olarak senin yaptığını yapıyordu.'
+      : a <= 1 ? 'İşaretli turlarda da tutturamadın. Baştan al ve bu sefer sayaca hiç bakma; gözünü adamın şapkasından ayırma.'
+      : b >= 2 ? 'İşaretsiz turlarda da tutturmuşsun — dokuz olasılık arasında şans eseri olabilir. Hans\'ın 35 denemede 2 tutturması da bu aralıkta.'
+      : 'İki koşul arasındaki fark, bu hikâyenin tamamı.';
     say('Yedi tur bitti. Aşağıdaki iki çubuk, 1907\'de Pfungst\'un bulduğu şeyin aynısı.', '');
   }
 
-  // --- çizim
+  // ---------- çizim
   function fit(){
     dpr = Math.min(2, window.devicePixelRatio || 1);
     const r = cv.getBoundingClientRect();
-    W = Math.max(280, Math.round(r.width)); H = Math.max(260, Math.round(r.height));
+    W = Math.max(280, Math.round(r.width)); H = Math.max(280, Math.round(r.height));
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     draw();
   }
 
-  function man(cx, gy, sc, lift, rel, puzzled, know){
-    const breath = Math.sin(S.t * 1.25) * sc * 0.006 * (1 - Math.min(1, lift * 1.6));
-    const dy = -lift * sc * 0.020 + rel * sc * 0.015 + breath;   // kalkış, sonra bırakış
-    const sh = -lift * sc * 0.012 + rel * sc * 0.011 + breath;
+  // İşaretin büyüklüğü ekran yüksekliğine bağlı: dar ekranda da aynı görünür.
+  const CUE = () => H * 0.052;
 
-    // gövde
-    ctx.fillStyle = '#3A342A';
+  function man(cx, gy, sc, lift, rel, puzzled, know){
+    const hold = Math.min(1, lift * 1.8);
+    const breath = Math.sin(S.t * 1.25) * H * 0.0035 * (1 - hold);
+    const dHead = -lift * CUE() * 0.62 + rel * CUE() + breath;
+    const dSh = -lift * CUE() * 0.38 + rel * CUE() * 0.68 + breath;
+
+    ctx.fillStyle = '#2E2A21';
     ctx.beginPath();
     ctx.moveTo(cx - sc * .125, gy);
-    ctx.lineTo(cx - sc * .105, gy - sc * .46 + sh);
-    ctx.lineTo(cx + sc * .105, gy - sc * .46 + sh);
+    ctx.lineTo(cx - sc * .105, gy - sc * .46 + dSh);
+    ctx.lineTo(cx + sc * .105, gy - sc * .46 + dSh);
     ctx.lineTo(cx + sc * .125, gy); ctx.closePath(); ctx.fill();
-    // kollar
-    ctx.fillStyle = '#332E25';
-    ctx.save(); ctx.translate(cx - sc * .105, gy - sc * .42 + sh); ctx.rotate(.15); ctx.fillRect(-sc * .035, 0, sc * .07, sc * .34); ctx.restore();
-    ctx.save(); ctx.translate(cx + sc * .105, gy - sc * .42 + sh); ctx.rotate(-.48); ctx.fillRect(-sc * .035, 0, sc * .07, sc * .30); ctx.restore();
-    // elindeki nesne — ne olursa olsun cevabı sana göstermiyor
-    const hx = cx + sc * .245, hy = gy - sc * .295 + sh;
-    const prop = S.q ? S.q.prop : 'card';
+
+    ctx.fillStyle = '#272319';
+    ctx.save(); ctx.translate(cx - sc * .105, gy - sc * .42 + dSh); ctx.rotate(.15); ctx.fillRect(-sc * .035, 0, sc * .07, sc * .34); ctx.restore();
+    ctx.save(); ctx.translate(cx + sc * .105, gy - sc * .42 + dSh); ctx.rotate(-.48); ctx.fillRect(-sc * .035, 0, sc * .07, sc * .30); ctx.restore();
+
+    // elindeki nesne — cevabı sana göstermiyor
+    const hx = cx + sc * .245, hy = gy - sc * .295 + dSh, prop = S.q ? S.q.prop : 'card';
     if (prop === 'card'){
       ctx.fillStyle = '#6E6354'; ctx.fillRect(hx - sc * .07, hy - sc * .055, sc * .14, sc * .11);
       ctx.fillStyle = '#5C5245'; ctx.fillRect(hx - sc * .055, hy - sc * .04, sc * .11, sc * .08);
@@ -224,41 +230,39 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
       ctx.font = '600 ' + Math.max(8, Math.round(sc * .026)) + 'px "Inter Tight", sans-serif';
       ctx.fillText('arka yüz', hx, hy + sc * .009);
     } else if (prop === 'jar'){
-      ctx.fillStyle = 'rgba(190,210,205,.45)';
-      ctx.beginPath(); ctx.roundRect(hx - sc * .05, hy - sc * .06, sc * .10, sc * .12, sc * .018); ctx.fill();
-      ctx.fillStyle = 'rgba(120,140,135,.55)';
-      ctx.beginPath(); ctx.roundRect(hx - sc * .055, hy - sc * .075, sc * .11, sc * .022, sc * .008); ctx.fill();
-      ctx.fillStyle = 'rgba(90,110,120,.45)';
+      ctx.fillStyle = 'rgba(190,210,205,.42)';
+      ctx.beginPath(); ctx.ellipse(hx, hy + sc * .005, sc * .052, sc * .062, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = 'rgba(120,140,135,.6)';
+      ctx.fillRect(hx - sc * .036, hy - sc * .078, sc * .072, sc * .020);
+      ctx.fillStyle = 'rgba(80,100,112,.5)';
       for (let i = 0; i < 6; i++){
         ctx.beginPath();
-        ctx.arc(hx + Math.cos(i * 2.4) * sc * .024, hy + sc * .018 + Math.sin(i * 2.4) * sc * .018, sc * .012, 0, 7);
+        ctx.arc(hx + Math.cos(i * 2.4) * sc * .022, hy + sc * .022 + Math.sin(i * 2.4) * sc * .016, sc * .011, 0, 7);
         ctx.fill();
       }
     }
-    // boyun + baş
-    const headY = gy - sc * .555 + dy;
-    ctx.fillStyle = '#C9A98A'; ctx.fillRect(cx - sc * .035, headY + sc * .055, sc * .07, sc * .06);
+
+    const headY = gy - sc * .555 + dHead;
+    ctx.fillStyle = '#C9A98A';
+    ctx.fillRect(cx - sc * .035, headY + sc * .055, sc * .07, sc * .06);
     ctx.beginPath(); ctx.ellipse(cx, headY, sc * .085, sc * .098, 0, 0, 7); ctx.fill();
-    // şapka
-    ctx.fillStyle = '#272219';
+    ctx.fillStyle = '#211D16';
     ctx.fillRect(cx - sc * .12, headY - sc * .085, sc * .24, sc * .018);
-    ctx.fillRect(cx - sc * .075, headY - sc * .165, sc * .15, sc * .085);
-    // bıyık
+    ctx.fillRect(cx - sc * .075, headY - sc * .168, sc * .15, sc * .088);
     ctx.fillStyle = '#4A4238'; ctx.fillRect(cx - sc * .042, headY + sc * .022, sc * .084, sc * .013);
-    // ağız
     ctx.strokeStyle = '#6B5B4A'; ctx.lineWidth = Math.max(1, sc * .006);
     ctx.beginPath();
-    if (puzzled) ctx.ellipse(cx, headY + sc * .055, sc * .022, sc * .016, 0, 0, 7);
+    if (puzzled) ctx.ellipse(cx, headY + sc * .056, sc * .022, sc * .016, 0, 0, 7);
     else { ctx.moveTo(cx - sc * .025, headY + sc * .052); ctx.lineTo(cx + sc * .025, headY + sc * .052); }
     ctx.stroke();
-    // gözler
+
     const ey = headY - sc * .012;
     ctx.fillStyle = '#F4EEE2';
     [-1, 1].forEach(k => { ctx.beginPath(); ctx.ellipse(cx + k * sc * .035, ey, sc * .021, sc * .014, 0, 0, 7); ctx.fill(); });
     ctx.fillStyle = '#1E1A14';
     [-1, 1].forEach(k => { ctx.beginPath(); ctx.arc(cx + k * sc * .035, ey, sc * (.0075 + lift * .0022), 0, 7); ctx.fill(); });
-    // kaşlar: gerginlikle kalkar, bırakışta düşer
-    const by = ey - sc * .030 - lift * sc * .014 + rel * sc * .010 + (puzzled ? sc * .004 : 0);
+
+    const by = ey - sc * .030 - lift * CUE() * 0.30 + rel * CUE() * 0.26 + (puzzled ? sc * .004 : 0);
     ctx.strokeStyle = '#3B342A'; ctx.lineWidth = Math.max(1.4, sc * .009);
     [-1, 1].forEach(k => {
       ctx.beginPath();
@@ -266,7 +270,14 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
       ctx.lineTo(cx + k * sc * .018, by - sc * .004 - (puzzled ? k * sc * .008 : 0));
       ctx.stroke();
     });
-    // bilmiyorsa düşünce balonu
+
+    // tuttuğu nefesi verişi: soğuk avluda görünür
+    if (rel > 0.05){
+      ctx.fillStyle = 'rgba(236,240,245,' + (0.30 * rel * (1 - rel * 0.35)).toFixed(3) + ')';
+      const pr = sc * (.030 + rel * .075);
+      ctx.beginPath(); ctx.ellipse(cx, headY + sc * .075 + rel * sc * .035, pr * 1.25, pr * .72, 0, 0, 7); ctx.fill();
+    }
+
     if (!know){
       const bx = cx + sc * .23, byy = headY - sc * .20;
       ctx.fillStyle = 'rgba(242,236,224,.92)';
@@ -276,14 +287,14 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
       ctx.font = '700 ' + Math.round(sc * .072) + 'px "Chakra Petch", monospace';
       ctx.fillText('?', bx, byy + sc * .026);
     }
+    return headY;
   }
 
   function draw(){
     const c = cur();
     ctx.clearRect(0, 0, W, H);
-    const gy = H * 0.86;
+    const gy = H * 0.88;
 
-    // avlu duvarı
     const wall = ctx.createLinearGradient(0, 0, 0, gy);
     wall.addColorStop(0, '#2A2419'); wall.addColorStop(1, '#4A4231');
     ctx.fillStyle = wall; ctx.fillRect(0, 0, W, gy);
@@ -292,32 +303,29 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
       for (let x = (y / 26 % 2) * 34; x < W; x += 68){ ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 26); ctx.stroke(); }
     }
-    // zemin
     ctx.fillStyle = '#39332A'; ctx.fillRect(0, gy, W, H - gy);
     ctx.fillStyle = '#453D31'; ctx.fillRect(0, gy, W, 3);
 
-    const sc = Math.min(W * 0.52, H * 0.86);
+    const sc = Math.min(W * 0.92, H * 0.82);
     const sway = c.blind ? Math.sin(S.t * 2.1) * W * 0.035 * S.peek : 0;
     const cx = W * 0.5 + sway;
 
-    // gerginlik: vuruş sayısı doğru cevaba yaklaştıkça kalkar, tam cevapta bırakılır
     let lift = 0, rel = 0, puzzled = false;
-    if (c.cue && S.phase === 'tapping'){
+    const live = S.st === 'tapping' || S.st === 'demoRun' || S.st === 'demoFrozen';
+    if (c.cue && live){
       if (S.taps < S.ans) lift = Math.min(1, S.taps / Math.max(1, S.ans) * 0.95);
-      else if (S.taps === S.ans){ lift = 0; rel = S.release; }
+      else if (S.taps === S.ans){ lift = 0; rel = S.rel; }
       else { lift = 0; puzzled = true; }
-    } else if (c.cue && S.phase === 'judged' && S.taps === S.ans){ rel = 1; }
+    } else if (c.cue && S.st === 'judged' && S.taps === S.ans) rel = 1;
 
-    man(cx, gy, sc, lift, rel, puzzled, c.know);
+    const headY = man(cx, gy, sc, lift, rel, puzzled, c.know);
 
-    // atın burnu (senin bakışın)
+    // atın burnu: senin bakışın
     ctx.fillStyle = '#4C3B2C';
-    ctx.beginPath();
-    ctx.ellipse(W * 0.5, H + H * 0.10, W * 0.26, H * 0.17, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(W * 0.5, H + H * 0.10, W * 0.26, H * 0.16, 0, 0, 7); ctx.fill();
     ctx.fillStyle = '#3A2C20';
-    [-1, 1].forEach(k => { ctx.beginPath(); ctx.ellipse(W * 0.5 + k * W * 0.055, H - H * 0.022, W * 0.016, H * 0.012, 0, 0, 7); ctx.fill(); });
+    [-1, 1].forEach(k => { ctx.beginPath(); ctx.ellipse(W * 0.5 + k * W * 0.055, H - H * 0.020, W * 0.016, H * 0.011, 0, 0, 7); ctx.fill(); });
 
-    // siperlik: deri, baştakiyle birlikte hareket eder, dünya kayar ama görüş açılmaz
     if (c.blind){
       const sl = H * 0.70;
       ctx.fillStyle = '#271A10';
@@ -327,54 +335,115 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
       ctx.quadraticCurveTo(W * 0.22, sl - H * 0.055, 0, sl);
       ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#1C120A';
-      ctx.beginPath();
-      ctx.moveTo(0, 0); ctx.lineTo(W * 0.16, 0); ctx.quadraticCurveTo(W * 0.11, H * 0.45, W * 0.20, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(W, 0); ctx.lineTo(W * 0.84, 0); ctx.quadraticCurveTo(W * 0.89, H * 0.45, W * 0.80, H); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W * .16, 0); ctx.quadraticCurveTo(W * .11, H * .45, W * .20, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(W * .84, 0); ctx.quadraticCurveTo(W * .89, H * .45, W * .80, H); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = 'rgba(120,88,54,.55)'; ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, sl); ctx.quadraticCurveTo(W * 0.22, sl - H * 0.055, W * 0.5, sl - H * 0.015);
-      ctx.quadraticCurveTo(W * 0.78, sl - H * 0.055, W, sl); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, sl);
+      ctx.quadraticCurveTo(W * .22, sl - H * .055, W * .5, sl - H * .015);
+      ctx.quadraticCurveTo(W * .78, sl - H * .055, W, sl); ctx.stroke();
       ctx.fillStyle = 'rgba(242,236,224,.46)'; ctx.textAlign = 'center';
       ctx.font = '600 13px "Inter Tight", sans-serif';
-      ctx.fillText('siperlik takılı — ne kadar dönersen dön, adamı göremiyorsun', W * 0.5, H * 0.40);
+      ctx.fillText('siperlik takılı — ne kadar dönersen dön adamı göremiyorsun', W * .5, H * .40);
     }
 
-    // vuruş sayacı
-    ctx.textAlign = 'left'; ctx.font = '700 ' + Math.round(Math.max(15, W * 0.022)) + 'px "Chakra Petch", monospace';
+    // gösterimde doğru ana ok ve etiket
+    if (S.call > 0 && !c.blind){
+      const a = Math.min(1, S.call);
+      ctx.save(); ctx.globalAlpha = a;
+      ctx.strokeStyle = '#D8A657'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(cx, headY, sc * .17, 0, 7); ctx.stroke();
+      const ax = cx + sc * .17, ay = headY - sc * .10;
+      ctx.beginPath(); ctx.moveTo(ax + sc * .22, ay - sc * .14); ctx.lineTo(ax + sc * .03, ay - sc * .01); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + sc * .075, ay - sc * .022); ctx.lineTo(ax + sc * .048, ay - sc * .072); ctx.closePath();
+      ctx.fillStyle = '#D8A657'; ctx.fill();
+      const txt = ['İŞTE BU AN', 'başı düştü · omuzları indi', 'tuttuğu nefesi verdi'];
+      ctx.font = '700 ' + Math.round(Math.max(13, W * .019)) + 'px "Chakra Petch", monospace';
+      let bw = 0; txt.forEach(t2 => bw = Math.max(bw, ctx.measureText(t2).width));
+      ctx.font = '600 ' + Math.round(Math.max(12, W * .016)) + 'px "Inter Tight", sans-serif';
+      txt.slice(1).forEach(t2 => bw = Math.max(bw, ctx.measureText(t2).width));
+      const bx = Math.min(W - bw - 26, ax + sc * .24), byy = Math.max(10, ay - sc * .30);
+      ctx.fillStyle = 'rgba(16,13,8,.92)';
+      ctx.beginPath(); ctx.roundRect(bx - 11, byy - 8, bw + 22, 68, 10); ctx.fill();
+      ctx.strokeStyle = '#D8A657'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.textAlign = 'left'; ctx.fillStyle = '#D8A657';
+      ctx.font = '700 ' + Math.round(Math.max(13, W * .019)) + 'px "Chakra Petch", monospace';
+      ctx.fillText(txt[0], bx, byy + 12);
+      ctx.fillStyle = 'rgba(242,236,224,.88)';
+      ctx.font = '600 ' + Math.round(Math.max(12, W * .016)) + 'px "Inter Tight", sans-serif';
+      ctx.fillText(txt[1], bx, byy + 33);
+      ctx.fillText(txt[2], bx, byy + 52);
+      ctx.restore();
+    }
+
+    // sayaç ve kilit
+    ctx.textAlign = 'left';
+    ctx.font = '700 ' + Math.round(Math.max(15, W * .022)) + 'px "Chakra Petch", monospace';
     ctx.fillStyle = 'rgba(242,236,224,.92)';
     ctx.fillText('vuruş: ' + S.taps, 16, 28);
-    if (S.phase === 'judged'){
+    if (S.st === 'judged'){
       ctx.fillStyle = S.taps === S.ans ? '#8FBF4C' : '#E0566A';
       ctx.fillText('cevap: ' + S.ans, 16, 52);
     }
+    if (S.st === 'tapping' && S.taps > 0){
+      const f = Math.min(1, S.since / LOCK);
+      ctx.fillStyle = 'rgba(242,236,224,.14)'; ctx.fillRect(16, 38, W * .32, 6);
+      ctx.fillStyle = f > .65 ? '#D8A657' : 'rgba(242,236,224,.5)'; ctx.fillRect(16, 38, W * .32 * f, 6);
+      ctx.fillStyle = 'rgba(242,236,224,.55)';
+      ctx.font = '600 11.5px "Inter Tight", sans-serif';
+      ctx.fillText(f < 1 ? 'durursan cevabın sayılacak' : '', 16, 60);
+    }
+    if ((S.st === 'ready' || S.st === 'demoReady') && !c.blind){
+      ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(242,236,224,.45)';
+      ctx.font = '600 14px "Inter Tight", sans-serif';
+      ctx.fillText(S.st === 'demoReady' ? 'aşağıdaki düğmeye bas, sen sadece adama bak' : 'ekrana dokun — toynağın vurur', W * .5, H * .12);
+    }
   }
 
-  // --- döngü
+  // ---------- döngü
   function tick(ts){
     raf = requestAnimationFrame(tick);
     const dt = Math.max(0, Math.min(0.05, (ts - last) / 1000 || 0)); last = ts;
     S.t += dt;
-    if (cur().blind && S.phase === 'tapping') S.peek = Math.min(1, S.peek + dt * 1.4);
-    else S.peek = Math.max(0, S.peek - dt * 2);
-    if (S.phase === 'tapping'){
+    const c = cur();
+    if (c.blind && S.st === 'tapping') S.peek = Math.min(1, S.peek + dt * 1.4); else S.peek = Math.max(0, S.peek - dt * 2);
+
+    if (S.st === 'demoRun'){
+      S.demoT += dt;
+      const want = Math.min(S.ans, Math.floor(S.demoT / 0.95) + 1);
+      if (want > S.taps){ S.taps = want; if (S.taps !== S.ans) S.rel = 0; }
+      if (S.taps === S.ans){
+        S.rel = Math.min(1, S.rel + dt * 5);
+        if (S.rel >= 1){
+          S.st = 'demoFrozen'; S.call = 0.001;
+          $('act').disabled = false; $('act').textContent = 'Anladım, başlayalım';
+          say('<b>Gördün mü?</b> Beşinci vuruşta adam değişti: başı birkaç piksel düştü, omuzları indi, tuttuğu nefesi verdi. Doğru sayıya gelindiğinde gerginliğini bırakıyor. Kimse ona bunu yapmasını söylemedi — kendisi de farkında değil. Hans\'ın okuduğu şey tam olarak buydu.', 'ok');
+        }
+      }
+    }
+    if (S.st === 'demoFrozen') S.call = Math.min(1, S.call + dt * 2.5);
+
+    if (S.st === 'tapping'){
       S.since += dt;
-      if (S.taps === S.ans) S.release = Math.min(1, S.release + dt * 7);
-      $('lock').style.width = Math.min(100, S.since / LOCK * 100) + '%';
+      if (S.taps === S.ans) S.rel = Math.min(1, S.rel + dt * 6);
       if (S.taps > 0 && S.since >= LOCK) lockIn();
     }
     draw();
   }
 
-  $('tap').onclick = () => {
-    if (S.phase === 'judged' || S.phase === 'done') return;
-    S.phase = 'tapping'; S.taps++; S.since = 0;
-    if (S.taps !== S.ans) S.release = 0;
+  // ---------- giriş
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); tap(); });
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  window.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter'){ if (S.st === 'ready' || S.st === 'tapping'){ e.preventDefault(); tap(); } } });
+
+  $('act').onclick = () => {
+    if (S.st === 'demoReady'){ S.st = 'demoRun'; S.demoT = 0; S.taps = 0; S.rel = 0; $('act').disabled = true; say('Sayaca değil adama bak.', ''); return; }
+    if (S.st === 'demoFrozen'){ S.i = 1; startRound(); return; }
+    if (S.st === 'judged'){
+      if (S.i === R.length - 1) finish();
+      else { S.i++; startRound(); }
+    }
   };
-  $('next').onclick = () => { if (S.r < ROUNDS.length - 1){ S.r++; startRound(); } };
-  $('reset').onclick = () => {
-    S.r = 0; S.res = []; $('score').style.display = 'none'; startRound();
-  };
+  $('reset').onclick = () => { S.i = 0; S.res = []; $('score').style.display = 'none'; startRound(); };
 
   startRound();
   if (window.ResizeObserver) new ResizeObserver(fit).observe(cv); else window.addEventListener('resize', fit);
