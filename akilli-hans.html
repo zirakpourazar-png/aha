@@ -21,6 +21,9 @@ h1{margin:0;font-family:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;font-w
 .dots{display:flex;gap:5px}
 .dots i{width:11px;height:11px;border-radius:50%;background:#2A2619;display:block}
 .dots i.ok{background:var(--ok)} .dots i.no{background:var(--bad)} .dots i.now{box-shadow:0 0 0 2px var(--warm)}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 15px 12px;margin:0 0 8px}
+.qbox .q{margin:0;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:clamp(17px,3.4vw,21px);line-height:1.25}
+.qbox .qh{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
 .stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0E0C08;margin:0 0 8px}
 .stage canvas{display:block;width:100%;height:clamp(330px,46vh,440px)}
 .tapwrap{position:relative;margin:0 0 9px}
@@ -53,13 +56,14 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 <div class="wrap">
   <header>
     <h1>Akıllı Hans</h1>
-    <p class="lede">1904'te Berlin'de bir avlu vardı ve orada toplama yapabilen bir at gösteriliyordu. Soru soruluyor, at toynağını doğru sayıda vuruyordu. Bu sayfada <b>at sensin.</b> Matematik bilmiyorsun ve karttaki yazıyı okuyamıyorsun. Ama karşındaki adam cevabı biliyor — ve bilmeden sana söylüyor. Onu izle.</p>
+    <p class="lede">1904'te Berlin'de bir avlu vardı ve orada toplama yapabilen bir at gösteriliyordu. Soru soruluyor, at toynağını doğru sayıda vuruyordu. Bu sayfada <b>at sensin.</b> Soru gerçek ve cevabı belli, ama o cevabı yalnızca karşındaki adam biliyor: kartı sana değil kendine tutuyor. Senin elinde tek bir şey var — <b>adamın kendisi.</b> Toynağını vur ve onu izle.</p>
   </header>
   <main>
     <div class="bar">
       <span class="cond" id="cond">1. tur</span>
       <span class="dots" id="dots"></span>
     </div>
+    <div class="qbox"><p class="q" id="q">—</p><p class="qh" id="qh"></p></div>
     <div class="stage"><canvas id="cv" aria-label="Avluda soruyu soran adam"></canvas></div>
 
     <div class="tapwrap">
@@ -114,9 +118,15 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
     { cue: false, blind: false, know: false },
     { cue: false, blind: false, know: false }
   ];
+  const QS = [
+    { q: 'Karttaki toplamanın sonucu kaç?', h: 'Kartı sana değil kendine tutuyor. Sen arkasını görüyorsun.', prop: 'card' },
+    { q: 'Bu kavanozda kaç bilye var?',      h: 'Kavanoz kapalı ve bulanık. İçindekini sabah o saymış.',     prop: 'jar' },
+    { q: 'Aklımdan bir sayı tuttum. Kaç?',   h: 'Hiçbir yere yazmadı, kimseye söylemedi.',                   prop: 'none' },
+    { q: 'Tahtaya yazdığım sayı kaç?',       h: 'Tahtanın yüzü ona dönük.',                                  prop: 'card' }
+  ];
   const LOCK = 1.9;                                   // vurmayı bıraktıktan sonra kilitlenme süresi
 
-  const S = { r: 0, ans: 0, taps: 0, since: 99, phase: 'ready', res: [], t: 0, peek: 0, release: 0 };
+  const S = { r: 0, ans: 0, taps: 0, since: 99, phase: 'ready', res: [], t: 0, peek: 0, release: 0, q: null };
   let raf = 0, last = 0;
 
   const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -124,6 +134,9 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 
   function startRound(){
     S.ans = rint(3, 11); S.taps = 0; S.since = 99; S.phase = 'ready'; S.release = 0; S.peek = 0;
+    S.q = QS[rint(0, QS.length - 1)];
+    $('q').textContent = S.q.q;
+    $('qh').textContent = cur().know ? S.q.h : S.q.h + ' Ama bu sefer ' + (S.q.prop === 'none' ? 'sayıyı tutan o değil, başkası.' : 'onu da başkası hazırladı; o da bakmadı.');
     $('tap').disabled = false; $('next').disabled = true;
     const c = cur();
     $('cond').textContent = (S.r + 1) + '. tur — ' + (c.blind ? 'gözlerinde siperlik var' : c.know ? 'adam cevabı biliyor' : 'adam cevabı bilmiyor');
@@ -199,11 +212,29 @@ button:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
     ctx.fillStyle = '#332E25';
     ctx.save(); ctx.translate(cx - sc * .105, gy - sc * .42 + sh); ctx.rotate(.15); ctx.fillRect(-sc * .035, 0, sc * .07, sc * .34); ctx.restore();
     ctx.save(); ctx.translate(cx + sc * .105, gy - sc * .42 + sh); ctx.rotate(-.48); ctx.fillRect(-sc * .035, 0, sc * .07, sc * .30); ctx.restore();
-    // kart (elinde)
+    // elindeki nesne — ne olursa olsun cevabı sana göstermiyor
     const hx = cx + sc * .245, hy = gy - sc * .295 + sh;
-    ctx.fillStyle = '#E6DCC4'; ctx.fillRect(hx - sc * .07, hy - sc * .05, sc * .14, sc * .10);
-    ctx.strokeStyle = '#8A7F66'; ctx.lineWidth = 1;
-    for (let i = 0; i < 3; i++){ ctx.beginPath(); ctx.moveTo(hx - sc * .05, hy - sc * .028 + i * sc * .026); ctx.lineTo(hx + sc * .05, hy - sc * .028 + i * sc * .026); ctx.stroke(); }
+    const prop = S.q ? S.q.prop : 'card';
+    if (prop === 'card'){
+      ctx.fillStyle = '#6E6354'; ctx.fillRect(hx - sc * .07, hy - sc * .055, sc * .14, sc * .11);
+      ctx.fillStyle = '#5C5245'; ctx.fillRect(hx - sc * .055, hy - sc * .04, sc * .11, sc * .08);
+      ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 1;
+      ctx.strokeRect(hx - sc * .07, hy - sc * .055, sc * .14, sc * .11);
+      ctx.fillStyle = 'rgba(242,236,224,.38)'; ctx.textAlign = 'center';
+      ctx.font = '600 ' + Math.max(8, Math.round(sc * .026)) + 'px "Inter Tight", sans-serif';
+      ctx.fillText('arka yüz', hx, hy + sc * .009);
+    } else if (prop === 'jar'){
+      ctx.fillStyle = 'rgba(190,210,205,.45)';
+      ctx.beginPath(); ctx.roundRect(hx - sc * .05, hy - sc * .06, sc * .10, sc * .12, sc * .018); ctx.fill();
+      ctx.fillStyle = 'rgba(120,140,135,.55)';
+      ctx.beginPath(); ctx.roundRect(hx - sc * .055, hy - sc * .075, sc * .11, sc * .022, sc * .008); ctx.fill();
+      ctx.fillStyle = 'rgba(90,110,120,.45)';
+      for (let i = 0; i < 6; i++){
+        ctx.beginPath();
+        ctx.arc(hx + Math.cos(i * 2.4) * sc * .024, hy + sc * .018 + Math.sin(i * 2.4) * sc * .018, sc * .012, 0, 7);
+        ctx.fill();
+      }
+    }
     // boyun + baş
     const headY = gy - sc * .555 + dy;
     ctx.fillStyle = '#C9A98A'; ctx.fillRect(cx - sc * .035, headY + sc * .055, sc * .07, sc * .06);

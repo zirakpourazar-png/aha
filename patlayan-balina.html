@@ -145,6 +145,49 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-o
   const X = m => 10 + m / XMAX * (W - 20);
   const Y = m => GY() - m / YMAX * (GY() - 16);
 
+  // yan görünüm ispermeçet balinası: kare alın, çekik alt çene, sırt tümseği ve boğumlar
+  function whale(x0, gy, L){
+    const h = L * 0.30;
+    const P = (fx, fy) => [x0 + fx * L, gy - fy * h];
+    ctx.fillStyle = '#4A4138';
+    ctx.beginPath();
+    let p = P(0.00, 0.38); ctx.moveTo(p[0], p[1]);
+    const q = (cx, cy, ex, ey) => { const c = P(cx, cy), e = P(ex, ey); ctx.quadraticCurveTo(c[0], c[1], e[0], e[1]); };
+    const l = (x, y) => { const e = P(x, y); ctx.lineTo(e[0], e[1]); };
+    q(0.00, 0.96, 0.05, 1.00); l(0.42, 0.97);
+    q(0.56, 0.96, 0.60, 1.09); q(0.64, 0.97, 0.69, 0.93);
+    q(0.73, 0.99, 0.77, 0.90); q(0.81, 0.95, 0.85, 0.85);
+    l(0.93, 0.74); l(1.02, 1.00);
+    q(0.99, 0.72, 0.95, 0.63); q(0.99, 0.46, 1.03, 0.26);
+    l(0.92, 0.55);
+    q(0.78, 0.26, 0.60, 0.16); q(0.44, 0.09, 0.30, 0.10);
+    q(0.18, 0.11, 0.10, 0.20); q(0.03, 0.27, 0.00, 0.38);
+    ctx.closePath(); ctx.fill();
+
+    ctx.fillStyle = 'rgba(0,0,0,.30)';                       // alt çene
+    ctx.beginPath(); p = P(0.02, 0.33); ctx.moveTo(p[0], p[1]);
+    q(0.14, 0.17, 0.29, 0.13); l(0.29, 0.19); q(0.15, 0.24, 0.03, 0.38);
+    ctx.closePath(); ctx.fill();
+
+    ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineWidth = Math.max(1, L * 0.006);
+    ctx.beginPath(); p = P(0.30, 0.95); ctx.moveTo(p[0], p[1]); q(0.27, 0.55, 0.30, 0.14); ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(0,0,0,.14)'; ctx.lineWidth = Math.max(1, L * 0.004);
+    for (let i = 0; i < 7; i++){
+      const fx = 0.36 + i * 0.075;
+      ctx.beginPath(); p = P(fx, 0.88); ctx.moveTo(p[0], p[1]); l(fx - 0.015, 0.30); ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(0,0,0,.6)';
+    p = P(0.31, 0.46); ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(1.2, L * 0.011), 0, 7); ctx.fill();
+
+    ctx.fillStyle = 'rgba(0,0,0,.26)';                       // yan yüzgeç
+    ctx.save(); p = P(0.36, 0.26); ctx.translate(p[0], p[1]); ctx.rotate(0.55);
+    ctx.beginPath(); ctx.ellipse(0, 0, L * 0.085, L * 0.030, 0, 0, 7); ctx.fill(); ctx.restore();
+
+    ctx.fillStyle = 'rgba(0,0,0,.45)';                       // hava deliği
+    p = P(0.045, 1.00); ctx.beginPath(); ctx.ellipse(p[0], p[1], L * 0.016, L * 0.008, 0, 0, 7); ctx.fill();
+  }
+
   function person(x, y, s, run){
     ctx.fillStyle = '#2F2A20';
     ctx.beginPath(); ctx.arc(x, y - s * 1.55, s * .3, 0, 7); ctx.fill();
@@ -188,19 +231,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-o
     ctx.beginPath(); ctx.arc(cx - 10, gy - 3, 3.4, 0, 7); ctx.fill();
     ctx.beginPath(); ctx.arc(cx + 10, gy - 3, 3.4, 0, 7); ctx.fill();
 
-    // balina
+    // balina — kendi boyutunda 24 piksel eder, o yüzden görünür ölçekte çizilir
+    const WL = Math.max(72, Math.min(W * 0.17, 120));
     if (S.state === 'idle' || S.state === 'armed'){
-      const x0 = X(4), x1 = X(4 + LW), h = 20;
-      ctx.fillStyle = '#4A4138';
-      ctx.beginPath();
-      ctx.moveTo(x0, gy); ctx.bezierCurveTo(x0 + (x1 - x0) * .2, gy - h * 2.1, x1 - (x1 - x0) * .3, gy - h * 1.9, x1, gy - 3);
-      ctx.lineTo(x1 + 14, gy - 15); ctx.lineTo(x1 + 15, gy); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#5A4F43';
-      ctx.beginPath(); ctx.ellipse((x0 + x1) / 2, gy - h * .7, (x1 - x0) * .3, h * .5, 0, 0, 7); ctx.fill();
-      if (S.state === 'armed'){ ctx.fillStyle = '#E0566A'; ctx.beginPath(); ctx.arc((x0 + x1) / 2, gy - h * 1.2, 4, 0, 7); ctx.fill(); }
+      whale(X(0), gy, WL);
+      if (S.state === 'armed'){ ctx.fillStyle = '#E0566A'; ctx.beginPath(); ctx.arc(X(0) + WL * .5, gy - WL * .34, 4, 0, 7); ctx.fill(); }
     } else if (S.buried){
       ctx.fillStyle = '#7A6B48';
-      ctx.beginPath(); ctx.ellipse(X(11), gy - 4, X(16) - X(4), 9, 0, Math.PI, 2 * Math.PI); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(X(0) + WL * .48, gy - 3, WL * .62, WL * .12, 0, Math.PI, 2 * Math.PI); ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,.14)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.ellipse(X(0) + WL * .48, gy - 3, WL * .62, WL * .12, 0, Math.PI, 2 * Math.PI); ctx.stroke();
     }
 
     // gayzer
