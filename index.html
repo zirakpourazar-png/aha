@@ -50,6 +50,17 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
 </style>
 <script data-goatcounter="https://aha.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aha">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Aha">
+<meta property="og:description" content="Yüzden fazla sayfa, hepsi oynanıyor ve hepsinin arkasında gerçek bilim var.">
+<meta property="og:url" content="https://zirakpourazar-png.github.io/aha/">
+<meta property="og:image" content="https://zirakpourazar-png.github.io/aha/og-index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aha sayfasının görseli">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div class="wrap">
@@ -498,7 +509,9 @@ footer{padding:0 0 6vh;color:var(--muted);font-size:14px;max-width:44em}
         ctx.beginPath(); ctx.ellipse(px, py, 5 - i * .4, 3.4 - i * .25, t * 2 + i, 0, 7); ctx.fill();
       });
       ctx.fillStyle = '#4A4138';
-      ctx.beginPath(); ctx.ellipse(28, gy - 5, 24, 9, 0, Math.PI, 2 * Math.PI); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(w * .30, gy - 9, w * .17, 15, 0, Math.PI, 2 * Math.PI); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(w * .30 + w * .17, gy - 8); ctx.lineTo(w * .30 + w * .215, gy - 22);
+      ctx.lineTo(w * .30 + w * .20, gy - 4); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#B8C2CA'; ctx.fillRect(w - 44, gy - 11, 26, 7);
       ctx.fillRect(w - 38, gy - 16, 15, 5);
       ctx.fillStyle = '#23262A';
